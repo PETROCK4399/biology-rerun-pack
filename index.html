@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="普生期末四卷合一回跑包的操作手冊、三份母版與兩組 AI 交卷範本。">
-  <title>四卷合一回跑包｜普生期末</title>
+  <meta name="description" content="普生期末與普化 Ch6 的出題總則、母版、P₂ 範本與檢查程式。">
+  <title>四卷合一回跑包｜分科</title>
   <style>
     :root {
       color-scheme: light;
@@ -13,95 +13,140 @@
       --muted: #4a5c53;
       --rule: #cbd8cf;
       --link: #18513c;
-      font: 16px/1.6 system-ui, "Noto Sans TC", sans-serif;
+      font: 16px/1.65 system-ui, "Noto Sans TC", sans-serif;
     }
     body { margin: 0; background: var(--paper); color: var(--ink); }
-    main { width: min(44rem, calc(100% - 3rem)); margin: clamp(2.5rem, 7vw, 5.5rem) auto; }
-    header { padding-bottom: 1.75rem; border-bottom: 2px solid var(--ink); }
-    h1 { font-size: clamp(2rem, 6.5vw, 3.5rem); line-height: 1.15; margin: 0.35rem 0 0.7rem; }
-    h2 { font-size: 1.19rem; margin: 0 0 0.65rem; }
-    p { margin: 0; }
-    .chapters, .filename, .details { color: var(--muted); }
-    .chapters { font-size: 0.875rem; }
-    section { margin-top: 2rem; }
-    ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-    li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
-    a { color: var(--link); font-weight: 650; text-underline-offset: 0.2em; }
+    main { width: min(49rem, calc(100% - 3rem)); margin: clamp(2rem, 6vw, 5rem) auto; }
+    header, section { padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+    header { border-bottom: 2px solid var(--ink); }
+    section { margin-top: 1.75rem; }
+    h1 { font-size: clamp(2rem, 6.5vw, 3.5rem); line-height: 1.15; margin: 0 0 0.8rem; }
+    h2 { font-size: 1.35rem; margin: 0 0 0.7rem; }
+    h3 { font-size: 1rem; margin: 0; }
+    p { margin: 0.55rem 0; }
+    ul { list-style: none; margin: 0.9rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+    li { padding: 0.45rem 0; border-bottom: 1px solid var(--rule); }
+    li:last-child { border-bottom: 0; }
+    nav { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    a { color: var(--link); font-weight: 650; text-underline-offset: 0.18em; }
     a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-    .filename { display: block; font: 0.78rem/1.7 ui-monospace, monospace; overflow-wrap: anywhere; }
-    .details { font-size: 0.875rem; }
-    @media (max-width: 34rem) {
-      main { width: calc(100% - 2rem); }
-      li { grid-template-columns: 1fr; gap: 0.25rem; }
-    }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    .details { color: var(--muted); font-size: 0.9rem; }
+    .prompt-header { display: flex; gap: 0.5rem 1rem; align-items: center; flex-wrap: wrap; }
+    button { color: var(--link); border: 1px solid var(--rule); padding: 0.35rem 0.65rem; background: transparent; font: inherit; cursor: pointer; }
+    code, pre { font-family: ui-monospace, "Noto Sans TC", monospace; }
+    h2 code { font-size: 0.86rem; color: var(--muted); margin-left: 0.25rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 0.8rem 0; margin: 0.55rem 0; border-block: 1px solid var(--rule); font-size: 0.87rem; }
+    #copy-status { position: fixed; bottom: 1rem; right: 1rem; background: var(--ink); color: var(--paper); padding: 0.4rem 0.75rem; }
+    #copy-status:empty { display: none; }
+    @media (max-width: 34rem) { main { width: calc(100% - 2rem); } }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <p class="chapters">普生期末 · Ch9、12、13、14、15、29、30</p>
       <h1>四卷合一回跑包</h1>
-      <p>操作手冊、三份母版與兩組 P₂ 交卷範本</p>
+      <nav aria-label="回跑包索引">
+        <a href="#chem6">普化 Ch6</a>
+        <a href="#bio">普生期末</a>
+        <a href="#handoff">交接給 ChatGPT</a>
+        <a href="https://github.com/PETROCK4399/biology-rerun-pack">GitHub</a>
+      </nav>
     </header>
-    <section aria-labelledby="read-order">
-      <h2 id="read-order">給 AI 的交接</h2>
-      <p>新對話先讀完文字題目、操作手冊、三份母版及四份 PDF 範本。先交入庫回報，收到「核可」才開工。交卷前逐條核對手冊第 4 節的七項品質底線。</p>
-      <ul>
-        <li>
-          <div><a href="./rerun_pack.md">操作手冊與可直接貼上的提示詞</a><span class="filename">rerun_pack.md</span></div>
-          <p class="details">入庫、出題、驗收</p>
-        </li>
-        <li>
-          <div><a href="./templates_all.txt">三份母版的文字版</a><span class="filename">templates_all.txt</span></div>
-          <p class="details">母版全文與本模板供題</p>
-        </li>
-      </ul>
-      <p><a href="https://github.com/PETROCK4399/biology-rerun-pack#readme">在 GitHub README 查看完整讀取順序</a></p>
+    <section aria-labelledby="rules">
+      <h2 id="rules">出題總則</h2>
+      <p>先讀總則與本科規格，再讀該科的母版、純文字與範本 PDF。先交入庫回報，收到「核可」後開始出題。</p>
+      <p>左欄種子題供人類閱讀，右欄出題碼供 AI 作答。作答依序填 problem storing、序列、增長、樞紐、對立。新鎖沿鏈移一站，超出鏈時存入謎團。</p>
+      <p>交兩份 PDF 與各自文字版。題Quiz 每題四行，答案本列出 ⚑、刪去理由與推理。交卷前執行共用檢查程式並逐題核對。</p>
+      <p><a href="./README.md">README.md 總則全文</a> · <a href="./tools/check.py.txt">check.py 文字版</a></p>
     </section>
-    <section aria-labelledby="templates">
-      <h2 id="templates">出題模板</h2>
+    <section id="chem6" aria-labelledby="chem6-title">
+      <h2 id="chem6-title">普化 Ch6 熱化學 <code>chem6</code></h2>
+      <div class="prompt-header">
+        <h3>給出題 AI 的提示詞</h3>
+        <button type="button" data-copy="chem6-prompt">複製 chem6 提示詞</button>
+      </div>
+      <pre id="chem6-prompt" tabindex="0">你是這個倉庫的倉管。README.md 是總則；subjects/chem6/manifest.md 是這一科的規格；其他檔案是庫存貨品，只能照這兩份取用、加工、出貨。
+只讀 chem6 這一科，不要讀別科的母版或範本。
+
+開工前：
+1. 讀完 README.md、subjects/chem6/manifest.md、manifest 列出的母版和範本。文字版按原題序讀，PDF 逐頁看版面、欄序、選項和圖。
+2. 先交「入庫回報」，列出各檔名與頁數。缺檔列在最前面，等補齊再製卷。用原話抄出本科的作答串、抽題表與契約環，以及總則第 2–4 節的交卷格式和品質底線。
+3. 我回「核可」才開工。
+
+開工後：
+・作答三份母版的出題碼，作答即出題，交兩份：元語言考卷（題Quiz）、錯誤預測答案本；各附一份 .txt。
+・版面、行序、欄位照本科範本；品質不得低於範本。規格沒寫的先問我，不要自己補。
+・交卷前執行 python tools/check.py chem6 考卷.txt 答案本.txt，把輸出貼在最後；沒有全過不准交。
+
+這次的指令：解題。</pre>
+      <p class="details">Zumdahl 6A–6G · 選擇 26＋非選 2 · P₁／TTa／TSn 9／9／8</p>
+      <p>實考作答串 <code>CEBDACCDDD AABDDBACBC CBACAC</code></p>
       <ul>
-        <li>
-          <div><a href="./template_P1.pdf" type="application/pdf">P₁ 母版出題</a><span class="filename">template_P1.pdf</span></div>
-          <p class="details">6 頁 · 50 題 · 16 區</p>
-        </li>
-        <li>
-          <div><a href="./template_TTa.pdf" type="application/pdf">TTa 母版出題</a><span class="filename">template_TTa.pdf</span></div>
-          <p class="details">6 頁 · 41 題 · 13 區</p>
-        </li>
-        <li>
-          <div><a href="./template_TSn.pdf" type="application/pdf">TSₙ 母版出題</a><span class="filename">template_TSn.pdf</span></div>
-          <p class="details">6 頁 · 50 題 · 15 區</p>
-        </li>
-      </ul>
-    </section>
-    <section aria-labelledby="claude">
-      <h2 id="claude">範本一 · Claude · 三份母版 17／17／16</h2>
-      <ul>
-        <li>
-          <div><a href="./P2_50_quiz_2p.pdf" type="application/pdf">元語言考卷（題Quiz）</a><span class="filename">P2_50_quiz_2p.pdf · <a href="./example_P2_50_quiz.txt">挖錨文字版</a></span></div>
-          <p class="details">A4 直式雙欄 · 2 頁 · 50 題</p>
-        </li>
-        <li>
-          <div><a href="./P2_50_answers.pdf" type="application/pdf">錯誤預測答案本</a><span class="filename">P2_50_answers.pdf · <a href="./example_P2_50_answers.txt">文字版</a></span></div>
-          <p class="details">A4 直式單欄 · 4 頁 · 50 題</p>
-        </li>
+        <li><a href="./subjects/chem6/manifest.md">科目規格與抽題表</a> · <a href="./subjects/chem6/config.json">檢查參數</a></li>
+        <li>母版 <a href="./subjects/chem6/templates/chem6_template_P1.pdf">P₁（4 頁）</a> · <a href="./subjects/chem6/templates/chem6_template_TTa.pdf">TTa（6 頁）</a> · <a href="./subjects/chem6/templates/chem6_template_TSn.pdf">TSn（4 頁）</a> · <a href="./subjects/chem6/templates/chem6_templates_all.txt">三份母版全文</a></li>
+        <li><a href="./subjects/chem6/examples/chem6_P2_quiz.pdf">Claude 第一輪考卷（2 頁）</a> · <a href="./subjects/chem6/examples/chem6_P2_quiz.txt" aria-label="Claude 第一輪考卷（2 頁）文字版">文字版</a></li>
+        <li><a href="./subjects/chem6/examples/chem6_P2_answers.pdf">Claude 第一輪答案本（4 頁）</a> · <a href="./subjects/chem6/examples/chem6_P2_answers.txt" aria-label="Claude 第一輪答案本（4 頁）文字版">文字版</a></li>
       </ul>
     </section>
-    <section aria-labelledby="chatgpt">
-      <h2 id="chatgpt">範本二 · ChatGPT · P₁ 全卷</h2>
+    <section id="bio" aria-labelledby="bio-title">
+      <h2 id="bio-title">普生期末 <code>bio</code></h2>
+      <div class="prompt-header">
+        <h3>給出題 AI 的提示詞</h3>
+        <button type="button" data-copy="bio-prompt">複製 bio 提示詞</button>
+      </div>
+      <pre id="bio-prompt" tabindex="0">你是這個倉庫的倉管。README.md 是總則；subjects/bio/manifest.md 是這一科的規格；其他檔案是庫存貨品，只能照這兩份取用、加工、出貨。
+只讀 bio 這一科，不要讀別科的母版或範本。
+
+開工前：
+1. 讀完 README.md、subjects/bio/manifest.md、manifest 列出的母版和範本。文字版按原題序讀，PDF 逐頁看版面、欄序、選項和圖。
+2. 先交「入庫回報」，列出各檔名與頁數。缺檔列在最前面，等補齊再製卷。用原話抄出本科的作答串、抽題表與契約環，以及總則第 2–4 節的交卷格式和品質底線。
+3. 我回「核可」才開工。
+
+開工後：
+・作答三份母版的出題碼，作答即出題，交兩份：元語言考卷（題Quiz）、錯誤預測答案本；各附一份 .txt。
+・版面、行序、欄位照本科範本；品質不得低於範本。規格沒寫的先問我，不要自己補。
+・交卷前執行 python tools/check.py bio 考卷.txt 答案本.txt，把輸出貼在最後；沒有全過不准交。
+
+這次的指令：解題。</pre>
+      <p class="details">Ch9、12、13、14、15、29、30 · 選擇 50 · P₁／TTa／TSn 17／17／16</p>
+      <p>實考作答串 <code>ACECABCBBE ACCCDBBECD DCBDCAABBC BDACBDAACC BBBACAABBD</code></p>
       <ul>
-        <li>
-          <div><a href="./P2_P1_quiz.pdf" type="application/pdf">元語言考卷（題Quiz）</a><span class="filename">P2_P1_quiz.pdf · <a href="./example_P2_P1_quiz.txt">文字版</a></span></div>
-          <p class="details">A4 直式雙欄 · 4 頁 · 50 題</p>
-        </li>
-        <li>
-          <div><a href="./P2_P1_answers.pdf" type="application/pdf">錯誤預測答案本</a><span class="filename">P2_P1_answers.pdf · <a href="./example_P2_P1_answers.txt">文字版</a></span></div>
-          <p class="details">A4 直式單欄 · 4 頁 · 50 題</p>
-        </li>
+        <li><a href="./subjects/bio/manifest.md">科目規格與抽題表</a> · <a href="./subjects/bio/config.json">檢查參數</a></li>
+        <li>母版 <a href="./subjects/bio/templates/bio_template_P1.pdf">P₁（6 頁）</a> · <a href="./subjects/bio/templates/bio_template_TTa.pdf">TTa（6 頁）</a> · <a href="./subjects/bio/templates/bio_template_TSn.pdf">TSn（6 頁）</a> · <a href="./subjects/bio/templates/bio_templates_all.txt">三份母版全文</a></li>
+        <li><a href="./subjects/bio/examples/bio_P2_50_quiz.pdf">範本一 · Claude 考卷（2 頁）</a> · <a href="./subjects/bio/examples/bio_P2_50_quiz.txt" aria-label="範本一 · Claude 考卷（2 頁）文字版">文字版</a></li>
+        <li><a href="./subjects/bio/examples/bio_P2_50_answers.pdf">範本一 · Claude 答案本（4 頁）</a> · <a href="./subjects/bio/examples/bio_P2_50_answers.txt" aria-label="範本一 · Claude 答案本（4 頁）文字版">文字版</a></li>
+        <li><a href="./subjects/bio/examples/bio_P2_P1_quiz.pdf">範本二 · ChatGPT 考卷（4 頁）</a> · <a href="./subjects/bio/examples/bio_P2_P1_quiz.txt" aria-label="範本二 · ChatGPT 考卷（4 頁）文字版">文字版</a></li>
+        <li><a href="./subjects/bio/examples/bio_P2_P1_answers.pdf">範本二 · ChatGPT 答案本（4 頁）</a> · <a href="./subjects/bio/examples/bio_P2_P1_answers.txt" aria-label="範本二 · ChatGPT 答案本（4 頁）文字版">文字版</a></li>
       </ul>
+    </section>
+    <section id="handoff" aria-labelledby="handoff-title">
+      <h2 id="handoff-title">交接給 ChatGPT</h2>
+      <p><a href="./HANDOFF_ChatGPT.md">Claude 的交接說明</a> · <a href="https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji">Claude 回跑包</a></p>
     </section>
   </main>
+  <div id="copy-status" role="status"></div>
+  <script>
+    const status = document.querySelector("#copy-status");
+    let clearStatus;
+    for (const button of document.querySelectorAll("[data-copy]")) {
+      button.addEventListener("click", async () => {
+        const prompt = document.getElementById(button.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(prompt.textContent);
+          status.textContent = "已複製提示詞";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(prompt);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = "已選取提示詞，請複製";
+        }
+        clearTimeout(clearStatus);
+        clearStatus = setTimeout(() => { status.textContent = ""; }, 3000);
+      });
+    }
+  </script>
 </body>
 </html>
