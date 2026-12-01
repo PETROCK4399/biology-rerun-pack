@@ -1,0 +1,9 @@
+{
+  "subject": "chem6",
+  "name": "普化 Ch6 熱化學（Zumdahl 6A–6G）",
+  "trace": "CEBDACCDDDAABDDBACBCCBACAC",
+  "n_choice": 26,
+  "n_nonchoice": 2,
+  "ring": ["對象", "方向", "層級", "條件", "必要", "手誤"],
+  "require_formula": true
+}
