@@ -1,0 +1,1763 @@
+普生期末｜母版 × 出題碼（區記錄版）｜作答即出題（P₁ 50＋TTa 41＋TSn 50）
+給 AI 的交接提示｜EE（拍照即用）
+左欄是已知人類試題（母版），右欄是出題碼。母版按「區」分組：同一區的題共用一條機制。你是考生，也是出題者：作答即出題。
+每一區照修飾器跑
+　0 錨：先寫本區共同式的錨點（字面；本區每個新題幹都要用到）
+　1 答母版：在 @題 寫 鎖（題幹哪個字鎖住鏈上哪一站）與 答（字母）
+　2 移鎖：把鎖沿契約的鏈移一站，寫出新鎖與新正解
+　3 出新題：寫成引用句「…」，錨點位置留 …，不寫問句；誘答各由一個突變運算子造出
+　4 zip：成對的兩題，B 題幹 ≙ A 題幹套 swap「x」≙「y」，整組只用一個運算子
+　5 圖：有 圖(y, x) 的區，照規格在 P₂ 考卷畫出判讀圖（用標籤點 U／V、X／Y 等）；至少一題寫 In the figure，用到縱軸原字
+修飾器　母版沒答到、新鎖看不到、兩個選項同時成立、引用句是問句、讀法是主題名詞、沒用到錨、zip 差不只一個運算子、有圖規格卻沒有題從圖出，都駁回重來，最多三次；駁回記進錯步簿。
+交卷　一輪刷題交兩份，版面照範本，品質不得低於範本：
+　① 元語言考卷（題Quiz）：50 題，第 n 題取自 P₁／TTa／TSn 其中一份母版的第 n 題（17／17／16），依章分 7 區；正解字母照實考作答串（Trace Aligned）。範本 P2_50_quiz_2p.pdf、P2_P1_quiz.pdf。每題固定四行：
+　　題Quiz｜引用句 …
+　　@題("讀法", ["新鎖"], "知識面", "母版題號")
+　　def 讀法(): yield {"值": "□"}
+　　A) … B) … C) … D) …
+　　讀法要寫成問法（這是哪一期、幾條重組），不能是主題名詞（孔道電位、煞車）。卷上不印正解、解析、色塊。
+　② 錯誤預測答案本：A4 直式單欄、無色塊、無灰線。範本 P2_50_answers.pdf、P2_P1_answers.pdf。每題：
+　　@題("題號", ["錨點一", "錨點二"], 單選, "讀法")　＃ 錨點逐字在題幹，一到兩個
+　　def 題號(): return {"值": "正解", "答": "字母"}
+　　⚑ 選 X = 錯誤類型（誘答）　› 刪去　理由
+　　+ 推理一　+ 推理二　+ ∴ 作答 ≙ 字母　正解
+本模板供題（P₂ 題號）　見各模板段首
+
+1. if-elif-andOnlyIf｜出題修飾器（區 ≙ 共同機制）
+def ifAndOnlyIf(區, 契約, 上限=3):            # 出題修飾器：一區 ≙ 一條共同機制
+    鏈, 運算子 = 契約.鏈, 契約.突變
+    def 裝飾(區函式):
+        def wrapper():
+            錨 = yield 區.共同式錨點()             # 先寫本區的共同式錨點（字面）
+            for 母版 in 區函式():                  # for q in [...]：左欄人類母版
+                for 次 in range(上限):
+                    答 = yield 母版.作答(鏈)        # 答母版：找鎖 ↵ 往下游推 ↵ 字母
+                    新鎖 = 答.鎖.移一站(鏈)         # 作答即出題：鎖沿鏈移一站
+                    正解 = 鏈.往下游推(新鎖)
+                    誘答 = [op(正解, 鏈) for op in 運算子]
+                    if 答.字母 not in 母版.選項:
+                        yield 駁回(母版, "母版沒答到")
+                    elif not 新鎖.題幹看得到:
+                        yield 駁回(母版, "新鎖要寫成題幹看得到的條件")
+                    elif not 唯一(正解, 誘答):
+                        yield 駁回(母版, "兩個選項同時成立")
+                    elif 新題.引用句.有問號:
+                        yield 駁回(母版, "引用句不寫問句")
+                    elif 新題.讀法.是主題名詞:
+                        yield 駁回(母版, "讀法要寫成問法，不是主題名詞")
+                    elif not any(a in 新題.引用句 for a in 錨):
+                        yield 駁回(母版, "區1 沒用到共同式錨點")
+                    andOnlyIf 答到 and 看得到 and 唯一 and 用到錨:
+                        yield 印題(新題); break
+                else: yield (母版, "待查")
+            for A, B in 區.zip:                   # zip 對照：同機制、換一個變數
+                if swap(A.引用句) != B.引用句 or len(swap.運算子) != 1:
+                    yield 駁回((A, B), "區2 兩題差異不只一個運算子")
+            if 區.圖 and not any(題.從圖 for 題 in 區):
+                yield 駁回(區, "區3 有圖規格卻沒有題從圖出")
+            andOnlyIf 區1 and 區2 and 區3:
+                yield 交卷(區)
+        return wrapper
+    return 裝飾
+
+2. if-elif-andOnlyIf｜契約一圈一圈加上去
+契約Ch9 = 契約(
+    鏈 = "訊號 ↵ 受體 ↵ 轉換（G 蛋白換 GTP／RTK 二聚、磷酸化）↵ 第二傳訊者（cAMP、"
+         "IP₃／DAG、Ca²⁺）↵ 激酶串 ↵ 反應；關閉：GTP 水解、PDE、磷酸酶；凋亡煞車",
+    突變 = [鄰節, 方向倒, 層級錯, 對象錯])
+契約Ch12 = 契約Ch9.加一圈(鏈 = "G₁ ↵ S ↵ G₂ ↵ M ↵ 胞質分裂；煞車：附著、密度、cyclin–Cdk、檢查點",
+                          突變 = [計數錯])
+契約Ch13 = 契約Ch12.加一圈(鏈 = "S ↵ 前期 I（聯會、交叉）↵ 中期 I ↵ 後期 I（分同源）↵ 減 II（分姐妹）↵ n＋n",
+                           突變 = [MI／MII 互換, 多加條件])
+契約Ch14 = 契約Ch13.加一圈(鏈 = "配子分離 ↵ 獨立分配 ↵ 乘法／反面 ↵ 顯性類型（完全、不完全、共顯、多基因、多效）",
+                           突變 = [少乘一次, 正反面互換, 分母沒改])
+契約Ch15 = 契約Ch14.加一圈(鏈 = "連鎖與重組率 ↵ 性聯（X：母給子、父給女）↵ 不分離 ↵ 結構改變 ↵ 銘印、粒線體母系",
+                           突變 = [性別互換])
+契約Ch29 = 契約Ch15.加一圈(鏈 = "輪藻共有特徵 ↵ 陸生衍徵 ↵ 世代交替（配子體 n ↵ 配子 ↵ 2n 孢子體 ↵ 減數 ↵ 孢子 n）"
+                                 " ↵ 苔蘚（配子體優勢、精子游水）↵ 維管（孢子體優勢、木質部）",
+                           突變 = [世代互換, 倍性錯])
+契約Ch30 = 契約Ch29.加一圈(鏈 = "胚珠（珠被、大孢子、雌配子體）↵ 花粉（雄配子體）↵ 授粉 ↵ 雙受精（胚 2n、胚乳 3n）"
+                                 " ↵ 胚珠成種子、子房成果實 ↵ 裸子／被子、單子葉／真雙子葉",
+                           突變 = [胚珠／子房互換])
+契約區 = 契約(區1 = "同區每題的題幹都用到共同式錨點（字面）",
+              區2 = "zip(A, B)：A 題幹套 swap 後逐字等於 B，整組只用一個運算子",
+              區3 = "有 圖(y, x) 的區：在 P₂ 畫出判讀圖，至少一題寫 In the figure，並用到縱軸字面")
+
+def 交卷(全卷):                         # 一輪刷題 ≙ 元語言考卷＋錯誤預測答案本
+    抽 = 輪替(P₁, TTa, TSn, 每格一題, 17／17／16)              # P₂：50 題一份
+    考卷 = [題Quiz(題.引用句, 題.讀法, 題.新鎖, 題.知識面, 題.母版, 題.選項) for 題 in 抽]   # 元語言：版面照範本
+    答案本 = [錯誤預測(題.錨點[:2], 題.值, 題.答, ⚑ = 題.預測錯選, 刪去 = 題.理由, 加 = 題.推理) for 題 in 抽]
+    andOnlyIf 版面(考卷, 答案本) == 範本: yield 考卷, 答案本
+
+# ═══════ 母版：P₁（50 題，16 區）═══════
+# 均質 P₂ 抽題表（17 題）：17 題：Q01 Q04 Q07 Q10 Q13 Q16 Q19 Q22 Q25 Q28 Q31 Q34 Q37 Q40 Q43 Q45 Q46
+
+# ══ 區 Ch9-A｜細胞訊息傳遞｜接收與傳訊者 ══
+@ifAndOnlyIf("區 Ch9-A", 契約Ch9)
+def 區Ch9A():   # 接收與傳訊者
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q01, Q02), (Q05, Q06)]
+    for q in [Q01, Q02, Q05, Q06]:
+
+    # 母版｜P₁ Q01
+    """A peptide hormone reaches liver and muscle cells. Only the liver cells have its receptor. Which step most directly restricts the response to liver cells?
+    A) Signal reception
+    B) Hormone transport in blood
+    C) DNA replication
+    D) Hormone secretion by the source cell
+    E) Identical ligand binding in both tissues"""
+    @題("which step most", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q02
+    """A neurotransmitter binds a receptor that immediately opens an ion pore. Which change can occur before any new gene transcription?
+    A) Transcription of a new channel gene
+    B) Replication of the receptor gene
+    C) A change in membrane potential or intracellular ion concentration
+    D) Synthesis of a new receptor protein"""
+    @題("which change can", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q01 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q05
+    """An extracellular peptide hormone triggers cAMP production inside a cell. Which component is the second messenger?
+    A) cAMP
+    B) The extracellular peptide
+    C) The cell-surface receptor
+    D) Adenylyl cyclase
+    E) Protein kinase A"""
+    @題("which component is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q06
+    """Phospholipase C cleaves a membrane phospholipid into IP3 and DAG. Which product remains associated with the plasma membrane?
+    A) IP3
+    B) DAG
+    C) Free calcium ions
+    D) cAMP"""
+    @題("which product remains", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q05 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch9-B｜細胞訊息傳遞｜卡點與補入：上游壞、下游補 ══
+@ifAndOnlyIf("區 Ch9-B", 契約Ch9)
+def 區Ch9B():   # 卡點與補入：上游壞、下游補
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q03, Q04), (Q07, Q08)]
+    圖(y="activity along the pathway",
+      x=["receptor", "G protein", "AC", "cAMP", "PKA", "response"])   # 畫在 P₂ 考卷
+    for q in [Q03, Q04, Q07, Q08]:
+
+    # 母版｜P₁ Q03
+    """A drug blocks adenylyl cyclase, but protein kinase A is functional. A membrane-permeable cAMP analog is then added. What is most likely?
+    A) The inhibited cyclase itself resumes cAMP synthesis.
+    B) Receptor binding must be repaired before the analog can act.
+    C) The analog must first hydrolyze GTP.
+    D) The analog directly replaces IP3 at every ER channel.
+    E) Protein kinase A can activate despite the cyclase block."""
+    @題("what is most", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q04
+    """In a pathway K1 activates K2, and K2 activates a transcription factor. K1 is inhibited, but mutant K2 is constitutively active. What is predicted?
+    A) The transcription factor must remain inactive.
+    B) K2 must become a cell-surface receptor.
+    C) The transcription factor can still be activated.
+    D) The order of K1 and K2 must reverse."""
+    @題("what is predicted", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q03 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q07
+    """A target enzyme is inactive when phosphorylated. Its kinase is active, while its phosphatase is inhibited. What is the expected effect?
+    A) More target enzyme becomes unphosphorylated and active.
+    B) The target loses phosphate more rapidly.
+    C) More target enzyme remains phosphorylated and inactive.
+    D) Kinase activity necessarily stops.
+    E) Phosphorylation has no effect on the stated target."""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q08
+    """Ced-9 normally inhibits a caspase cascade. Mutant Ced-9 cannot be inactivated by a death signal. What is most directly expected?
+    A) Caspases activate more strongly.
+    B) The caspase cascade remains inhibited.
+    C) More apoptotic bodies immediately form.
+    D) The death signal directly replaces caspase activity."""
+    @題("what is most", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q07 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch12-A｜細胞週期｜週期時序與計數 ══
+@ifAndOnlyIf("區 Ch12-A", 契約Ch12)
+def 區Ch12A():   # 週期時序與計數
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q10, Q12)]
+    圖(y="DNA per cell",
+      x=["G1", "S", "G2", "M", "after cytokinesis"])   # 畫在 P₂ 考卷
+    for q in [Q09, Q10, Q12]:
+
+    # 母版｜P₁ Q09
+    """A cell has 2n = 4. During mitotic anaphase, sister centromeres have separated but cytokinesis has not occurred. How many chromosomes and DNA molecules are in the entire cell?
+    A) 4 chromosomes; 4 DNA molecules
+    B) 8 chromosomes; 8 DNA molecules
+    C) 4 chromosomes; 8 DNA molecules
+    D) 8 chromosomes; 16 DNA molecules
+    E) 2 chromosomes; 4 DNA molecules"""
+    @題("how many chromosomes", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q10
+    """A drug leaves cycling cells with unreplicated DNA, and none enters DNA synthesis. Which transition is most directly blocked?
+    A) Separation of sister chromatids
+    B) Chromosome alignment at metaphase
+    C) Cell plate assembly
+    D) Exit from telophase
+    E) Passage from G1 into S phase"""
+    @題("which transition is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q12
+    """An M-phase cyclin cannot be degraded, so its cyclin-Cdk complex stays active after chromosomes separate. Which process is most likely delayed?
+    A) The earlier initiation of DNA replication
+    B) Permanent destruction of all Cdk proteins
+    C) Normal exit from M phase
+    D) Synapsis of homologous chromosomes"""
+    @題("which process is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q10 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch12-B｜細胞週期｜分裂的機械與煞車 ══
+@ifAndOnlyIf("區 Ch12-B", 契約Ch12)
+def 區Ch12B():   # 分裂的機械與煞車
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q11, Q14)]
+    for q in [Q11, Q14, Q13]:
+
+    # 母版｜P₁ Q11
+    """An animal cell forms two daughter nuclei, but an actin inhibitor prevents a cleavage furrow. Which interpretation is best?
+    A) Nuclear division succeeded, but cytokinesis failed.
+    B) Homologous chromosomes underwent synapsis.
+    C) DNA replication never occurred.
+    D) Nuclear division failed before chromosome separation.
+    E) Both DNA synthesis and mitosis were blocked."""
+    @題("which interpretation is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q14
+    """During anaphase, overlapping nonkinetochore microtubules slide past one another. What is their most direct contribution?
+    A) Condensing chromatin before mitosis
+    B) Pairing homologous chromosomes
+    C) Pushing the spindle poles farther apart
+    D) Duplicating centromeres
+    E) Building the actin cleavage ring"""
+    @題("what is their", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q11 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q13
+    """Normal fibroblasts stop dividing in suspension and resume division after attaching to a surface. Which property does this demonstrate?
+    A) Density-dependent inhibition
+    B) Growth-factor independence
+    C) Anchorage dependence
+    D) Metastatic capacity"""
+    @題("which property does", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch13-A｜減數分裂與生活史｜分的是誰：同源 vs 姐妹 ══
+@ifAndOnlyIf("區 Ch13-A", 契約Ch13)
+def 區Ch13A():   # 分的是誰：同源 vs 姐妹
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q15, Q20)]
+    圖(y="number per cell",
+      x=["G1", "after S", "after meiosis I", "after meiosis II"])   # 畫在 P₂ 考卷
+    for q in [Q15, Q20, Q16]:
+
+    # 母版｜P₁ Q15
+    """A cell contains tetrads held together at chiasmata after synapsis. Which stage best matches this observation?
+    A) Prophase of mitosis
+    B) Metaphase II of meiosis
+    C) Telophase of mitosis
+    D) Late prophase I of meiosis"""
+    @題("which stage best", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q20
+    """Homologs have already separated in meiosis I. A haploid cell now separates sister chromatids toward opposite poles. Which stage is occurring?
+    A) Prophase I
+    B) Metaphase I
+    C) Anaphase I
+    D) Anaphase II
+    E) Telophase I"""
+    @題("which stage is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q15 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q16
+    """Exactly one crossover occurs between two nonsister chromatids between genes A and B in an AB/ab tetrad. How many of its four chromatids are recombinant for these genes?
+    A) 0
+    B) 2
+    C) 1
+    D) 3
+    E) 4"""
+    @題("how many of", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch13-B｜減數分裂與生活史｜組合與生活史 ══
+@ifAndOnlyIf("區 Ch13-B", 契約Ch13)
+def 區Ch13B():   # 組合與生活史
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q18, Q19)]
+    for q in [Q17, Q18, Q19]:
+
+    # 母版｜P₁ Q17
+    """In metaphase I, each homologous pair orients independently. Is it possible for all maternally inherited homologs to face the same pole in one cell?
+    A) No; each pole must receive equal numbers of maternal and paternal homologs.
+    B) Yes; independent orientation does not require maternal and paternal homologs to alternate.
+    C) No; maternal homologs can never face the same pole.
+    D) Yes; but only after an extra round of DNA replication."""
+    @題("is it possible", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q18
+    """In a haploid-dominant fungal life cycle, the zygote undergoes meiosis immediately after fertilization. Which stage is diploid?
+    A) The mature haploid mycelium
+    B) The meiotic spores
+    C) The haploid mating cells
+    D) All stages between successive zygotes
+    E) The zygote"""
+    @題("which stage is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q19
+    """A single parent produces offspring by mitotic budding, without gamete fusion. Ignoring mutation, how should the offspring compare genetically with the parent?
+    A) They receive half their nuclear genes from an unrelated parent.
+    B) They must all be haploid.
+    C) They are genetic clones of the parent.
+    D) They are recombinant products of meiosis I."""
+    @題("ignoring mutation how", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q18 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch14-A｜孟德爾遺傳｜乘法與反面 ══
+@ifAndOnlyIf("區 Ch14-A", 契約Ch14)
+def 區Ch14A():   # 乘法與反面
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q22, Q27)]
+    圖(y="probability all offspring match",
+      x=["1", "2", "3", "4", "8"])   # 畫在 P₂ 考卷
+    for q in [Q22, Q27, Q21, Q23]:
+
+    # 母版｜P₁ Q22
+    """If an Aa plant is crossed with aa, what is the probability that all eight independently produced offspring show the dominant phenotype?
+    A) 1/2
+    B) 1/8
+    C) 1/256
+    D) 1/16
+    E) 1/128"""
+    @題("if an aa", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q27
+    """For a fully penetrant autosomal dominant trait, an Aa parent and an aa parent have three unaffected children. Assuming independent births, what is the chance the fourth child is affected?
+    A) 1/2
+    B) 1/16
+    C) 7/8
+    D) 3/4"""
+    @題("assuming independent births", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q22 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q21
+    """A heterozygous Aa parent makes gametes under normal segregation. Which allele combination is expected in each gamete at this locus?
+    A) Both A and a together
+    B) Only A because A is dominant
+    C) Only a because gametes are haploid
+    D) Either A or a, with equal probability"""
+    @題("which allele combination", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q23
+    """For AaBb × AaBb with independent assortment and complete dominance, what fraction of offspring show at least one recessive phenotype?
+    A) 9/16
+    B) 7/16
+    C) 1/16
+    D) 3/16"""
+    @題("for aabb aabb", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch14-B｜孟德爾遺傳｜顯性類型 ══
+@ifAndOnlyIf("區 Ch14-B", 契約Ch14)
+def 區Ch14B():   # 顯性類型
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q24, Q25)]
+    for q in [Q24, Q25, Q26, Q28]:
+
+    # 母版｜P₁ Q24
+    """A person with blood type AB displays both A and B antigens on red cells as distinct products. Which inheritance pattern does this illustrate?
+    A) Complete dominance
+    B) Incomplete dominance
+    C) Recessive epistasis
+    D) Codominance
+    E) Independent assortment"""
+    @題("which inheritance pattern", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q25
+    """In a model, three independently inherited loci each add to pigment amount. Several genotype combinations yield intermediate shades. Which pattern is most consistent?
+    A) Pleiotropy
+    B) Complete dominance at one locus
+    C) Polygenic inheritance
+    D) Y-linked inheritance"""
+    @題("which pattern is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q24 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q26
+    """In a hypothetical plant, A_ prevents pigment regardless of B, whereas every aa plant is pigmented. In AaBb × AaBb, what fraction is unpigmented?
+    A) 3/4
+    B) 9/16
+    C) 1/4
+    D) 1/16
+    E) 3/16"""
+    @題("in aabb aabb", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q28
+    """A dominant allele is rare in a population. Why does its low frequency not make it recessive?
+    A) A dominant allele must occur in over half the population.
+    B) Dominance describes the heterozygote phenotype, not allele frequency.
+    C) Rare alleles cannot affect a phenotype.
+    D) Dominant alleles occur only on Y chromosomes.
+    E) All carriers of a dominant allele must be homozygous."""
+    @題("why does its", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch15-A｜染色體遺傳｜性聯：X 與 Y ══
+@ifAndOnlyIf("區 Ch15-A", 契約Ch15)
+def 區Ch15A():   # 性聯：X 與 Y
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q29, Q32)]
+    for q in [Q29, Q32]:
+
+    # 母版｜P₁ Q29
+    """An X-linked recessive trait has full penetrance. The father is affected and the mother is a carrier. Assuming equal sex probability, what fraction of all children are affected daughters?
+    A) 1/2
+    B) 1/4
+    C) 3/4
+    D) 0"""
+    @題("assuming equal sex", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q32
+    """An XY father carries an allele in the nonrecombining region of his Y chromosome. Under normal XX/XY inheritance, who receives this paternal allele?
+    A) All children
+    B) All daughters and no sons
+    C) Half the daughters and half the sons
+    D) All sons and no daughters"""
+    @題("under normal xxxy", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q29 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch15-B｜染色體遺傳｜連鎖與地圖 ══
+@ifAndOnlyIf("區 Ch15-B", 契約Ch15)
+def 區Ch15B():   # 連鎖與地圖
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q30, Q31)]
+    圖(y="map position (map units)",
+      x=["0", "5", "10", "15", "20"])   # 畫在 P₂ 考卷
+    for q in [Q30, Q31]:
+
+    # 母版｜P₁ Q30
+    """A heterozygote has linked alleles in repulsion, Ab/aB. Recombination frequency is 20%. In a testcross, what fraction of offspring is expected to be aabb?
+    A) 20%
+    B) 40%
+    C) 10%
+    D) 50%
+    E) 80%"""
+    @題("in a testcross", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q31
+    """On a linear genetic map, A-B = 10 map units, B-C = 5, and A-C = 15. Which gene lies between the other two?
+    A) A
+    B) B
+    C) C
+    D) All three occupy the same locus"""
+    @題("which gene lies", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q30 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch15-C｜染色體遺傳｜數目與結構改變 ══
+@ifAndOnlyIf("區 Ch15-C", 契約Ch15)
+def 區Ch15C():   # 數目與結構改變
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q33, Q34)]
+    for q in [Q33, Q34]:
+
+    # 母版｜P₁ Q33
+    """In a species with 2n = 6, a normal gamete fuses with a gamete missing one chromosome. How should the resulting zygote be described?
+    A) 5 chromosomes; monosomic
+    B) 7 chromosomes; trisomic
+    C) 6 chromosomes; normal diploid
+    D) 3 chromosomes; haploid
+    E) 9 chromosomes; triploid"""
+    @題("how should the", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q34
+    """A fragment from chromosome 4 becomes attached to nonhomologous chromosome 11. What is this type of chromosomal rearrangement?
+    A) Deletion
+    B) Inversion
+    C) Translocation
+    D) Duplication"""
+    @題("what is this", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q33 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch29-A｜無種子植物｜陸生衍徵 ══
+@ifAndOnlyIf("區 Ch29-A", 契約Ch29)
+def 區Ch29A():   # 陸生衍徵
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q36, Q42)]
+    for q in [Q36, Q42, Q35]:
+
+    # 母版｜P₁ Q36
+    """Damage destroys the localized dividing cells at root and shoot tips. Which function of apical meristems is most directly reduced?
+    A) Water conduction through mature xylem
+    B) Protection by a mature spore wall
+    C) Fusion of sperm and egg
+    D) Elongation through production of new cells"""
+    @題("which function of", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q42
+    """A coating seals the stomatal pores of a leaf without damaging its internal tissues. Which process is most directly reduced?
+    A) Production of pollen in anthers
+    B) Gas exchange between the air and internal tissues
+    C) Conversion of spores into seeds
+    D) Transport along every phloem tube"""
+    @題("which process is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q36 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q35
+    """A mutant land plant produces spores whose walls lack sporopollenin. Which ability is most directly weakened?
+    A) Sugar transport through phloem
+    B) Resistance to drying and harsh conditions
+    C) Pairing of homologous chromosomes
+    D) Production of a diploid embryo before fertilization
+    E) Formation of an ovary around a sporangium"""
+    @題("which ability is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch29-B｜無種子植物｜世代交替：誰優勢 ══
+@ifAndOnlyIf("區 Ch29-B", 契約Ch29)
+def 區Ch29B():   # 世代交替：誰優勢
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q37, Q41)]
+    圖(y="relative size of generation",
+      x=["moss", "fern", "seed plant"])   # 畫在 P₂ 考卷
+    for q in [Q37, Q41, Q40]:
+
+    # 母版｜P₁ Q37
+    """In a moss, flagellated sperm reach a nonmotile egg. Fertilization and retention of the young embryo occur in which structure?
+    A) Archegonium
+    B) Antheridium
+    C) Sporangium
+    D) Rhizoid
+    E) Seed coat"""
+    @題("fertilization and retention", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q41
+    """A young fern with roots and fronds continues normal long-term growth after its original gametophyte dies. What does this demonstrate about the fern plant?
+    A) Its sporophyte must remain dependent on a living gametophyte.
+    B) Its sporophyte can be nutritionally independent.
+    C) Its roots and fronds are a haploid female gametophyte.
+    D) It is a pollen-producing male gametophyte."""
+    @題("what does this", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q37 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q40
+    """A seedless vascular plant makes one type of spore, which develops into a gametophyte bearing both antheridia and archegonia. This is _____.
+    A) Heterospory
+    B) Production of diploid gametes
+    C) Homospory
+    D) Gymnosperm seed production
+    E) A life cycle without meiosis"""
+    @題("this is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch29-C｜無種子植物｜固著與維管 ══
+@ifAndOnlyIf("區 Ch29-C", 契約Ch29)
+def 區Ch29C():   # 固著與維管
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q38, Q39)]
+    for q in [Q38, Q39]:
+
+    # 母版｜P₁ Q38
+    """Moss rhizoids attach the gametophyte to a surface but lack specialized vascular conducting cells. Their primary role is _____.
+    A) Anchorage to the substrate
+    B) Long-distance xylem transport
+    C) Production of pollen tubes
+    D) Enclosure of ovules in an ovary"""
+    @題("their primary role", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q39
+    """A seedless vascular plant has microphylls, each with a single vein. Which group does it belong to?
+    A) Mosses
+    B) Green algae
+    C) Lycophytes
+    D) Angiosperms"""
+    @題("which group does", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q38 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch30-A｜種子植物｜胚珠、花粉與雙受精 ══
+@ifAndOnlyIf("區 Ch30-A", 契約Ch30)
+def 區Ch30A():   # 胚珠、花粉與雙受精
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q43, Q46)]
+    圖(y="ploidy (n)",
+      x=["seed coat", "embryo", "endosperm"])   # 畫在 P₂ 考卷
+    for q in [Q43, Q46, Q44]:
+
+    # 母版｜P₁ Q43
+    """A diploid seed parent is AA, and the pollen parent is aa. After normal fertilization, what genotypes are expected in the seed coat and embryo, respectively?
+    A) Aa; Aa
+    B) AA; Aa
+    C) AA; aa
+    D) aa; Aa
+    E) Aa; AA"""
+    @題("after normal fertilization", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q46
+    """In an angiosperm, one sperm fertilizes the egg, but the other cannot fuse with the central cell. Which process is most directly disrupted?
+    A) Endosperm formation
+    B) Formation of the diploid zygote
+    C) Formation of the maternal integuments
+    D) Production of the original pollen grain"""
+    @題("which process is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q43 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q44
+    """A flowering plant can deliver sperm to an ovule without a film of external water. Which structure most directly enables this delivery?
+    A) A pollen tube
+    B) A moss rhizoid
+    C) A fern sorus
+    D) An open stomatal pore"""
+    @題("which structure most", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch30-B｜種子植物｜花、果實與種子的好處 ══
+@ifAndOnlyIf("區 Ch30-B", 契約Ch30)
+def 區Ch30B():   # 花、果實與種子的好處
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q47, Q49), (Q48, Q50)]
+    for q in [Q47, Q49, Q48, Q50, Q45]:
+
+    # 母版｜P₁ Q47
+    """A treatment stimulates an ovary to enlarge into a fruit even though no fertilization occurs. Which outcome is consistent with this experiment?
+    A) A fruit without sexually formed embryos
+    B) A diploid embryo formed by normal fertilization in every ovule
+    C) Triploid endosperm formed by normal double fertilization
+    D) Pollen grains produced by the ovary wall
+    E) Seeds composed only of zygote-derived tissue"""
+    @題("which outcome is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q49
+    """Before fertilization, a seed plant encloses its ovules inside an ovary formed by a carpel. Which group is identified by this feature?
+    A) Conifers with exposed ovules
+    B) Angiosperms
+    C) Mosses
+    D) Homosporous ferns"""
+    @題("which group is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q47 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q48
+    """A dry fruit has hooks that attach to animal fur. Which event is most directly promoted?
+    A) Transfer of pollen to a stigma
+    B) Seed dispersal away from the parent plant
+    C) Formation of meiotic spores inside an anther
+    D) Fertilization of an egg within an ovule"""
+    @題("which event is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q50
+    """Viable seeds remain dormant in dry soil for years and germinate after favorable rain. What advantage of seeds is illustrated?
+    A) Meiosis must occur before a seed can store food.
+    B) Each seed is a single spore cell.
+    C) No embryo exists until rain arrives.
+    D) Survival can extend until conditions favor germination.
+    E) Seeds must germinate continuously in every season."""
+    @題("what advantage of", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q48 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q45
+    """Compared with an inconspicuous wind-pollinated flower, a flower with brightly colored petals is more likely specialized for _____.
+    A) Long-distance xylem transport
+    B) Fertilization by swimming sperm in open water
+    C) Animal-mediated pollination
+    D) Seed dispersal after fruit ripening
+    E) Meiosis replacing fertilization"""
+    @題("compared with an", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ═══════ 母版：TTa（41 題，13 區）═══════
+# 均質 P₂ 抽題表（17 題）：17 題：Q02 Q05 Q08 Q12 Q14 Q17 Q20 Q23 Q29 Q32 Q35 Q38 Q41 Q44 Q47 Q48 Q50
+
+# ══ 區 Ch9-A｜細胞訊息傳遞｜接收：範圍與特異性 ══
+@ifAndOnlyIf("區 Ch9-A", 契約Ch9)
+def 區Ch9A():   # 接收：範圍與特異性
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q01, Q07)]
+    for q in [Q01, Q07, Q03]:
+
+    # 母版｜TTa Q01
+    """A secreted growth factor stimulates nearby cells without entering the bloodstream. Which signaling mode is this?
+    A) paracrine signaling
+    B) endocrine signaling
+    C) synaptic signaling
+    D) gap-junction signaling
+    E) direct contact of membrane proteins"""
+    @題("which signaling mode", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q07
+    """Two cell types bind the same hormone but produce different responses. Which explanation best fits the specificity of cell signaling?
+    A) Identical downstream proteins and pathways in both cell types
+    B) Hormone-induced replacement of the genetic code
+    C) Complete absence of protein in one cell type
+    D) Identical responses in all cells that bind the hormone
+    E) Different sets of intracellular relay and response proteins"""
+    @題("which explanation best", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q01 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q03
+    """A receptor tyrosine kinase binds its ligand and dimerizes normally, but its tyrosines cannot be phosphorylated. Which step is most directly impaired?
+    A) Extracellular ligand diffusion
+    B) Initial ligand binding
+    C) Docking of relay proteins at phosphorylated receptor sites
+    D) Receptor dimerization
+    E) Synthesis of the extracellular ligand"""
+    @題("which step is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch9-B｜細胞訊息傳遞｜開關：開側壞與關側壞 ══
+@ifAndOnlyIf("區 Ch9-B", 契約Ch9)
+def 區Ch9B():   # 開關：開側壞與關側壞
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q02, Q05)]
+    圖(y="response level",
+      x=["before signal", "signal on", "signal removed"])   # 畫在 P₂ 考卷
+    for q in [Q02, Q05, Q06, Q08]:
+
+    # 母版｜TTa Q02
+    """After activation, a mutant G protein cannot hydrolyze its bound GTP. What is expected?
+    A) Immediate conversion to the inactive GDP-bound form
+    B) Prolonged activation of the G protein
+    C) Failure to bind any GTP during activation
+    D) Immediate loss of effector binding despite retention of the active conformation"""
+    @題("what is expected", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q05
+    """After a brief signal raises cAMP, a drug inhibits the phosphodiesterase that degrades cAMP. What is most likely?
+    A) cAMP is cleared faster.
+    B) cAMP synthesis is directly blocked.
+    C) cAMP becomes the extracellular ligand.
+    D) Protein kinase A permanently loses its ability to bind cAMP.
+    E) cAMP persists longer, potentially prolonging the response."""
+    @題("what is most", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q02 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q06
+    """Receptor activation and IP3 production are normal, but ER IP3-gated Ca2+ channels cannot open. Which event is directly impaired?
+    A) Initial ligand binding
+    B) IP3 production by membrane phospholipid cleavage
+    C) Synthesis of the extracellular ligand
+    D) Release of stored Ca2+ from the ER into the cytosol"""
+    @題("which event is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q08
+    """After caspase activation, a dying cell packages its contents into membrane-bound bodies for phagocytic clearance. This is _____.
+    A) uncontrolled cell lysis with release of cellular contents
+    B) binary fission
+    C) apoptosis
+    D) ordinary mitotic cytokinesis"""
+    @題("this is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch12-A｜細胞週期｜週期：計數、檢查點、密度 ══
+@ifAndOnlyIf("區 Ch12-A", 契約Ch12)
+def 區Ch12A():   # 週期：計數、檢查點、密度
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q10, Q14)]
+    圖(y="DNA per cell",
+      x=["G1", "S", "G2", "M", "after cytokinesis"])   # 畫在 P₂ 考卷
+    for q in [Q10, Q14, Q09, Q12]:
+
+    # 母版｜TTa Q10
+    """One chromosome has an unattached kinetochore during mitosis. If the spindle checkpoint functions normally, which transition is delayed?
+    A) Entry into the preceding S phase
+    B) Entry into anaphase
+    C) Completion of the preceding DNA replication
+    D) Fertilization that originally formed the zygote"""
+    @題("if the spindle", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q14
+    """Normal fibroblasts stop dividing when crowded. Mutant fibroblasts remain attached to the dish but continue dividing over one another. Which control is most clearly lost?
+    A) The ability to replicate DNA
+    B) The ability to make a mitotic spindle
+    C) All dependence on attachment to a surface
+    D) The ability to synthesize proteins
+    E) Density-dependent inhibition"""
+    @題("which control is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q10 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q09
+    """A human somatic cell (2n = 46) has just completed S phase. What are its chromosome and chromatid counts, respectively?
+    A) 23; 46
+    B) 92; 92
+    C) 46; 92
+    D) 46; 46
+    E) 92; 46"""
+    @題("what are its", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q12
+    """During cytokinesis in a typical plant cell, Golgi-derived vesicles fuse near the cell center. What structure do they help form?
+    A) An actin contractile ring
+    B) An animal-type cleavage furrow
+    C) A meiotic synaptonemal complex
+    D) A cell plate that contributes to the new dividing wall"""
+    @題("what structure do", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch13-A｜減數分裂與生活史｜分的是誰與計數 ══
+@ifAndOnlyIf("區 Ch13-A", 契約Ch13)
+def 區Ch13A():   # 分的是誰與計數
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q15, Q17)]
+    圖(y="number per cell",
+      x=["G1", "after S", "after meiosis I", "after meiosis II"])   # 畫在 P₂ 考卷
+    for q in [Q15, Q17, Q16]:
+
+    # 母版｜TTa Q15
+    """Which description correctly distinguishes normal anaphase I of meiosis from anaphase of mitosis?
+    A) Sister chromatids separate while homologs stay paired.
+    B) DNA replication occurs as chromosomes move to the poles.
+    C) Homologous chromosomes separate while sister chromatids remain joined.
+    D) Every chromosome loses all of its centromeric DNA."""
+    @題("which description correctly", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q17
+    """A species has 2n = 8. After normal meiosis I and cytokinesis, but before meiosis II, each daughter cell contains _____.
+    A) 8 chromosomes, each composed of one chromatid
+    B) 8 chromosomes, each composed of two sister chromatids
+    C) 4 chromosomes, each composed of one chromatid
+    D) 4 chromosomes, each still composed of two sister chromatids"""
+    @題("after normal meiosis", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q15 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q16
+    """A crossover produces a chromosome containing both maternal and paternal DNA segments. Where does this exchange normally occur?
+    A) Between unrelated chromosomes during mitotic telophase
+    B) Between sister chromatids only after meiosis II
+    C) Between an egg and sperm before fertilization
+    D) Between nonsister chromatids of homologous chromosomes during prophase I
+    E) Between homologs during the S phase after meiosis I"""
+    @題("where does this", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch13-B｜減數分裂與生活史｜組合與恢復 2n ══
+@ifAndOnlyIf("區 Ch13-B", 契約Ch13)
+def 區Ch13B():   # 組合與恢復 2n
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q18, Q20)]
+    for q in [Q18, Q20]:
+
+    # 母版｜TTa Q18
+    """A diploid organism has three homologous chromosome pairs. Ignoring crossing over, how many different maternal/paternal chromosome combinations can independent assortment generate across many gametes?
+    A) 8
+    B) 3
+    C) 6
+    D) 9
+    E) 64"""
+    @題("ignoring crossing over", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q20
+    """In the normal sexual life cycle of a diploid animal, which event directly restores the diploid chromosome number after haploid gametes have formed?
+    A) Crossing over during prophase I
+    B) Fusion of two haploid gametes at fertilization
+    C) Separation of homologs during meiosis I
+    D) Separation of sisters during meiosis II
+    E) Mitosis of a haploid cell without chromosome duplication errors"""
+    @題("in the normal", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q18 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch14-A｜孟德爾遺傳｜機率 ══
+@ifAndOnlyIf("區 Ch14-A", 契約Ch14)
+def 區Ch14A():   # 機率
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q21, Q23)]
+    for q in [Q21, Q23, Q22, Q25]:
+
+    # 母版｜TTa Q21
+    """At an autosomal locus, Aa x Aa produces a recessive phenotype only in aa offspring. Among offspring WITHOUT the recessive phenotype, what fraction are expected to be Aa?
+    A) 1/4
+    B) 1/2
+    C) 2/3
+    D) 3/4"""
+    @題("among offspring without", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q23
+    """For two independently assorting autosomal loci, what is the probability of an aabb offspring from AaBb x AaBb?
+    A) 1/16
+    B) 3/16
+    C) 9/16
+    D) 1/4"""
+    @題("for two independently", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q21 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q22
+    """Purple flowers are completely dominant to white flowers. A testcross gives both purple and white offspring in an expected 1:1 ratio. Which pair gives the tester's genotype and the purple parent's genotype?
+    A) PP; Pp
+    B) Pp; PP
+    C) pp; PP
+    D) PP; pp
+    E) pp; Pp"""
+    @題("which pair gives", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q25
+    """Under the standard ABO inheritance model, a heterozygous type-A parent and a heterozygous type-B parent have a child. What is the probability that the child has type O blood?
+    A) 0
+    B) 1/4
+    C) 1/2
+    D) 3/4"""
+    @題("what is the", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch14-B｜孟德爾遺傳｜顯性類型與環境 ══
+@ifAndOnlyIf("區 Ch14-B", 契約Ch14)
+def 區Ch14B():   # 顯性類型與環境
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q27, Q28)]
+    圖(y="pigment amount",
+      x=["RR", "RW", "WW"])   # 畫在 P₂ 考卷
+    for q in [Q27, Q28, Q24]:
+
+    # 母版｜TTa Q27
+    """A mutation in one gene changes leaf shape, seed development, and flower pigmentation. This illustrates _____.
+    A) polygenic inheritance of one trait by many genes
+    B) pleiotropy
+    C) independent assortment of three separate genes
+    D) incomplete dominance demonstrated by an intermediate heterozygote"""
+    @題("this illustrates", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q28
+    """Genetically identical plant clones develop different phenotypes in different environments, while their DNA sequences remain unchanged. Which conclusion is best supported?
+    A) Phenotype is determined by genotype alone in every case.
+    B) Every environmental effect must change the genetic code.
+    C) Environmental conditions can influence the expression of a genotype as a phenotype.
+    D) The clones must have different chromosome numbers.
+    E) Mendelian segregation cannot occur in these plants."""
+    @題("which conclusion is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q27 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q24
+    """In a flower species, RR is red, WW is white, and RW is pink because of incomplete dominance. What phenotypic ratio is expected from RW x RW?
+    A) All pink
+    B) 3 pink : 1 white
+    C) 3 red : 1 white
+    D) 1 red : 1 white, with no pink
+    E) 1 red : 2 pink : 1 white"""
+    @題("what phenotypic ratio", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch15-A｜染色體遺傳｜X 的傳遞與表現 ══
+@ifAndOnlyIf("區 Ch15-A", 契約Ch15)
+def 區Ch15A():   # X 的傳遞與表現
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q29, Q32)]
+    for q in [Q29, Q32]:
+
+    # 母版｜TTa Q29
+    """A woman heterozygous for an X-linked recessive allele has children with an unaffected man. Among their SONS, what fraction are expected to express the recessive trait?
+    A) 0
+    B) 1/2
+    C) 1/4
+    D) All sons"""
+    @題("among their sons", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q32
+    """A female mammal heterozygous for an X-linked coat-color gene has patches expressing different alleles. What best explains the mosaic pattern?
+    A) Deletion of the same X chromosome from every cell
+    B) Replacement of one allele by a Y chromosome
+    C) Random X inactivation early in development, followed by clonal cell division
+    D) Repeated fertilization of each skin cell"""
+    @題("what best explains", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q29 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch15-B｜染色體遺傳｜不分離與銘印 ══
+@ifAndOnlyIf("區 Ch15-B", 契約Ch15)
+def 區Ch15B():   # 不分離與銘印
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q33, Q34)]
+    for q in [Q33, Q34]:
+
+    # 母版｜TTa Q33
+    """Meiosis I is normal, but one chromosome undergoes nondisjunction in ONE of the two cells during meiosis II. What are the four final products for that chromosome?
+    A) Two n+1 gametes and two n-1 gametes
+    B) Two normal gametes, one n+1 gamete, and one n-1 gamete
+    C) Four normal gametes
+    D) Four n+1 gametes
+    E) One normal gamete and three n-1 gametes"""
+    @題("what are the", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q34
+    """In mice, only the paternal Igf2 allele is normally expressed. The effect of a defective allele therefore depends on which parent transmits it. This illustrates _____.
+    A) X-linked recessive inheritance
+    B) independent assortment
+    C) genomic imprinting
+    D) maternal inheritance of mitochondrial DNA"""
+    @題("this illustrates", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q33 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch29-A｜無種子植物｜近緣與陸生衍徵 ══
+@ifAndOnlyIf("區 Ch29-A", 契約Ch29)
+def 區Ch29A():   # 近緣與陸生衍徵
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q35, Q41)]
+    for q in [Q35, Q41]:
+
+    # 母版｜TTa Q35
+    """Which observation most specifically supports a close evolutionary relationship between land plants and charophytes, rather than merely showing that both are photosynthetic?
+    A) The ability to use sunlight as an energy source
+    B) The presence of chlorophyll a alone
+    C) Cellulose-synthesizing membrane proteins arranged in rings
+    D) An aquatic habitat in all life stages
+    E) Production of seeds enclosed in fruits by charophytes"""
+    @題("which observation most", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q41
+    """Which innovation most directly combines long-distance water transport with the structural support that enabled vascular plants to grow tall?
+    A) A pollen tube that transports two sperm
+    B) A waxy cuticle that transports sugars
+    C) Xylem with lignified water-conducting cells
+    D) A nonvascular rhizoid that replaces all xylem"""
+    @題("which innovation most", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q35 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch29-B｜無種子植物｜世代交替 ══
+@ifAndOnlyIf("區 Ch29-B", 契約Ch29)
+def 區Ch29B():   # 世代交替
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q36, Q37), (Q38, Q39)]
+    圖(y="relative size of generation",
+      x=["moss", "fern", "seed plant"])   # 畫在 P₂ 考卷
+    for q in [Q36, Q37, Q38, Q39, Q40]:
+
+    # 母版｜TTa Q36
+    """In alternation of generations, a haploid plant gametophyte produces eggs and sperm by _____.
+    A) mitosis
+    B) meiosis
+    C) fertilization
+    D) fusion of two spores"""
+    @題("in alternation of", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q37
+    """A diploid sporocyte inside a plant sporangium produces four haploid spores. Which process accounts for the reduction in chromosome number?
+    A) Mitosis
+    B) Meiosis
+    C) Fertilization
+    D) Pollination
+    E) Fusion of two gametophytes"""
+    @題("which process accounts", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q36 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q38
+    """The familiar green, leafy body of a typical moss is primarily a _____.
+    A) haploid gametophyte
+    B) diploid sporophyte
+    C) haploid sporophyte
+    D) diploid gametophyte"""
+    @題("the familiar green", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q39
+    """A young moss sporophyte loses its connection to the gametophyte and soon stops growing. Which explanation best fits the normal moss life cycle?
+    A) The sporophyte is normally the independent dominant generation.
+    B) The sporophyte must receive pollen from the gametophyte.
+    C) The gametophyte normally converts the sporophyte into a seed.
+    D) The sporophyte normally obtains essential nutrients and water from the gametophyte."""
+    @題("which explanation best", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q38 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q40
+    """Moss and fern gametophytes have viable gametes, but there is no film of external water between them. Which reproductive event is most directly hindered?
+    A) Wind transport of pollen to a stigma
+    B) Movement of flagellated sperm to the egg
+    C) Formation of a fruit around the seeds
+    D) Maturation of a seed coat
+    E) Double fertilization inside an embryo sac"""
+    @題("which reproductive event", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch30-A｜種子植物｜孢子到配子體 ══
+@ifAndOnlyIf("區 Ch30-A", 契約Ch30)
+def 區Ch30A():   # 孢子到配子體
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q43, Q44)]
+    for q in [Q43, Q44, Q45]:
+
+    # 母版｜TTa Q43
+    """A pollen grain develops from a microspore in a seed plant. Which description correctly identifies the generation and its usual ploidy?
+    A) A haploid male gametophyte
+    B) A diploid male sporophyte
+    C) A diploid female gametophyte
+    D) A triploid nutritive tissue
+    E) A diploid embryo produced by fertilization"""
+    @題("which description correctly", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q44
+    """In a heterosporous seed plant, which pairing is correct?
+    A) Microspores develop into female gametophytes; megaspores into male gametophytes.
+    B) Both spore types are diploid products of fertilization.
+    C) Microspores develop into male gametophytes; megaspores develop into female gametophytes.
+    D) Microspores become seed coats; megaspores become fruits."""
+    @題("in a heterosporous", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q43 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q45
+    """Pine seeds are described as 'naked.' What does this mean?
+    A) The seeds lack a protective seed coat.
+    B) The embryo is haploid and develops without fertilization in the normal cycle.
+    C) The ovules and seeds are not enclosed within an ovary.
+    D) The seeds contain no stored food of any kind.
+    E) The plant produces no pollen grains."""
+    @題("pine seeds are", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch30-B｜種子植物｜花、雙受精與種子 ══
+@ifAndOnlyIf("區 Ch30-B", 契約Ch30)
+def 區Ch30B():   # 花、雙受精與種子
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q47, Q48)]
+    圖(y="ploidy (n)",
+      x=["seed coat", "embryo", "endosperm"])   # 畫在 P₂ 考卷
+    for q in [Q47, Q48, Q46, Q50]:
+
+    # 母版｜TTa Q47
+    """In a typical diploid angiosperm, one haploid sperm fertilizes a haploid egg, and another fuses with two haploid polar nuclei. What are the usual ploidies of the resulting embryo and endosperm, respectively?
+    A) n and n
+    B) n and 2n
+    C) 2n and 2n
+    D) 2n and 3n
+    E) 3n and 2n"""
+    @題("what are the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q48
+    """After fertilization in a typical angiosperm, the ovule and the ovary develop into which structures, respectively?
+    A) Fruit; seed
+    B) Pollen grain; seed coat
+    C) Embryo sac; anther
+    D) Seed; fruit"""
+    @題("after fertilization in", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q47 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q46
+    """In a typical flower, which pair correctly identifies the structure that produces pollen and the surface that initially receives pollen during pollination?
+    A) Ovary; filament
+    B) Stigma; anther
+    C) Sepal; ovule
+    D) Anther; stigma"""
+    @題("in a typical", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q50
+    """Which feature gives a seed an important advantage over a single spore when a young plant begins to establish itself?
+    A) Every seed is a single haploid cell.
+    B) Seeds normally form directly by meiosis without fertilization.
+    C) Stored nutrients can nourish the embryo during early growth.
+    D) Seeds eliminate the sporophyte generation from the life cycle.
+    E) A seed coat is the same structure as a photosynthetic gametophyte."""
+    @題("which feature gives", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ═══════ 母版：TSn（50 題，15 區）═══════
+# 均質 P₂ 抽題表（17 題）：16 題：Q03 Q06 Q09 Q11 Q15 Q18 Q21 Q24 Q26 Q27 Q30 Q33 Q36 Q39 Q42 Q49
+
+# ══ 區 Ch9-A｜細胞訊息傳遞｜接收與轉換：開側壞 ══
+@ifAndOnlyIf("區 Ch9-A", 契約Ch9)
+def 區Ch9A():   # 接收與轉換：開側壞
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q01, Q04)]
+    for q in [Q01, Q04, Q02, Q07]:
+
+    # 母版｜TSn Q01
+    """A mutant receptor tyrosine kinase binds its signaling molecule normally but cannot form a dimer. Which consequence is most directly expected?
+    A) The tyrosines are not cross-phosphorylated, so relay proteins are not activated.
+    B) Binding of the signaling molecule is abolished.
+    C) The receptor becomes permanently active without any ligand.
+    D) cAMP rises because RTKs normally inhibit adenylyl cyclase."""
+    @題("which consequence is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q04
+    """A G protein is engineered so that it can never exchange its GDP for GTP. A ligand is added to cells expressing the corresponding GPCR. What is expected?
+    A) cAMP remains continuously high.
+    B) The receptor cannot bind its ligand.
+    C) The ligand binds the receptor, but adenylyl cyclase is not activated and cAMP stays low.
+    D) cAMP is degraded faster by phosphodiesterase."""
+    @題("what is expected", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q01 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q02
+    """A hospital infection-control team, which had recently repainted its offices, reports that Staphylococcus aureus releases toxins only after its population on a catheter reaches a high density, and that similar density sensing lets bacteria build biofilms on medical devices. Drawing on the lecture, which proposal for limiting these infections is most consistent with how the bacteria coordinate their behavior?
+    A) Adding extra signaling molecules, because a higher concentration makes the bacteria disperse from the biofilm.
+    B) Removing receptors from human cells, because the toxins are released in response to human hormones.
+    C) Interfering with the quorum-sensing signaling pathways, which may serve as an alternative to antibiotic treatment.
+    D) Targeting single free-living cells only, because a biofilm is an unattached group of bacteria in the bloodstream."""
+    @題("drawing on the", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q07
+    """Epinephrine reaches both liver cells and heart muscle cells through the blood. In liver cells it stimulates glycogen breakdown, while in heart cells it increases the rate and force of contraction. A student, who mentions that her uncle is a cardiologist, wonders how one hormone can cause such different outcomes. Which explanation fits the lecture on signaling specificity?
+    A) Epinephrine changes its chemical structure after entering each organ, becoming two different hormones.
+    B) Only one of the two cell types actually has receptors; the other responds to a different signal released at the same time.
+    C) The two cell types carry different collections of relay and response proteins, so the same signal produces different effects.
+    D) Heart cells convert epinephrine into a transcription factor, while liver cells convert it into cAMP."""
+    @題("which explanation fits", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch9-B｜細胞訊息傳遞｜放大、支架與關閉 ══
+@ifAndOnlyIf("區 Ch9-B", 契約Ch9)
+def 區Ch9B():   # 放大、支架與關閉
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q03, Q05), (Q06, Q08)]
+    圖(y="molecules activated per step",
+      x=["receptor", "AC", "cAMP", "PKA", "enzyme", "product"])   # 畫在 P₂ 考卷
+    for q in [Q03, Q05, Q06, Q08]:
+
+    # 母版｜TSn Q03
+    """Assume one epinephrine-bound receptor activates 10 adenylyl cyclase molecules, each adenylyl cyclase produces 100 cAMP, each cAMP activates one protein kinase A, and each protein kinase A phosphorylates 10 target proteins. How many target proteins are phosphorylated?
+    A) 120
+    B) 1,000
+    C) 2,000
+    D) 100,000
+    E) 10,000"""
+    @題("how many target", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q05
+    """Two laboratory cell lines respond to the same growth signal. In line 1 the response is rapid and strong. In line 2, a large relay protein that normally holds several kinases of the same pathway together has been deleted; the pathway still works, but the response is slow and weak even though every kinase is present. Which aspect of signal regulation best explains the difference?
+    A) Scaffolding proteins increase transduction efficiency by grouping together proteins involved in the same pathway.
+    B) Termination of the signal, because unbound receptors in line 2 revert to an inactive state more slowly.
+    C) Specificity, because line 2 detects a completely different signal from line 1.
+    D) Amplification by second messengers, because cAMP cannot diffuse in cells that lack scaffolds."""
+    @題("which aspect of", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q03 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q06
+    """After a brief signal, a drug inhibits all protein phosphatases in a cell. What is the most likely effect on the signaling pathway?
+    A) Protein kinases can no longer phosphorylate their targets.
+    B) Phosphorylated relay proteins stay active, prolonging the response after the signal is gone.
+    C) The signal is terminated faster than normal.
+    D) ATP can no longer be used as a phosphate donor."""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q08
+    """A human cell has suffered DNA damage that cannot be repaired. In mammals, about 15 caspases participate in several apoptotic pathways, and apoptosis can be triggered by signals from outside or inside the cell. The same process normally shapes developing hands and feet. Which outcome is most consistent with the lecture for this damaged cell?
+    A) It swells and bursts, releasing digestive enzymes that are needed to repair its neighbors.
+    B) It may trigger apoptosis through an internal signal, packaging its components into vesicles digested by scavenger cells.
+    C) It switches to binary fission, because damaged DNA cannot be divided by mitosis.
+    D) It ignores the damage, because apoptosis responds only to signals coming from outside the cell."""
+    @題("which outcome is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q06 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch12-A｜細胞週期｜計數與 DNA 含量 ══
+@ifAndOnlyIf("區 Ch12-A", 契約Ch12)
+def 區Ch12A():   # 計數與 DNA 含量
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q09, Q10)]
+    圖(y="DNA per cell",
+      x=["G1", "S", "G2", "M", "after cytokinesis"])   # 畫在 P₂ 考卷
+    for q in [Q09, Q10]:
+
+    # 母版｜TSn Q09
+    """A cell from an organism with 2n = 8 is in metaphase of mitosis. How many chromosomes and chromatids does it contain?
+    A) 4 chromosomes; 8 chromatids
+    B) 8 chromosomes; 16 chromatids
+    C) 16 chromosomes; 16 chromatids
+    D) 8 chromosomes; 8 chromatids"""
+    @題("how many chromosomes", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q10
+    """A cell in G₁ contains X units of DNA. Which list gives its DNA content in G₂, in metaphase, and in each daughter cell after cytokinesis?
+    A) X, 2X, X/2
+    B) 2X, 4X, 2X
+    C) X, X, X/2
+    D) 2X, X, X
+    E) 2X, 2X, X"""
+    @題("which list gives", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q09 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch12-B｜細胞週期｜紡錘體、控制與癌 ══
+@ifAndOnlyIf("區 Ch12-B", 契約Ch12)
+def 區Ch12B():   # 紡錘體、控制與癌
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q11, Q12), (Q13, Q14)]
+    for q in [Q11, Q12, Q13, Q14]:
+
+    # 母版｜TSn Q11
+    """In a laboratory exercise, students treat dividing onion root-tip cells with a drug that prevents microtubules from assembling. One student, who complains that the microscope light is too bright, notices that many cells contain condensed chromosomes scattered through the cytoplasm, and almost none show separated chromatids. Which interpretation best explains these observations?
+    A) Spindle microtubules cannot form, so chromosomes are not moved into place and the cells fail to proceed to anaphase.
+    B) DNA replication is blocked in S phase, so the chromosomes never condense and the cells remain in G₁.
+    C) The drug destroys cohesins, so sister chromatids separate immediately and drift into the cytoplasm.
+    D) The cells skip mitosis and form a cleavage furrow, which scatters the chromosomes into two daughter cells."""
+    @題("which interpretation best", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q12
+    """In a cell-fusion experiment, a cell in M phase is fused with a cell in G₁. What happens to the G₁ nucleus?
+    A) It immediately begins S phase and replicates its DNA.
+    B) It is destroyed by the M-phase cytoplasm.
+    C) It begins mitosis at once, condensing its chromatin even though its DNA has not been replicated.
+    D) It remains in G₁ because nuclei never respond to cytoplasmic signals."""
+    @題("what happens to", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q11 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q13
+    """Fibroblasts placed in a culture medium that lacks platelet-derived growth factor (PDGF) stop dividing, even when nutrients are abundant. At a wound, platelets release PDGF and nearby fibroblasts proliferate to heal the injury. Connecting this observation to the signaling chapter, which explanation best describes how PDGF allows the cells to divide?
+    A) PDGF enters the nucleus and directly replicates the fibroblast's DNA during S phase.
+    B) PDGF destroys the cyclins that would otherwise keep the fibroblasts in mitosis.
+    C) PDGF binds receptor tyrosine kinases, triggering a pathway that allows the cells to pass the G₁ checkpoint and divide.
+    D) PDGF acts as a neurotransmitter that is released in response to an electrical signal at the wound."""
+    @題("connecting this observation", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q14
+    """Which observation most specifically indicates that a tumor is malignant rather than benign?
+    A) Its cells divide more often than surrounding normal cells.
+    B) Its cells remain clustered at the original site.
+    C) Its cells spread through the blood or lymph and form new tumors elsewhere.
+    D) Its cells are larger than normal cells."""
+    @題("which observation most", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q13 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch13-A｜減數分裂與生活史｜分的是誰與計數 ══
+@ifAndOnlyIf("區 Ch13-A", 契約Ch13)
+def 區Ch13A():   # 分的是誰與計數
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q15, Q20)]
+    圖(y="number per cell",
+      x=["G1", "after S", "after meiosis I", "after meiosis II"])   # 畫在 P₂ 考卷
+    for q in [Q15, Q20, Q17]:
+
+    # 母版｜TSn Q15
+    """A species has 2n = 6. A cell is in metaphase II of meiosis. How many chromosomes and chromatids does it contain?
+    A) 6 chromosomes; 12 chromatids
+    B) 6 chromosomes; 6 chromatids
+    C) 3 chromosomes; 3 chromatids
+    D) 3 chromosomes; 6 chromatids"""
+    @題("how many chromosomes", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q20
+    """Starting from one cell with 2n = 10, which comparison of the products of mitosis and meiosis is correct?
+    A) Mitosis: four cells with 5 chromosomes; meiosis: two cells with 10.
+    B) Both produce two identical cells with 10 chromosomes.
+    C) Mitosis: two cells with 5 chromosomes; meiosis: four cells with 10.
+    D) Mitosis: two identical cells with 10 chromosomes; meiosis: four genetically different cells with 5."""
+    @題("starting from one", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q15 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q17
+    """Cohesin at the centromeres is normally protected until anaphase II. If centromeric cohesin were cleaved during anaphase I, what is the most likely result?
+    A) Homologs would fail to pair during prophase I.
+    B) Sister chromatids could separate early and segregate randomly, producing aneuploid gametes.
+    C) DNA would be replicated again between meiosis I and II.
+    D) Crossing over would occur between sister chromatids instead of homologs."""
+    @題("if centromeric cohesin", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch13-B｜減數分裂與生活史｜組合、生活史與核型 ══
+@ifAndOnlyIf("區 Ch13-B", 契約Ch13)
+def 區Ch13B():   # 組合、生活史與核型
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q18, Q19)]
+    for q in [Q18, Q19, Q16]:
+
+    # 母版｜TSn Q18
+    """An organism has 2n = 8. Ignoring crossing over, how many chromosome combinations are possible in its gametes, and how many diploid combinations can random fertilization produce?
+    A) 8; 64
+    B) 16; 32
+    C) 4; 16
+    D) 8; 16
+    E) 16; 256"""
+    @題("ignoring crossing over", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q19
+    """To prepare a karyotype, a technician treats cultured white blood cells with a drug and then photographs the chromosomes. She jokes that the camera is older than she is. The images are cut out and arranged into pairs. Which statement best describes how and why the karyotype is prepared this way?
+    A) Cells are photographed in G₁, when chromosomes are longest, and pairs are matched by color.
+    B) Cells are photographed after cytokinesis, and each pair consists of two sister chromatids.
+    C) Dividing cells are arrested in metaphase, when chromosomes are most condensed, and pairs are matched by size and centromere position.
+    D) Gametes are used because they contain all 23 homologous pairs."""
+    @題("which statement best", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q18 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q16
+    """Plants and some algae have a life cycle unlike that of animals. A botany teaching assistant, who spends the first minutes of the lab describing her trip to a botanical garden, explains that both haploid and diploid stages are multicellular. Which description correctly states the roles of mitosis and meiosis in this type of life cycle?
+    A) The diploid stage makes gametes by meiosis, and the gametes fuse to form a haploid adult.
+    B) The diploid sporophyte makes haploid spores by meiosis; spores grow by mitosis into gametophytes, which make gametes by mitosis.
+    C) The haploid gametophyte makes spores by meiosis, and the spores fuse to form the sporophyte.
+    D) The zygote undergoes meiosis immediately, so the only diploid cell is the zygote itself."""
+    @題("which description correctly", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch14-A｜孟德爾遺傳｜機率 ══
+@ifAndOnlyIf("區 Ch14-A", 契約Ch14)
+def 區Ch14A():   # 機率
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q21, Q22)]
+    圖(y="probability of all-recessive offspring",
+      x=["1 locus", "2 loci", "3 loci", "4 loci"])   # 畫在 P₂ 考卷
+    for q in [Q21, Q22, Q24, Q25]:
+
+    # 母版｜TSn Q21
+    """What is the probability of an aabbcc offspring from AaBbCc × AaBbCc, assuming independent assortment?
+    A) 1/8
+    B) 1/16
+    C) 1/32
+    D) 1/64"""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q22
+    """From the cross PpYyRr × Ppyyrr (independent assortment), what fraction of offspring will show at least two recessive traits?
+    A) 1/16
+    B) 1/4
+    C) 3/8
+    D) 1/2"""
+    @題("from the cross", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q21 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q24
+    """A man with blood type AB and a woman with blood type O have a child. What is the probability that the child has type A blood?
+    A) 0
+    B) 1/4
+    C) 3/4
+    D) 1/2"""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q25
+    """In snapdragons, RR is red, RW is pink, and WW is white (incomplete dominance). What phenotypic ratio results from pink × white?
+    A) All pink
+    B) 1 red : 2 pink : 1 white
+    C) 1 pink : 1 white
+    D) 3 pink : 1 white"""
+    @題("what phenotypic ratio", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch14-B｜孟德爾遺傳｜模式判讀與系譜 ══
+@ifAndOnlyIf("區 Ch14-B", 契約Ch14)
+def 區Ch14B():   # 模式判讀與系譜
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q27, Q28)]
+    for q in [Q27, Q28, Q23, Q26]:
+
+    # 母版｜TSn Q27
+    """Two unaffected parents have an affected daughter and an unaffected son. Which mode of inheritance is most consistent with this pedigree?
+    A) Autosomal recessive
+    B) X-linked recessive
+    C) Autosomal dominant
+    D) X-linked dominant"""
+    @題("which mode of", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q28
+    """Huntington's disease is a degenerative disease of the nervous system caused by a dominant allele. Once deterioration begins, the condition is irreversible and fatal, and a genetic test can detect the allele. A student, after mentioning a documentary he once watched, asks why such a lethal dominant allele has not disappeared. Which explanation is best?
+    A) The allele is recessive in most families, so carriers never develop symptoms.
+    B) Symptoms usually appear only at about 35 to 40 years of age, often after the person has already had children.
+    C) The allele protects heterozygotes from malaria, so it is favored by natural selection.
+    D) Everyone with a family history is tested, so the allele is passed on only by accident."""
+    @題("which explanation is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q27 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q23
+    """In the 1800s, many biologists accepted the 'blending' hypothesis of heredity. When Mendel crossed true-breeding purple- and white-flowered peas, every F₁ plant was purple; when the F₁ plants self-pollinated, about one-quarter of the F₂ plants had white flowers. A reviewer, distracted by a noisy air conditioner, must state which result most clearly contradicts blending. Which statement is best?
+    A) The F₁ plants were purple, which proves that purple pigment is produced by blending two colors.
+    B) The white-flower factor reappeared unchanged in the F₂, which the blending hypothesis could not predict.
+    C) The F₂ ratio was 1:1, showing that the two factors mix completely in each generation.
+    D) The white factor was destroyed in the F₁, so the F₂ white flowers arose by new mutations."""
+    @題("which statement is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q26
+    """Cystic fibrosis is the most common lethal genetic disease in the United States, striking about one out of every 2,500 people of European descent. A medical student, mentioning that she has volunteered at a children's hospital, summarizes the disease for a classmate. Which summary is consistent with the lecture?
+    A) The allele causes defective or absent chloride channels; because it is recessive, two carrier parents have a 1/4 chance of an affected child.
+    B) The allele adds extra chloride channels; because it is dominant, one affected parent passes it to every child.
+    C) The disease is caused by a single amino-acid change in hemoglobin, and carriers resist malaria.
+    D) Untreated patients usually survive past 60, so the disease has no effect on reproduction."""
+    @題("which summary is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch15-A｜染色體遺傳｜性聯與粒線體 ══
+@ifAndOnlyIf("區 Ch15-A", 契約Ch15)
+def 區Ch15A():   # 性聯與粒線體
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q29, Q32)]
+    for q in [Q29, Q32, Q35]:
+
+    # 母版｜TSn Q29
+    """A woman who carries an X-linked recessive allele has children with an unaffected man. What fraction of their DAUGHTERS are expected to be carriers?
+    A) 1/4
+    B) 1/2
+    C) 0
+    D) All daughters"""
+    @題("what fraction of", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q32
+    """A color-blind man has children with a woman who is homozygous for normal color vision. Which prediction is correct?
+    A) All sons are color-blind.
+    B) Half of the daughters are color-blind.
+    C) All children have normal vision and none are carriers.
+    D) All daughters are carriers, and all sons have normal vision."""
+    @題("which prediction is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q29 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q35
+    """A mitochondrial disease is caused by a mutation in mitochondrial DNA. Which pair of predictions is correct?
+    A) Affected father → all children affected; affected mother → none.
+    B) Affected mother → her children inherit it; affected father → he does not pass it on.
+    C) Only sons inherit it, from either parent.
+    D) Each child has a 1/2 chance, whichever parent is affected."""
+    @題("which pair of", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch15-B｜染色體遺傳｜連鎖與地圖 ══
+@ifAndOnlyIf("區 Ch15-B", 契約Ch15)
+def 區Ch15B():   # 連鎖與地圖
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q30, Q31)]
+    圖(y="map position (map units)",
+      x=["0", "5", "10", "15", "20"])   # 畫在 P₂ 考卷
+    for q in [Q30, Q31]:
+
+    # 母版｜TSn Q30
+    """Morgan testcrossed F₁ dihybrid flies (gray body, normal wings; b b vg vg) with black, vestigial flies. The offspring counts are shown in the table. What is the recombination frequency between the two genes? Offspring phenotype Gray, normal wings Black, vestigial wings Gray, vestigial wings Black, normal wings Number 965 944 206 185
+    A) 8.5%
+    B) 34%
+    C) 17%
+    D) 50%"""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q31
+    """Alfred Sturtevant and his colleagues used recombination frequencies to build linkage maps of many fruit fly genes. A visiting student, more interested in the history of the laboratory's furniture, asks why the work was considered further evidence that genes lie on chromosomes. Which answer is correct?
+    A) The maps gave the exact physical positions of genes in base pairs.
+    B) The genes fell into four linkage groups, matching the four pairs of chromosomes in Drosophila.
+    C) Every gene showed a recombination frequency of exactly 50%, proving that all genes are unlinked.
+    D) The maps showed that genes on different chromosomes are always inherited together."""
+    @題("which answer is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q30 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch15-C｜染色體遺傳｜不分離 ══
+@ifAndOnlyIf("區 Ch15-C", 契約Ch15)
+def 區Ch15C():   # 不分離
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q33, Q34)]
+    for q in [Q33, Q34]:
+
+    # 母版｜TSn Q33
+    """Nondisjunction of one chromosome pair occurs in meiosis I, and meiosis II is normal. What are the four gametes?
+    A) Two n+1 and two n−1
+    B) Two normal, one n+1, one n−1
+    C) Four normal
+    D) One n+1 and three normal"""
+    @題("what are the", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q34
+    """Down syndrome results from three copies of chromosome 21 and affects about one out of every 830 children born in the United States. A parenting magazine, which also devotes a full page to stroller advertisements, publishes several claims about the condition. Which claim is consistent with the lecture?
+    A) It is a monosomy that results from deletion of part of chromosome 5.
+    B) It is a form of polyploidy, in which every chromosome is present in three copies.
+    C) It is an aneuploid condition whose frequency increases with the age of the mother, a correlation not yet explained.
+    D) It is caused by a translocation that produces chronic myelogenous leukemia."""
+    @題("which claim is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q33 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch29-A｜無種子植物｜近緣與衍徵 ══
+@ifAndOnlyIf("區 Ch29-A", 契約Ch29)
+def 區Ch29A():   # 近緣與衍徵
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q36, Q39)]
+    for q in [Q36, Q39, Q41]:
+
+    # 母版｜TSn Q36
+    """Charophyte algae tolerate occasional drying along the edges of ponds thanks to a protective coat of sporopollenin around their zygotes. The lecture lists what the move to land offered early plants and what it demanded of them. A student, who adds that she prefers the beach to the mountains, must summarize both sides. Which summary is correct?
+    A) Benefits: abundant water and buoyant support; challenges: too little sunlight and scarce CO₂.
+    B) Benefits: freedom from all competition; challenges: an excess of nutrients in the soil.
+    C) Benefits: protection from UV radiation; challenges: too much structural support against gravity.
+    D) Benefits: unfiltered sunlight, more plentiful CO₂, and nutrient-rich soil; challenges: scarce water and lack of support against gravity."""
+    @題("which summary is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q39
+    """Many key traits of plants are shared with algae, yet four traits appear in nearly all plants but are absent from charophytes. A student writing her exam notes, who mentions that she uses three colors of pen, tries to list these four derived traits. Which list is correct?
+    A) Chlorophyll a and b, cellulose cell walls, multicellularity, and flagellated sperm.
+    B) Seeds, flowers, fruits, and pollen.
+    C) Alternation of generations, walled spores produced in sporangia, apical meristems, and traits that prevent water loss such as a cuticle.
+    D) Vascular tissue, lignin, true roots, and megaphylls."""
+    @題("which list is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q36 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q41
+    """Ferns, horsetails, and lycophytes formed the earliest forests about 385 million years ago during the Devonian and Carboniferous periods. A geology student, after describing the smell of the rock lab, links these plants to two later changes on Earth. Which pair of consequences matches the lecture?
+    A) The forests released large amounts of CO₂, causing global warming and the evolution of seeds.
+    B) Their decaying remnants became coal, and the large drop in atmospheric CO₂ led to global cooling and widespread glaciation.
+    C) They produced the first flowers, which caused the extinction of the dinosaurs.
+    D) They replaced all bryophytes, which have been extinct since the Carboniferous."""
+    @題("which pair of", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch29-B｜無種子植物｜世代交替與維管 ══
+@ifAndOnlyIf("區 Ch29-B", 契約Ch29)
+def 區Ch29B():   # 世代交替與維管
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q37, Q40), (Q42, Q43)]
+    圖(y="relative size of generation",
+      x=["moss", "fern", "seed plant"])   # 畫在 P₂ 考卷
+    for q in [Q37, Q40, Q42, Q43, Q38]:
+
+    # 母版｜TSn Q37
+    """In a moss, which structure is diploid?
+    A) The capsule (sporangium) at the tip of the seta
+    B) The protonema
+    C) The antheridium
+    D) A rhizoid"""
+    @題("in a moss", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q40
+    """A fern spore germinates on moist soil. What does it grow into?
+    A) A diploid frond
+    B) A seed
+    C) A small haploid gametophyte that produces gametes by mitosis
+    D) A sporangium"""
+    @題("what does it", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q37 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q42
+    """Which statement correctly compares xylem and phloem?
+    A) Xylem is alive at maturity and transports sugars.
+    B) Xylem cells are dead at maturity and lignified; phloem cells are alive and carry organic materials.
+    C) Both are dead at maturity and carry only water.
+    D) Phloem contains tracheids strengthened by lignin."""
+    @題("which statement correctly", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q43
+    """A hiker photographs a small plant in a humid forest and posts the picture with a long caption about her new hiking boots. The plant has dichotomously branching stems but no roots, and three fused sporangia form a yellow knob at the end of each stem. Which identification fits the lecture's description?
+    A) A hornwort, because its horn-shaped sporophyte splits open to release spores.
+    B) A whisk fern, a monilophyte that is homosporous with bisexual gametophytes.
+    C) A club moss, a true moss that lacks vascular tissue.
+    D) A horsetail, whose gritty, jointed stems were used for scouring pots."""
+    @題("which identification fits", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q42 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q38
+    """How are moss sperm produced?
+    A) By mitosis in the antheridia of the haploid gametophyte
+    B) By meiosis in the antheridia
+    C) By meiosis in the capsule
+    D) By mitosis in the sporophyte"""
+    @題("how are moss", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+# ══ 區 Ch30-A｜種子植物｜倍性 ══
+@ifAndOnlyIf("區 Ch30-A", 契約Ch30)
+def 區Ch30A():   # 倍性
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q44, Q46)]
+    圖(y="ploidy (n)",
+      x=["seed coat", "embryo", "endosperm"])   # 畫在 P₂ 考卷
+    for q in [Q44, Q46]:
+
+    # 母版｜TSn Q44
+    """Which structure in a pine is haploid?
+    A) The female gametophyte inside the ovule coat
+    B) The seed
+    C) The embryo
+    D) The megasporangium"""
+    @題("which structure in", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q46
+    """In an angiosperm with 2n = 24, how many chromosomes are in the egg, the zygote, and the endosperm cell?
+    A) 12, 24, 36
+    B) 24, 48, 72
+    C) 12, 24, 24
+    D) 12, 12, 36"""
+    @題("in an angiosperm", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ __________ ∴ □　「Q44 套 swap「______」≙「______」〔運算子 □〕」
+
+# ══ 區 Ch30-B｜種子植物｜演化、花果與分類 ══
+@ifAndOnlyIf("區 Ch30-B", 契約Ch30)
+def 區Ch30B():   # 演化、花果與分類
+    錨 = [__________]   序列 = ______ ≙ ______ ≙ ______
+    zip = [(Q48, Q49)]
+    for q in [Q48, Q49, Q45, Q47, Q50]:
+
+    # 母版｜TSn Q48
+    """One gymnosperm phylum includes a desert plant that can live for thousands of years and has large straplike leaves, a genus of about 40 species that produce ephedrine used as a decongestant, and a genus of tropical trees and vines whose seeds look somewhat like fruits. A pharmacy student, noting that she dislikes cold medicine, must name the phylum. Which answer is correct?
+    A) Cycadophyta, whose palmlike species are the most endangered plants.
+    B) Gnetophyta, comprising the three genera Welwitschia, Ephedra, and Gnetum.
+    C) Ginkgophyta, whose single species tolerates air pollution.
+    D) Coniferophyta, the largest gymnosperm phylum, with about 600 species."""
+    @題("which answer is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q49
+    """An angiosperm has two cotyledons, netlike leaf veins, vascular bundles arranged in a ring, and floral parts in multiples of four or five. It is most likely a:
+    A) Monocot
+    B) Eudicot
+    C) Gymnosperm
+    D) Basal angiosperm with spiral floral organs"""
+    @題("it is most", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「Q48 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn Q45
+    """Characteristics found in living seed plants date back to the late Devonian period. A fossil of Elkinsia, about 360 million years old, provides the earliest evidence of seed plants, and a 110-million-year-old fossil shows pollen on a tiny thrip. A museum guide, pausing to point out the new café, summarizes gymnosperm history. Which summary is correct?
+    A) Gymnosperms first appeared after the dinosaurs went extinct and were pollinated only by wind.
+    B) Gymnosperms dominated the Paleozoic, then vanished during the Mesozoic era.
+    C) Gymnosperms replaced seedless vascular plants in the drying late Carboniferous, dominated Mesozoic ecosystems, and were pollinated by insects over 100 million years ago.
+    D) Gymnosperms evolved from angiosperms about 140 million years ago."""
+    @題("which summary is", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q47
+    """The table lists structures of a flower after double fertilization. What does each structure develop into? Structure (1) Ovule (2) Ovary (3) Zygote (4) Triploid central cell Develops into ? ? ? ?
+    A) (1) seed, (2) fruit, (3) embryo, (4) endosperm
+    B) (1) fruit, (2) seed, (3) endosperm, (4) embryo
+    C) (1) embryo, (2) seed coat, (3) fruit, (4) pollen
+    D) (1) seed, (2) embryo sac, (3) fruit, (4) seed coat"""
+    @題("which", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn Q50
+    """Seed plants are key sources of food, fuel, wood, and medicine. A policy brief, printed with an oversized logo on every page, cites lecture figures to argue for protecting plant diversity. Which set of statements correctly reflects those figures?
+    A) Two crops supply 99% of calories; 1 kg of grain produces 5–7 kg of beef; tropical forests are expanding.
+    B) Angiosperms supply very little human food; most calories come from gymnosperm seeds.
+    C) Habitat destruction affects only plants and never the animals they support.
+    D) Six crops yield 80% of human calories; 5–7 kg of grain produce 1 kg of grain-fed beef; about 63,000 km² of tropical forest is cleared each year."""
+    @題("which set of", 鎖=[__________], 答="□")
+    新鎖 ≙ __________ ∴ □　「__________ … __________」

@@ -1,0 +1,376 @@
+普生 P₁ 全卷｜P₂ 錯誤預測答案本      先圈 @題 內的題幹原字，依「刪去」劃掉預測錯選，再圈「值」對應的正解字詞。
+
+題Quiz 第 1 頁｜左欄
+讀法｜Q01 膜電位會怎麼變
+@題("P₁ Q01", ["inward Na⁺ electrochemical gradient", "a conducting pore"], 單選, "膜電位會怎麼變")
+def P1_Q01(): return {"值": "depolarization", "答": "A"}
+ 預測 B｜方向倒｜hyperpolarization caused by Na⁺ influx
+ 刪去 B｜超極化會讓膜內更負。這個孔道使正電荷向內流。
+ + 門已開且孔道導通，Na⁺ 可以沿電化學梯度內流。                       + 正電荷進入，膜電位上升並去極化。
+ + 作答 A｜depolarization caused by Na⁺ influx
+讀法｜Q02 膜電位會怎麼變
+@題("P₁ Q02", ["the gate is open", "a blocked pore"], 單選, "膜電位會怎麼變")
+def P1_Q02(): return {"值": "this pore carries no current", "答": "C"}
+ 預測 A｜對象錯｜depolarization caused by Na⁺ influx
+ 刪去 A｜A 得先有 Na⁺ 內流。題幹明寫孔內受阻。
+ + 配體已結合，閘門也已打開。                + 孔道受阻使這條路的電流為零，膜電位沒有由此孔道造成的即時改變。
+ + 作答 C｜no voltage change because this pore carries no current
+讀法｜Q05 哪個激酶直接活化
+@題("P₁ Q05", ["the required membrane lipid cofactors are already available", "the second messenger cAMP rises"], 單選,
+"哪個激酶直接活化")
+def P1_Q05(): return {"值": "protein kinase A (PKA)", "答": "A"}
+ 預測 B｜對象錯｜conventional protein kinase C (cPKC)
+ 刪去 B｜傳統型 PKC 的直接訊號是 DAG。題幹升高的是 cAMP。
+ + cAMP 結合 PKA 的調節次單元。            + PKA 的催化活性隨之開啟。
+ + 作答 A｜protein kinase A (PKA)
+讀法｜Q06 哪個激酶直接活化
+@題("P₁ Q06", ["Ca²⁺ and the required membrane lipid cofactors", "the second messenger DAG rises"], 單選, "哪個激酶直接活化")
+def P1_Q06(): return {"值": "conventional protein kinase C (cPKC)", "答": "B"}
+ 預測 A｜對象錯｜protein kinase A (PKA)
+ 刪去 A｜A 所需的直接傳訊者是 cAMP。這題升高的是膜上的 DAG。
+ + DAG 能結合傳統型 PKC。           + 題幹已給 Ca²⁺ 與膜脂條件，傳統型 PKC 可被活化。
+ + 作答 B｜conventional protein kinase C (cPKC)
+讀法｜Q03 基質會怎樣
+@題("P₁ Q03", ["bypasses blocked AC", "profile U"], 單選, "基質會怎樣")
+def P1_Q03(): return {"值": "phosphorylation by PKA", "答": "E"}
+ 預測 D｜層級錯｜restoration of inhibited AC
+ 刪去 D｜U 在 AC 仍受抑制的條件下恢復下游活性。
+ + cAMP 類似物從 AC 下游補入。            + 在圖上讀 U 的 PKA 活性為高，基質可被 PKA 加上磷酸。
+ + 作答 E｜phosphorylation by PKA
+讀法｜Q04 基質會怎樣
+@題("P₁ Q04", ["bypasses blocked AC", "profile V"], 單選, "基質會怎樣")
+def P1_Q04(): return {"值": "no PKA‑dependent phosphorylation", "答": "C"}
+ 預測 A｜鄰節｜phosphorylation by PKA
+ 刪去 A｜A 需要有足夠的 PKA 活性。圖上 V 的 PKA 處於低位。
+ + 補入類似物把 cAMP 提高。            + V 的 PKA 活性仍低，基質缺少 PKA 依賴的磷酸化。
+ + 作答 C｜no PKA‑dependent phosphorylation
+題Quiz 第 1 頁｜右欄
+讀法｜Q07 凋亡會怎樣
+@題("P₁ Q07", ["all caspase activation inputs are present", "the caspase brake is removed"], 單選, "凋亡會怎樣")
+def P1_Q07(): return {"值": "can proceed", "答": "C"}
+ 預測 A｜鄰節｜remains suppressed by the brake
+ 刪去 A｜A 描述煞車仍在的情形。這題指定煞車已移除。
+ + 活化 caspase 的條件已備齊。             + 抑制解除，caspase 依賴凋亡得以進行。
+ + 作答 C｜can proceed
+讀法｜Q08 凋亡會怎樣
+@題("P₁ Q08", ["all caspase activation inputs are present", "the caspase brake remains active"], 單選, "凋亡會怎樣")
+def P1_Q08(): return {"值": "stays suppressed", "答": "B"}
+ 預測 A｜鄰節｜proceeds because activation inputs suffice
+ 刪去 A｜啟動條件齊全時，仍須解除題幹指定的 caspase 煞車。
+ + 煞車保持活性，caspase 級聯仍受抑制。                  + 凋亡輸出因此維持受抑。
+ + 作答 B｜stays suppressed
+讀法｜Q09 每細胞含
+@題("P₁ Q09", ["DNA per cell", "2n = 4", "one cell at point X"], 單選, "每細胞含")
+def P1_Q09(): return {"值": "4 chromosomes and 4 DNA molecules", "答": "B"}
+ 預測 A｜鄰節｜8 chromosomes and 8 DNA molecules
+ 刪去 A｜8 條染色體與 8 個 DNA 分子是分胞前整個細胞的總數。
+ + X 已在胞質分裂後，圖上每個子細胞含 4 個 DNA 分子。                   + 每條染色體各有一條分體，所以每個子細胞有 4 條染色體。
+ + 作答 B｜4 chromosomes and 4 DNA molecules
+讀法｜Q10 哪一步延後
+@題("P₁ Q10", ["exit switch at the end of G₁ is blocked", "immediate next event delayed"], 單選, "哪一步延後")
+def P1_Q10(): return {"值": "start of S‑phase DNA synthesis", "答": "E"}
+ 預測 A｜鄰節｜entry into the next interphase after M
+ 刪去 A｜A 是 M 期結束後的下一站。題幹把阻點放在 G₁ 末端。
+ + G₁ 之後接 S 期。        + G₁ 出口受阻，最先延後的是 S 期 DNA 合成啟動。
+ + 作答 E｜the start of S‑phase DNA synthesis
+讀法｜Q12 哪一步延後
+@題("P₁ Q12", ["exit switch at the end of M is blocked", "immediate next event delayed"], 單選, "哪一步延後")
+def P1_Q12(): return {"值": "entry into the next interphase", "答": "C"}
+ 預測 A｜方向倒｜the start of the preceding S phase
+ 刪去 A｜前一次 S 期已完成。題幹的阻點在這一輪 M 期末端。
+ + M 期出口控制細胞離開有絲分裂。                  + 出口被擋，進入下一間期的時間延後。
+ + 作答 C｜entry into the next interphase
+讀法｜Q11 直接妨礙什麼
+@題("P₁ Q11", ["animal cell division", "contractile‑ring actin assembly"], 單選, "直接妨礙什麼")
+def P1_Q11(): return {"值": "constriction of the cleavage furrow", "答": "A"}
+ 預測 B｜對象錯｜increasing spindle‑pole separation
+ 刪去 B｜增加兩極距離靠重疊非動粒微管滑動。題幹受阻的是肌動蛋白組裝。
+ + 收縮環靠肌動蛋白與肌球蛋白收緊。                    + 收縮環組裝受阻，分裂溝難以收窄。
+ + 作答 A｜constriction of the cleavage furrow
+讀法｜Q14 直接妨礙什麼
+@題("P₁ Q14", ["selectively inhibiting", "sliding of overlapping nonkinetochore microtubules"], 單選, "直接妨礙什麼")
+def P1_Q14(): return {"值": "increasing spindle‑pole separation", "答": "C"}
+ 預測 A｜對象錯｜constriction of the cleavage furrow
+ 刪去 A｜收窄分裂溝靠肌動蛋白收縮環。題幹阻斷的是紡錘體內的微管滑動。
+ + 來自相反兩極的非動粒微管在中央重疊。                      + 兩組微管相對滑動會把兩極推遠。
+ + 作答 C｜increasing spindle‑pole separation
+
+                                                                                                     普生 P₁｜錯誤預測答案本｜1 / 4
+普生 P₁ 全卷｜P₂ 錯誤預測答案本      先圈 @題 內的題幹原字，依「刪去」劃掉預測錯選，再圈「值」對應的正解字詞。
+
+題Quiz 第 2 頁｜左欄
+讀法｜Q13 怎麼解除阻斷
+@題("P₁ Q13", ["suspended fibroblasts already receive mitogens", "anchorage‑dependent cell division block"], 單選, "怎麼解除阻斷")
+def P1_Q13(): return {"值": "attachment to a suitable surface", "答": "C"}
+ 預測 A｜層級錯｜increasing population density
+ 刪去 A｜提高細胞密度改變的是擁擠程度。這題的細胞缺少可貼附的表面。
+ + 細胞已經收到促分裂因子，題幹指定的是貼附依賴。                          + 提供適合的表面，懸浮細胞即可重新貼附。
+ + 作答 C｜allowing attachment to a suitable surface
+讀法｜Q15 每細胞含
+@題("P₁ Q15", ["number per cell during meiosis", "point X"], 單選, "每細胞含")
+def P1_Q15(): return {"值": "3 chromosomes with 6 chromatids", "答": "D"}
+ 預測 A｜鄰節｜3 chromosomes with 3 chromatids
+ 刪去 A｜3 條染色體配 3 條分體是減 II 後的讀值。X 在減 I 後。
+ + 減 I 分開同源染色體，每個子細胞有 3 條染色體。                     + 姐妹分體仍相連，每條染色體有兩條分體，共 6 條。
+ + 作答 D｜3 chromosomes with 6 chromatids
+讀法｜Q20 每細胞含
+@題("P₁ Q20", ["number per cell during meiosis", "point Y"], 單選, "每細胞含")
+def P1_Q20(): return {"值": "3 chromosomes with 3 chromatids", "答": "D"}
+ 預測 A｜鄰節｜3 chromosomes with 6 chromatids
+ 刪去 A｜A 保留了成對姐妹分體，對應圖上的 X。Y 已在減 II 後。
+ + 減 II 把姐妹分體分到兩個細胞。              + 每個子細胞有 3 條染色體，每條各帶一條分體。
+ + 作答 D｜3 chromosomes with 3 chromatids
+讀法｜Q16 重組占多少
+@題("P₁ Q16", ["one A–B exchange between nonsisters", "fraction of the four products"], 單選, "重組占多少")
+def P1_Q16(): return {"值": "1/2", "答": "B"}
+ 預測 A｜計數錯｜1/4
+ 刪去 A｜1/4 只數到一條重組分體。一次互換會同時改變兩條參與互換的分體。
+ + Ab 和 aB 各是一個重組產物。            + 四個產物中有兩個重組，比例為 2/4 = 1/2。
+ + 作答 B｜1/2
+讀法｜Q17 同向機率多少
+@題("P₁ Q17", ["four independently oriented homologous pairs", "a preselected pole"], 單選, "同向機率多少")
+def P1_Q17(): return {"值": "1/16", "答": "B"}
+ 預測 A｜對象錯｜1/8
+ 刪去 A｜1/8 把全母源朝左與全母源朝右都算進去。題幹先指定了一極。
+ + 每對染色體中的母源成員朝指定極的機率為 1/2。                       + 四對各自定向，合計機率為 (1/2)⁴ = 1/16。
+ + 作答 B｜1/16
+讀法｜Q18 套數與來源是什麼
+@題("P₁ Q18", ["haploid‑dominant life cycle", "fusion of two haploid gamete nuclei"], 單選, "套數與來源是什麼")
+def P1_Q18(): return {"值": "2n with one set from each gamete", "答": "E"}
+ 預測 A｜鄰節｜n with one unchanged set from the parent
+ 刪去 A｜A 描述從一個親本延續一套染色體。題幹有兩個單套配子核融合。
+ + 每個配子核各提供一套染色體 n。                + 兩套合在同一個細胞，形成 2n 合子。
+ + 作答 E｜2n with one set from each gamete
+讀法｜Q19 套數與來源是什麼
+@題("P₁ Q19", ["mitotic budding of a haploid parent", "Ignoring mutation"], 單選, "套數與來源是什麼")
+def P1_Q19(): return {"值": "n with one unchanged set from the parent", "答": "C"}
+ 預測 D｜層級錯｜n with segments from two parents
+ 刪去 D｜出芽的染色體只來自題幹指定的單套親本。
+ + 出芽經由有絲分裂分配已複製的染色體。                     + 每個新細胞得到與親本相同的一套，仍是 n。
+ + 作答 C｜n with one unchanged set from the parent
+題Quiz 第 2 頁｜右欄
+讀法｜Q22 補集機率多少
+@題("P₁ Q22", ["point U", "Its complement"], 單選, "補集機率多少")
+def P1_Q22(): return {"值": "15/16", "答": "C"}
+ 預測 A｜正反面互換｜1/16
+ 刪去 A｜1/16 是 U 的全顯性機率。題幹要它的補集。
+ + U 為四個子代都顯性，圖上讀到 1/16。                  + 至少一個子代隱性的機率為 1 − 1/16 = 15/16。
+ + 作答 C｜15/16
+讀法｜Q27 補集機率多少
+@題("P₁ Q27", ["point V", "Its complement"], 單選, "補集機率多少")
+def P1_Q27(): return {"值": "3/4", "答": "A"}
+ 預測 B｜正反面互換｜1/4
+ 刪去 B｜1/4 是 V 的全顯性機率，還要取補集。
+ + V 為兩個子代都顯性，圖上讀到 1/4。                  + 至少一個子代隱性的機率為 1 − 1/4 = 3/4。
+ + 作答 A｜3/4
+讀法｜Q21 雜合占多少
+@題("P₁ Q21", ["Aa × aa", "heterozygous offspring"], 單選, "雜合占多少")
+def P1_Q21(): return {"值": "1/2", "答": "D"}
+ 預測 C｜計數錯｜1/4
+ 刪去 C｜1/4 會把 aa 親本給 a 的機率也當成 1/2。這個親本總是給 a。
+ + Aa 親本以 1/2 機率給 A，aa 親本以 1 的機率給 a。                  + 兩個條件合起來，Aa 子代的機率為 1/2。
+ + 作答 D｜1/2
+讀法｜Q23 恰一種隱性占多少
+@題("P₁ Q23", ["independent assortment and complete dominance", "exactly one recessive phenotype"], 單選, "恰一種隱性占多少")
+def P1_Q23(): return {"值": "3/8", "答": "B"}
+ 預測 A｜鄰節｜7/16
+ 刪去 A｜7/16 連兩個性狀都隱性的 aabb 都算進去。
+ + 恰好一種隱性只有 aaB_ 和 A_bb，各占 3/16。                  + 這兩類互斥，相加得 6/16 = 3/8。
+ + 作答 B｜3/8
+讀法｜Q24 會看到什麼
+@題("P₁ Q24", ["two separately expressed alleles at one locus"], 單選, "會看到什麼")
+def P1_Q24(): return {"值": "both allele‑specific assays positive", "答": "D"}
+ 預測 B｜層級錯｜one blended product replacing both
+ 刪去 B｜題幹寫 separately expressed，兩種產物各自保留。
+ + 共顯性讓雜合子的兩個等位基因都表現。                       + 各自對應的檢測都會呈陽性。
+ + 作答 D｜both allele‑specific assays positive in a heterozygote
+讀法｜Q25 會看到什麼
+@題("P₁ Q25", ["equal pigment contributions summed across three loci"], 單選, "會看到什麼")
+def P1_Q25(): return {"值": "equal pigment‑allele counts sharing a shade", "答": "C"}
+ 預測 B｜計數錯｜equal totals always producing different shades
+ 刪去 B｜每份增色等位基因的貢獻相同，總份數相同就會得到同一色階。
+ + 例如 AAbbcc 與 aaBBcc 都有兩份增色等位基因。                    + 增色等位基因可分布在不同位點，合計色素量相同。
+ + 作答 C｜distinct genotypes with equal pigment‑allele counts sharing a shade
+
+                                                                                                     普生 P₁｜錯誤預測答案本｜2 / 4
+普生 P₁ 全卷｜P₂ 錯誤預測答案本      先圈 @題 內的題幹原字，依「刪去」劃掉預測錯選，再圈「值」對應的正解字詞。
+
+題Quiz 第 3 頁｜左欄
+讀法｜Q26 有色占多少
+@題("P₁ Q26", ["pigment requires aa", "Among B_ offspring"], 單選, "有色占多少")
+def P1_Q26(): return {"值": "1/4", "答": "A"}
+ 預測 C｜分母沒改｜3/16
+ 刪去 C｜3/16 是在全體子代中數 aaB_。題幹的分母只包含 B_ 子代。
+ + B_ 占 3/4，符合條件且有色的 aaB_ 占 3/16。       + 在 B_ 內的有色比例為 (3/16) ÷ (3/4) = 1/4。
+ + 作答 A｜1/4
+讀法｜Q28 哪個基因型表現
+@題("P₁ Q28", ["fully penetrant dominant D allele", "Dd × dd"], 單選, "哪個基因型表現")
+def P1_Q28(): return {"值": "Dd", "答": "B"}
+ 預測 D｜層級錯｜Dd and DD
+ 刪去 D｜dd 親本總是給 d，交配結果裡沒有 DD。
+ + Dd 親本可給 D 或 d，子代只有 Dd 和 dd。        + 在這兩種子代中，Dd 帶顯性 D 並表現指定表型。
+ + 作答 B｜Dd
+讀法｜Q29 有標記的女兒占多少
+@題("P₁ Q29", ["X chromosome", "fraction of all offspring"], 單選, "有標記的女兒占多少")
+def P1_Q29(): return {"值": "1/2", "答": "B"}
+ 預測 A｜分母沒改｜1
+ 刪去 A｜1 是在女兒中算的。題幹的分母包含所有子代。
+ + 父方帶標記的 X 染色體傳給每個女兒。             + 女兒占全部子代的 1/2，因此所問比例為 1/2。
+ + 作答 B｜1/2
+讀法｜Q32 有標記的女兒占多少
+@題("P₁ Q32", ["Y chromosome", "fraction of all offspring"], 單選, "有標記的女兒占多少")
+def P1_Q32(): return {"值": "0", "答": "D"}
+ 預測 A｜性別互換｜1/2
+ 刪去 A｜有父方 Y 標記的一半子代是兒子。題幹問的是帶標記的女兒。
+ + 父方 Y 只傳給兒子，女兒從父方得到 X。            + 帶有這個父方 Y 標記的女兒占全部子代的 0。
+ + 作答 D｜0
+讀法｜Q30 指定重組型占多少
+@題("P₁ Q30", ["distance for A–B", "one specified recombinant class"], 單選, "指定重組型占多少")
+def P1_Q30(): return {"值": "5%", "答": "C"}
+ 預測 A｜層級錯｜10%
+ 刪去 A｜10% 是把兩種互惠重組型加在一起的總比例。
+ + 圖上 A–B 相距 10 map units，按題意當作重組率 10%。         + 兩類互惠重組型等分，指定一類占 10% ÷ 2 = 5%。
+ + 作答 C｜5%
+讀法｜Q31 指定重組型占多少
+@題("P₁ Q31", ["distance for A–C", "one specified recombinant class"], 單選, "指定重組型占多少")
+def P1_Q31(): return {"值": "7.5%", "答": "B"}
+ 預測 A｜層級錯｜15%
+ 刪去 A｜15% 是兩種互惠重組型的總比例。題幹只指定一種。
+ + 圖上 A–C 相距 15 map units，按題意當作重組率 15%。         + 兩類互惠重組型等分，指定一類占 15% ÷ 2 = 7.5%。
+ + 作答 B｜7.5%
+題Quiz 第 3 頁｜右欄
+讀法｜Q33 核型顯示什麼
+@題("P₁ Q33", ["2n = 6", "loss of one whole chromosome"], 單選, "核型顯示什麼")
+def P1_Q33(): return {"值": "five chromosomes", "答": "A"}
+ 預測 B｜鄰節｜six with a fragment on a new chromosome
+ 刪去 B｜B 描述染色體片段換位置。題幹指定失去一整條染色體。
+ + 整條染色體移除會少一個著絲點。                  + 原有 6 條減一條，核型剩 5 條染色體。
+ + 作答 A｜five chromosomes
+讀法｜Q34 核型顯示什麼
+@題("P₁ Q34", ["2n = 6", "moving an acentric fragment onto a nonhomologous chromosome"], 單選, "核型顯示什麼")
+def P1_Q34(): return {"值": "six chromosomes with the fragment on a new host", "答": "C"}
+ 預測 A｜層級錯｜five chromosomes after loss of one centromere
+ 刪去 A｜acentric 表示移走的片段沒有著絲點。原本的著絲點都還在。
+ + 著絲點保留，核型仍可數到 6 條染色體。                    + 片段的新位置在另一條非同源染色體上。
+ + 作答 C｜six chromosomes with the fragment on a new host
+讀法｜Q36 先少了什麼
+@題("P₁ Q36", ["suppresses only", "cell division at a root tip"], 單選, "先少了什麼")
+def P1_Q36(): return {"值": "fewer new cells entering the root elongation zone", "答": "D"}
+ 預測 B｜鄰節｜less water conduction in every mature xylem vessel
+ 刪去 B｜成熟木質部導水靠既有導管。根尖分裂先改變新細胞供應。
+ + 根尖分生組織的細胞分裂受抑。                 + 由分裂區進入伸長區的新細胞減少。
+ + 作答 D｜fewer new cells entering the root elongation zone
+讀法｜Q42 先少了什麼
+@題("P₁ Q42", ["under steady illumination", "opening of leaf stomata"], 單選, "先少了什麼")
+def P1_Q42(): return {"值": "less CO₂ entry", "答": "B"}
+ 預測 C｜方向倒｜greater CO₂ entry through the closed pores
+ 刪去 C｜氣孔關閉提高氣體擴散的阻力，C 把 CO₂ 進入量的方向寫反。
+ + 光照下，葉片消耗 CO₂ 進行光合作用。                  + 抑制氣孔開啟後，外界 CO₂ 進入葉片的量減少。
+ + 作答 B｜less CO₂ entry from surrounding air
+讀法｜Q35 萌發比例怎麼變
+@題("P₁ Q35", ["lacking sporopollenin", "identical dry‑air exposure"], 單選, "萌發比例怎麼變")
+def P1_Q35(): return {"值": "lower", "答": "B"}
+ 預測 C｜鄰節｜unchanged because the wall has no role in drying
+ 刪去 C｜C 把孢子壁在乾燥時的保護作用漏掉了。
+ + 孢粉素有助於孢子在乾燥環境中存活。                    + 兩組乾燥條件相同，少了孢粉素的一組萌發比例較低。
+ + 作答 B｜lower
+讀法｜Q37 直接產生什麼
+@題("P₁ Q37", ["relative size of generation", "larger generation of specimen U"], 單選, "直接產生什麼")
+def P1_Q37(): return {"值": "gametes by mitosis", "答": "A"}
+ 預測 B｜世代互換｜spores by meiosis
+ 刪去 B｜減數生孢子是孢子體的功能。U 較高的是 n 配子體。
+ + 圖上 U 是苔蘚，較大的世代為單套配子體。                     + 配子體經有絲分裂直接產生配子。
+ + 作答 A｜gametes by mitosis
+讀法｜Q41 直接產生什麼
+@題("P₁ Q41", ["relative size of generation", "larger generation of specimen V"], 單選, "直接產生什麼")
+def P1_Q41(): return {"值": "spores by meiosis", "答": "B"}
+ 預測 A｜世代互換｜gametes by mitosis
+ 刪去 A｜有絲生配子屬配子體的功能。V 較高的世代是 2n 孢子體。
+ + 圖上 V 是蕨類，較大的世代為雙套孢子體。                     + 孢子體經減數分裂直接產生單套孢子。
+ + 作答 B｜spores by meiosis
+
+                                                                                                    普生 P₁｜錯誤預測答案本｜3 / 4
+普生 P₁ 全卷｜P₂ 錯誤預測答案本      先圈 @題 內的題幹原字，依「刪去」劃掉預測錯選，再圈「值」對應的正解字詞。
+
+題Quiz 第 4 頁｜左欄
+讀法｜Q40 小孢子發育成什麼
+@題("P₁ Q40", ["heterosporous seedless plant", "a microspore"], 單選, "小孢子發育成什麼")
+def P1_Q40(): return {"值": "a male gametophyte", "答": "C"}
+ 預測 A｜對象錯｜a female gametophyte
+ 刪去 A｜A 是大孢子的發育方向。題幹指定小孢子。
+ + 異孢植物的小孢子發育為雄配子體。                   + 這個配子體屬單套世代。
+ + 作答 C｜a male gametophyte
+讀法｜Q38 直接少了什麼
+@題("P₁ Q38", ["nonvascular moss rhizoids", "directly decreases"], 單選, "直接少了什麼")
+def P1_Q38(): return {"值": "anchorage to the substrate", "答": "A"}
+ 預測 B｜對象錯｜xylem water supply inside a leaf vein
+ 刪去 B｜B 描述維管組織中的木質部。假根在題幹中負責附著。
+ + 苔蘚假根把配子體固定在基質上。                  + 移除假根後，固著能力直接下降。
+ + 作答 A｜anchorage to the substrate
+讀法｜Q39 直接少了什麼
+@題("P₁ Q39", ["xylem in a lycophyte microphyll vein", "directly decreases"], 單選, "直接少了什麼")
+def P1_Q39(): return {"值": "vascular water delivery within the leaf", "答": "C"}
+ 預測 A｜對象錯｜anchorage by moss rhizoids
+ 刪去 A｜A 說的是苔蘚假根。這題移除的是石松類小葉葉脈中的木質部。
+ + 木質部在葉脈中運送水分。               + 葉脈的木質部受損，葉內的維管供水直接下降。
+ + 作答 C｜vascular water delivery within the leaf
+讀法｜Q43 組織是哪個基因型
+@題("P₁ Q43", ["aa seed parent and AA pollen parent", "tissue S"], 單選, "組織是哪個基因型")
+def P1_Q43(): return {"值": "aa", "答": "B"}
+ 預測 A｜鄰節｜Aa
+ 刪去 A｜Aa 是精卵融合後胚的基因型。圖上的 S 是種皮。
+ + S 種皮發育自種子親本的珠被。               + 珠被是母本組織，原本的 aa 保留下來。
+ + 作答 B｜aa
+讀法｜Q46 組織是哪個基因型
+@題("P₁ Q46", ["aa seed parent and AA pollen parent", "tissue N"], 單選, "組織是哪個基因型")
+def P1_Q46(): return {"值": "Aaa", "答": "A"}
+ 預測 B｜鄰節｜Aa
+ 刪去 B｜Aa 是卵與精子形成的胚。圖上的 N 對應胚乳。
+ + 中央細胞含兩份母方 a，精子提供一份父方 A。                      + 這三份合在胚乳，基因型是 Aaa。
+ + 作答 A｜Aaa
+題Quiz 第 4 頁｜右欄
+讀法｜Q44 哪一步先失敗
+@題("P₁ Q44", ["pollen has germinated", "the micropyle is blocked"], 單選, "哪一步先失敗")
+def P1_Q44(): return {"值": "delivery of sperm into the ovule", "答": "A"}
+ 預測 C｜方向倒｜prior germination of pollen
+ 刪去 C｜題幹已說花粉萌發完成。新的阻點位在珠孔。
+ + 花粉管經珠孔進入胚珠，才能把精子送進去。                        + 珠孔是題給的唯一入口，堵住會中斷精子輸送。
+ + 作答 A｜delivery of sperm into the ovule
+讀法｜Q47 標記最後在哪裡
+@題("P₁ Q47", ["a stable lineage label", "the ovary wall"], 單選, "標記最後在哪裡")
+def P1_Q47(): return {"值": "the pericarp", "答": "A"}
+ 預測 B｜胚珠／子房互換｜the seed coat
+ 刪去 B｜種皮來自珠被。題幹把標記放在子房壁。
+ + 子房壁是形成果皮的母本組織。                   + 成熟後仍可在果皮上找到這個標記。
+ + 作答 A｜the pericarp
+讀法｜Q49 標記最後在哪裡
+@題("P₁ Q49", ["a stable lineage label", "the integuments of one ovule"], 單選, "標記最後在哪裡")
+def P1_Q49(): return {"值": "the seed coat", "答": "B"}
+ 預測 A｜胚珠／子房互換｜the pericarp
+ 刪去 A｜果皮從子房壁發育。題幹的標記在胚珠珠被。
+ + 珠被發育為同一顆種子的種皮。                   + 標記隨珠被的細胞後代留在種皮。
+ + 作答 B｜the seed coat
+讀法｜Q48 直接減少什麼
+@題("P₁ Q48", ["attachment of hooked fruits to animals", "most directly reduces"], 單選, "直接減少什麼")
+def P1_Q48(): return {"值": "transport of seeds away from the parent", "答": "B"}
+ 預測 C｜鄰節｜delivery of pollen to a stigma
+ 刪去 C｜C 描述授粉。被阻止的是有鉤果實附著在動物身上。
+ + 果實掛在動物身上，就能跟著動物離開母株。                        + 鉤掛失效會減少種子被帶走的機會。
+ + 作答 B｜transport of seeds away from the parent
+讀法｜Q50 直接減少什麼
+@題("P₁ Q50", ["maintenance of viable seed dormancy through drought", "most directly reduces"], 單選, "直接減少什麼")
+def P1_Q50(): return {"值": "survival until later favorable germination conditions", "答": "D"}
+ 預測 A｜對象錯｜transport of seeds away from the parent
+ 刪去 A｜A 是種子散布的功能。題幹處理的是種子在乾旱中的存活與休眠。
+ + 休眠讓仍存活的種子延後萌發。                   + 乾旱後仍存活、能等到適合萌發條件的種子因此減少。
+ + 作答 D｜survival until later favorable germination conditions
+讀法｜Q45 直接減少什麼
+@題("P₁ Q45", ["negligible wind transfer", "excluding animal visits"], 單選, "直接減少什麼")
+def P1_Q45(): return {"值": "delivery of pollen to stigmas", "答": "C"}
+ 預測 A｜鄰節｜dispersal of mature fruits
+ 刪去 A｜成熟果實散布是結實後的步驟。題幹先改變訪花。
+ + 靠動物傳粉的花，柱頭主要從訪花動物取得花粉。                           + 排除訪花後，花粉送達柱頭的量直接減少。
+ + 作答 C｜delivery of pollen to stigmas
+
+                                                                                                     普生 P₁｜錯誤預測答案本｜4 / 4
+

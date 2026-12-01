@@ -1,0 +1,382 @@
+普生 P₂｜元語言考卷｜題Quiz｜50 題
+
+母版 P₁ 17・TTa 17・TSn 16；第 n 題取自某一份母版的第 n 題。正解字母照實考作答串（T
+# ─── 區 Ch9｜細胞訊息傳遞｜for q in [Q01–Q08] ───
+01 題Quiz｜A hormone binds receptors on both liver and muscle cells, but
+only the muscle cells lack the relay protein that couples the receptor to the
+response; the step that differs between the two cell types is ….
+@題("哪一步不同", ["lack the relay protein"], "9.4", "P₁ Q01")
+def 哪一步不同(): yield {"值": "□"}
+
+A) signal transduction B) signal reception C) hormone transport in blood D)
+hormone synthesis
+02 題Quiz｜A G protein exchanges GDP for GTP normally, but its α subunit
+cannot bind adenylyl cyclase; after ligand binding, cAMP levels will ….
+@題("cAMP 會怎樣", ["cannot bind adenylyl cyclase"], "9.3", "TTa Q02")
+def cAMP_會怎樣(): yield {"值": "□"}
+
+A) rise and persist B) rise only briefly C) remain at baseline D) be degraded
+faster
+03 題Quiz｜One receptor activates 10 adenylyl cyclases, each makes 100 cAMP,
+each cAMP activates one PKA, and each PKA phosphorylates 100 targets; the
+number of phosphorylated targets is ….
+@題("共有多少個", ["each PKA phosphorylates 100 targets"], "9.4", "TSn Q03")
+def 共有多少個(): yield {"值": "□"}
+
+A) 1,210 B) 10,000 C) 1,000,000 D) 10,100 E) 100,000
+04 題Quiz｜K1 activates K2, which activates a transcription factor. K1 is
+constitutively active, but K2 carries a kinase-dead mutation; the transcription
+factor will ….
+@題("轉錄因子會怎樣", ["kinase-dead mutation"], "9.3", "P₁ Q04")
+def 轉錄因子會怎樣(): yield {"值": "□"}
+
+A) become constitutively active B) be activated by K1 directly C) remain
+inactive D) activate K2 in return
+05 題Quiz｜After a brief signal raises cAMP, a mutation makes
+phosphodiesterase unusually active; the response will most likely ….
+@題("反應會怎樣", ["unusually active"], "9.3", "TTa Q05")
+def 反應會怎樣(): yield {"值": "□"}
+
+A) end sooner B) last longer C) never reach the receptor D) increase cAMP
+synthesis
+06 題Quiz｜During a signal, a drug inhibits the protein kinases of a
+phosphorylation cascade; the most likely effect is ….
+@題("最可能的影響是什麼", ["inhibits the protein kinases"], "9.3", "TSn Q06")
+def 最可能的影響是什麼(): yield {"值": "□"}
+
+A) relay proteins stay active longer B) relay proteins are not activated and the
+response weakens C) phosphatases stop working D) cAMP rises
+07 題Quiz｜A target enzyme is inactive when phosphorylated. Its kinase is
+inhibited while its phosphatase stays active; over time more of the enzyme
+becomes ….
+@題("酵素多半變成什麼", ["Its kinase is inhibited"], "9.3", "P₁ Q07")
+def 酵素多半變成什麼(): yield {"值": "□"}
+
+A) phosphorylated and inactive B) unphosphorylated and inactive C)
+unphosphorylated and active D) permanently degraded
+08 題Quiz｜After severe injury, a cell swells and bursts, spilling its contents
+and triggering inflammation, without caspase-driven packaging; this is ….
+@題("這是哪一種死亡", ["swells and bursts"], "9.5", "TTa Q08")
+def 這是哪一種死亡(): yield {"值": "□"}
+
+A) apoptosis B) necrosis C) mitosis D) binary fission
+
+# ─── 區 Ch12｜細胞週期｜for q in [Q09–Q14] ───
+09 題Quiz｜A cell from an organism with 2n = 8 is in anaphase of mitosis; the
+whole cell contains a number of chromosomes equal to ….
+@題("整個細胞有幾條", ["in anaphase of mitosis"], "12.2", "TSn Q09")
+def 整個細胞有幾條(): yield {"值": "□"}
+
+A) 8 B) 16 C) 32 D) 4
+10 題Quiz｜A drug leaves cycling cells with fully replicated DNA, and none of
+them condenses its chromosomes; the transition most directly blocked is ….
+@題("哪個轉換被擋", ["fully replicated DNA"], "12.3", "P₁ Q10")
+def 哪個轉換被擋(): yield {"值": "□"}
+
+A) G₁ to S B) S to G₂ C) M to G₁ D) entry into G₀ from G₁ E) G₂ to M
+11 題Quiz｜In onion root-tip cells, the spindle forms and chromosomes align,
+but cohesin cannot be cleaved; most cells stall with ….
+@題("多數細胞停在哪", ["cohesin cannot be cleaved"], "12.2", "TSn Q11")
+def 多數細胞停在哪(): yield {"值": "□"}
+
+A) aligned chromosomes whose sister chromatids stay joined B) chromosomes
+scattered in the cytoplasm C) two daughter nuclei D) decondensed chromatin
+12 題Quiz｜During cytokinesis in an animal cell, a contractile ring of actin
+and myosin pinches the cell in two, forming ….
+@題("形成什麼", ["contractile ring of actin and myosin"], "12.2", "TTa Q12")
+def 形成什麼(): yield {"值": "□"}
+
+A) a cell plate B) a spindle pole C) a cleavage furrow D) a nuclear envelope
+13 題Quiz｜Normal fibroblasts attached to a dish divide until they form a
+single layer touching one another, then stop; this demonstrates ….
+@題("這說明什麼", ["form a single layer touching one another"], "12.3", "P₁ Q13")
+def 這說明什麼(): yield {"值": "□"}
+
+A) anchorage dependence B) growth-factor independence C) density-dependent
+inhibition D) metastatic capacity
+
+
+（Trace Aligned）；作答只寫在計算紙：讀法 ≙ 值
+14 題Quiz｜Mutant fibroblasts keep dividing while floating in suspension,
+never attaching to the dish; the control most clearly lost is ….
+@題("失去哪種控制", ["floating in suspension"], "12.3", "TTa Q14")
+def 失去哪種控制(): yield {"值": "□"}
+
+A) density-dependent inhibition B) DNA replication C) anchorage
+dependence D) spindle formation
+
+# ─── 區 Ch13｜減數分裂與有性生活史｜for q in [Q15–Q20] ───
+12
+
+number per cell
+
+6
+
+chromatids (dashed)
+chromosomes
+
+3
+G1
+
+after S
+
+after meiosis I
+after meiosis II
+
+15 題Quiz｜In the figure for a species with 2n = 6, the step at which the
+chromosome number per cell stays the same while the chromatid number per
+cell halves is ….
+@題("哪一步", ["stays the same"], "13.3", "TSn Q15")
+def 哪一步(): yield {"值": "□"}
+
+A) meiosis I B) S phase C) fertilization D) meiosis II
+16 題Quiz｜In an AB/ab tetrad, one exchange between genes A and B swaps
+segments between two nonsister chromatids; the number of chromatids
+recombinant for A and B is ….
+@題("幾條重組", ["between two nonsister chromatids"], "13.4", "P₁ Q16")
+def 幾條重組(): yield {"值": "□"}
+
+A) 0 B) 2 C) 4 D) 1
+17 題Quiz｜Starting from one cell with 2n = 10, after meiosis II and
+cytokinesis, each product cell contains ….
+@題("每細胞含什麼", ["after meiosis II and cytokinesis"], "13.3", "TTa Q17")
+def 每細胞含什麼(): yield {"值": "□"}
+
+A) 5 chromosomes, each with two chromatids B) 5 chromosomes, each a single
+chromatid C) 10 chromosomes, each a single chromatid D) 10 chromosomes,
+each with two chromatids
+18 題Quiz｜Ignoring crossing over, the number of maternal/paternal
+chromosome combinations possible among the zygotes from random
+fertilization between two 2n = 6 organisms is ….
+@題("有幾種組合", ["from random fertilization between two"], "13.4", "TSn Q18")
+def 有幾種組合(): yield {"值": "□"}
+
+A) 8 B) 16 C) 36 D) 12 E) 64
+19 題Quiz｜Offspring budded off a diploid parent by mitosis alone, with no
+gamete fusion, are … the parent.
+@題("與親代相比如何", ["budded off a diploid parent"], "13.1", "P₁ Q19")
+def 與親代相比如何(): yield {"值": "□"}
+
+A) genetically different from B) haploid copies of C) genetically identical to D)
+recombinant versions of
+20 題Quiz｜A diploid animal's gametes are haploid, so the first diploid cell of
+the next generation is ….
+
+@題("第一個二倍體是什麼", ["the first diploid cell of the next generation"], "13.2", "TTa Q20")
+def 第一個二倍體是什麼(): yield {"值": "□"}
+
+A) the egg B) a spore C) an embryonic cell after cleavage D) the zygote
+
+# ─── 區 Ch14｜孟德爾遺傳｜for q in [Q21–Q28] ───
+21 題Quiz｜In a testcross AaBbCc × aabbcc with independent assortment, the
+probability of an aabbcc offspring is ….
+@題("機率是多少", ["AaBbCc × aabbcc"], "14.2", "TSn Q21")
+def 機率是多少(): yield {"值": "□"}
+
+A) 1/64 B) 1/27 C) 1/2 D) 1/8
+22 題Quiz｜An Aa × Aa cross produces four independently born offspring;
+the probability that all four show the dominant phenotype is ….
+@題("機率是多少", ["four independently born offspring"], "14.2", "P₁ Q22")
+def 機率是多少(): yield {"值": "□"}
+
+A) 27/64 B) 3/4 C) 81/256 D) 1/256
+23 題Quiz｜For AaBb × AaBb with independent assortment, the probability
+that an offspring shows both dominant phenotypes is ….
+@題("機率是多少", ["both dominant phenotypes"], "14.2", "TTa Q23")
+def 機率是多少(): yield {"值": "□"}
+
+A) 3/4 B) 9/16 C) 1/16 D) 3/16
+24 題Quiz｜A man with type AB blood and a woman with type O blood have a
+child; the probability the child has type O is ….
+@題("機率是多少", ["has type O"], "14.3", "TSn Q24")
+def 機率是多少(): yield {"值": "□"}
+
+A) 1/4 B) 1/2 C) 1 D) 0
+25 題Quiz｜An allele of a single gene alters leaf shape, seed development, and
+flower color; this pattern is ….
+@題("這是哪種模式", ["alters leaf shape, seed development, and flower color"], "14.3", "P₁
+Q25")
+def 這是哪種模式(): yield {"值": "□"}
+
+A) polygenic inheritance B) codominance C) pleiotropy D) incomplete
+dominance
+
+普生 P₂｜元語言考卷｜50 題
+
+
+26 題Quiz｜A cystic fibrosis carrier has children with a homozygous normal
+partner; the expected fraction of affected children is ….
+@題("患病比例多少", ["homozygous normal partner"], "14.4", "TSn Q26")
+def 患病比例多少(): yield {"值": "□"}
+
+A) 0 B) 1/4 C) 1/2 D) 1
+27 題Quiz｜Two affected parents have an unaffected daughter; this pedigree is
+most consistent with ….
+@題("符合哪種遺傳", ["Two affected parents"], "14.4", "TSn Q27")
+def 符合哪種遺傳(): yield {"值": "□"}
+
+A) autosomal dominant inheritance B) autosomal recessive inheritance C) Xlinked recessive inheritance D) Y-linked inheritance
+28 題Quiz｜In a population, a recessive allele is carried by most individuals;
+this shows that ….
+@題("這說明什麼", ["carried by most individuals"], "14.3", "P₁ Q28")
+def 這說明什麼(): yield {"值": "□"}
+
+A) recessive alleles must be rare B) dominance does not determine allele
+frequency C) the allele must actually be dominant D) heterozygotes show the
+recessive phenotype
+
+# ─── 區 Ch15｜連鎖與染色體｜for q in [Q29–Q34] ───
+29 題Quiz｜A carrier woman for an X-linked recessive allele has children with
+an unaffected man; among their daughters, the fraction expected to express the
+trait is ….
+@題("女兒中有多少表現", ["among their daughters"], "15.2", "TTa Q29")
+def 女兒中有多少表現(): yield {"值": "□"}
+
+A) 1/2 B) 0 C) 1/4 D) 1
+30 題Quiz｜A dihybrid testcross yields four phenotype classes in nearly equal
+numbers; the recombination frequency is about ….
+@題("重組率約多少", ["nearly equal numbers"], "15.3", "TSn Q30")
+def 重組率約多少(): yield {"值": "□"}
+
+A) 25% B) 17% C) 50% D) 0%
+31 題Quiz｜Gene B lies between A and C on a linear map; A–B is 12 map units
+and B–C is 8, so ignoring double crossovers the A–C distance is ….
+@題("A–C 距離多少", ["Gene B lies between A and C"], "15.3", "P₁ Q31")
+def A–C_距離多少(): yield {"值": "□"}
+
+A) 4 B) 20 C) 12 D) 96
+32 題Quiz｜A male mammal carrying one allele of an X-linked coat-color gene
+shows ….
+@題("雄性表現什麼", ["A male mammal"], "15.2", "TTa Q32")
+def 雄性表現什麼(): yield {"值": "□"}
+
+A) a mosaic of two colors B) no expression of the gene C) a color set by the Y
+chromosome D) a uniform coat color for that gene
+33 題Quiz｜A human gamete carrying an extra chromosome 21 (n + 1) is
+fertilized by a normal gamete; the zygote has ….
+@題("合子有幾條", ["extra chromosome 21"], "15.4", "TSn Q33")
+def 合子有幾條(): yield {"值": "□"}
+
+A) 47 chromosomes; trisomy 21 B) 69 chromosomes; triploidy C) 45
+chromosomes; monosomy D) 46 chromosomes
+34 題Quiz｜A segment of chromosome 4 breaks out, flips 180°, and rejoins the
+same chromosome; this rearrangement is ….
+@題("這是哪種重排", ["flips 180°"], "15.4", "P₁ Q34")
+def 這是哪種重排(): yield {"值": "□"}
+
+A) a translocation B) a deletion C) an inversion D) a duplication
+
+# ─── 區 Ch29｜無種子植物｜for q in [Q35–Q42] ───
+35 題Quiz｜Chlorophyll a is found in charophytes and in many other
+photosynthetic eukaryotes; as evidence for a close land-plant/charophyte
+relationship it is ….
+@題("證據力如何", ["Chlorophyll a"], "29.1", "TTa Q35")
+def 證據力如何(): yield {"值": "□"}
+
+A) strong, because it is photosynthetic B) weak, because it is widespread C)
+strong, because it is unique to plants D) irrelevant, because charophytes lack it
+36 題Quiz｜Because a waxy cuticle limits water loss but also blocks gas
+diffusion, land plants take up CO₂ through ….
+@題("從哪裡吸收 CO₂", ["blocks gas diffusion"], "29.1", "TSn Q36")
+def 從哪裡吸收_CO₂(): yield {"值": "□"}
+
+A) rhizoids B) sporopollenin C) flagellated sperm D) stomata
+37 題Quiz｜In a moss, flagellated sperm are produced by mitosis in the
+structure called ….
+
+@題("精子在哪裡產生", ["flagellated sperm are produced by mitosis"], "29.2", "P₁ Q37")
+def 精子在哪裡產生(): yield {"值": "□"}
+
+A) the antheridium B) the archegonium C) the sporangium D) the rhizoid
+
+
+38 題Quiz｜The familiar leafy plant of a fern, with fronds and roots, is
+primarily a ….
+@題("主要是哪一世代", ["leafy plant of a fern"], "29.3", "TTa Q38")
+def 主要是哪一世代(): yield {"值": "□"}
+
+A) diploid sporophyte B) haploid gametophyte C) diploid gametophyte D)
+haploid sporophyte
+39 題Quiz｜Among the derived traits of land plants, the multicellular embryo
+that develops while attached to and nourished by the parent gives land plants
+the name ….
+@題("叫什麼名稱", ["multicellular embryo"], "29.1", "TSn Q39")
+def 叫什麼名稱(): yield {"值": "□"}
+
+A) charophytes B) bryophytes only C) embryophytes D) gymnosperms
+40 題Quiz｜A seedless vascular plant makes two kinds of spores, one
+developing into a male gametophyte and the other into a female gametophyte;
+this is ….
+@題("這是哪一類", ["two kinds of spores"], "29.3", "P₁ Q40")
+def 這是哪一類(): yield {"值": "□"}
+
+A) homospory B) apomixis C) heterospory D) vegetative reproduction
+41 題Quiz｜In vascular plants, the tissue made of living cells that distributes
+sugars from the leaves to other parts is ….
+@題("是哪一種組織", ["distributes sugars"], "29.3", "TTa Q41")
+def 是哪一種組織(): yield {"值": "□"}
+
+A) xylem B) phloem C) epidermis D) rhizoids
+42 題Quiz｜In a vascular plant, sugars made in leaves can move both up and
+down the plant through ….
+@題("經由什麼運輸", ["both up and down"], "29.3", "TSn Q42")
+def 經由什麼運輸(): yield {"值": "□"}
+
+A) xylem B) phloem C) the cuticle D) stomata
+
+# ─── 區 Ch30｜種子植物｜for q in [Q43–Q50] ───
+43 題Quiz｜A diploid seed parent is AA and the pollen parent is aa; after
+double fertilization, the endosperm genotype is ….
+@題("胚乳是什麼基因型", ["the endosperm genotype"], "30.3", "P₁ Q43")
+def 胚乳是什麼基因型(): yield {"值": "□"}
+
+A) Aaa B) AAa C) Aa D) AA
+44 題Quiz｜A homosporous fern produces a single type of spore, which
+typically develops into ….
+@題("通常長成什麼", ["single type of spore"], "30.1", "TTa Q44")
+def 通常長成什麼(): yield {"值": "□"}
+
+A) a bisexual gametophyte B) separate male and female gametophytes C) a
+sporophyte directly D) pollen
+45 題Quiz｜A flower has no showy petals, produces large amounts of light
+pollen, and has feathery stigmas; it is most likely specialized for ….
+@題("適應哪種授粉", ["no showy petals"], "30.3", "P₁ Q45")
+def 適應哪種授粉(): yield {"值": "□"}
+
+A) animal pollination B) self-fertilization only C) wind pollination D) seed
+dispersal
+46 題Quiz｜In an angiosperm, one sperm fuses with the central cell, but the
+other cannot fertilize the egg; the structure that fails to form is ….
+@題("哪個構造長不出來", ["cannot fertilize the egg"], "30.3", "P₁ Q46")
+def 哪個構造長不出來(): yield {"值": "□"}
+
+A) the zygote and embryo B) the endosperm C) the fruit wall D) the seed coat
+47 題Quiz｜In a pine seed, the nutritive tissue surrounding the embryo is the
+female gametophyte, so its ploidy is ….
+@題("倍性是多少", ["In a pine seed"], "30.2", "TTa Q47")
+def 倍性是多少(): yield {"值": "□"}
+
+A) n B) 3n C) 2n D) 4n
+48 題Quiz｜After double fertilization, the zygote and the fertilized central cell
+develop, respectively, into ….
+@題("各發育成什麼", ["the zygote and the fertilized central cell"], "30.3", "TTa Q48")
+def 各發育成什麼(): yield {"值": "□"}
+
+A) endosperm; embryo B) embryo; endosperm C) seed; fruit D) seed coat;
+embryo
+49 題Quiz｜An angiosperm with one cotyledon, parallel leaf veins, scattered
+vascular bundles, and floral parts in threes is most likely a ….
+@題("最可能是哪一類", ["one cotyledon"], "30.3", "TSn Q49")
+def 最可能是哪一類(): yield {"值": "□"}
+
+A) eudicot B) monocot C) basal angiosperm D) gymnosperm
+50 題Quiz｜The seed coat, derived from the ovule's integuments, mainly ….
+@題("主要功能是什麼", ["The seed coat"], "30.1", "TTa Q50")
+def 主要功能是什麼(): yield {"值": "□"}
+
+A) feeds the embryo B) forms the fruit C) produces pollen D) protects the
+embryo
+
+普生 P₂｜元語言考卷｜50 題
+
+

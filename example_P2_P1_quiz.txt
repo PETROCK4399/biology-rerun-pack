@@ -1,0 +1,743 @@
+普生 P₁ 全卷｜P₂ 元語言考卷｜題Quiz｜5
+
+母版 P₁ Q01–Q50；正解字母照實考作答串（Trace Aligned）；作答只寫
+# ─── 區 Ch9‑A｜接收與傳訊者｜for q in [Q01, Q02, Q05, Q06] ───
+# for A, B in zip([P₁ Q01], [P₁ Q02])：同機制、換一個變數
+
+題Quiz｜In cell signaling through a ligand‑gated,
+Na⁺‑selective channel, the ligand is bound and the gate is
+open. With an inward Na⁺ electrochemical gradient and a
+conducting pore, the immediate voltage change
+attributable to this pore is ….
+@題("膜電位會怎麼變", ["a conducting pore"], "Ch9‑A", "P₁ Q01")
+def 膜電位會怎麼變(): yield {"值": "□"}
+A) depolarization caused by Na⁺ influx
+B) hyperpolarization caused by Na⁺ influx
+C) no voltage change because this pore carries no current
+D) delayed depolarization after synthesis of new channels
+
+題Quiz｜In cell signaling through a ligand‑gated,
+Na⁺‑selective channel, the ligand is bound and the gate is
+open. With an inward Na⁺ electrochemical gradient and a
+blocked pore, the immediate voltage change attributable
+to this pore is ….
+@題("膜電位會怎麼變", ["a blocked pore"], "Ch9‑A", "P₁ Q02")
+def 膜電位會怎麼變(): yield {"值": "□"}
+A) depolarization caused by Na⁺ influx
+B) no voltage change because the ligand failed to bind
+C) no voltage change because this pore carries no current
+D) delayed depolarization after synthesis of new channels
+# for A, B in zip([P₁ Q05], [P₁ Q06])：同機制、換一個變數
+
+題Quiz｜In cell signaling, Ca²⁺ and the required
+membrane lipid cofactors are already available. When the
+second messenger cAMP rises in its usual cellular
+compartment, the kinase it directly activates is ….
+@題("哪個激酶直接活化", ["the second messenger cAMP rises"], "Ch9‑A",
+"P₁ Q05")
+def 哪個激酶直接活化(): yield {"值": "□"}
+A) protein kinase A (PKA) B) conventional protein kinase C (cPKC)
+C) Ca²⁺/calmodulin‑dependent protein kinase (CaMK)
+D) cGMP‑dependent protein kinase (PKG)
+
+題Quiz｜In cell signaling, Ca²⁺ and the required
+membrane lipid cofactors are already available. When the
+second messenger DAG rises in its usual cellular
+compartment, the kinase it directly activates is ….
+@題("哪個激酶直接活化", ["the second messenger DAG rises"], "Ch9‑A",
+"P₁ Q06")
+def 哪個激酶直接活化(): yield {"值": "□"}
+A) protein kinase A (PKA) B) conventional protein kinase C (cPKC)
+C) Ca²⁺/calmodulin‑dependent protein kinase (CaMK)
+D) cGMP‑dependent protein kinase (PKG)
+
+# ─── 區 Ch9‑B｜卡點與補入｜for q in [Q03, Q04, Q07, Q08] ───
+activity along the pathway
+
+AC inhibited in both profiles
+
+high
+
+low
+
+U
+V
+receptor
+
+G protein
+
+AC
+
+cAMP
+
+PKA
+
+response
+
+# for A, B in zip([P₁ Q03], [P₁ Q04])：同機制、換一個變數
+
+題Quiz｜In the figure of activity along the pathway, a
+cAMP analogue bypasses blocked AC in cell signaling.
+With profile U, the immediate PKA‑dependent substrate
+response is ….
+
+@題("基質會怎樣", ["profile U"], "Ch9‑B", "P₁ Q03")
+def 基質會怎樣(): yield {"值": "□"}
+A) no PKA‑dependent phosphorylation B) dephosphorylation by PKA
+C) IP₃ formation by the analogue D) restoration of inhibited AC
+E) phosphorylation by PKA
+
+題Quiz｜In the figure of activity along the pathway, a
+cAMP analogue bypasses blocked AC in cell signaling.
+With profile V, the immediate PKA‑dependent substrate
+response is ….
+
+@題("基質會怎樣", ["profile V"], "Ch9‑B", "P₁ Q04")
+def 基質會怎樣(): yield {"值": "□"}
+A) phosphorylation by PKA B) dephosphorylation by PKA
+C) no PKA‑dependent phosphorylation D) restoration of inhibited AC
+
+
+｜50 題
+
+寫在計算紙：讀法 ≙ 值
+# ─── 區 Ch9‑B｜卡點與補入（續）｜for q in [Q07, Q08] ───
+# for A, B in zip([P₁ Q07], [P₁ Q08])：同機制、換一個變數
+
+題Quiz｜In cell signaling, all caspase activation inputs are
+present and the caspase brake is removed.
+Caspase‑dependent apoptosis ….
+
+@題("凋亡會怎樣", ["is removed"], "Ch9‑B", "P₁ Q07")
+def 凋亡會怎樣(): yield {"值": "□"}
+A) remains suppressed by the brake B) needs the brake to strengthen
+C) can proceed D) is replaced by receptor synthesis
+
+題Quiz｜In cell signaling, all caspase activation inputs are
+present and the caspase brake remains active.
+Caspase‑dependent apoptosis ….
+@題("凋亡會怎樣", ["remains active"], "Ch9‑B", "P₁ Q08")
+def 凋亡會怎樣(): yield {"值": "□"}
+A) proceeds because activation inputs suffice B) stays suppressed
+C) speeds up as inhibition increases
+D) is executed by the active brake
+
+# ─── 區 Ch12‑A｜週期時序與計數｜for q in [Q09, Q10, Q12] ───
+DNA per cell
+
+DNA molecules
+
+8
+
+X
+
+4
+G1
+
+S
+
+G2
+
+M
+
+after cytokinesis
+
+題Quiz｜In the figure of DNA per cell through the cell cycle
+of a 2n = 4 line, one cell at point X contains ….
+@題("每細胞含", ["at point X"], "Ch12‑A", "P₁ Q09")
+def 每細胞含(): yield {"值": "□"}
+A) 8 chromosomes and 8 DNA molecules
+B) 4 chromosomes and 4 DNA molecules
+C) 4 chromosomes and 8 DNA molecules
+D) 2 chromosomes and 4 DNA molecules
+
+# for A, B in zip([P₁ Q10], [P₁ Q12])：同機制、換一個變數
+
+題Quiz｜In the cell cycle, the exit switch at the end of G₁ is
+blocked. The immediate next event delayed is ….
+@題("哪一步延後", ["G₁"], "Ch12‑A", "P₁ Q10")
+def 哪一步延後(): yield {"值": "□"}
+A) entry into the next interphase after M
+B) sister chromatid separation C) alignment at metaphase
+D) pairing of meiotic homologs E) the start of S‑phase DNA synthesis
+
+題Quiz｜In the cell cycle, the exit switch at the end of M is
+blocked. The immediate next event delayed is ….
+@題("哪一步延後", ["M"], "Ch12‑A", "P₁ Q12")
+def 哪一步延後(): yield {"值": "□"}
+A) the start of the preceding S phase
+B) destruction of every Cdk protein C) entry into the next interphase
+D) pairing of meiotic homologs
+
+# ─── 區 Ch12‑B｜分裂的機械與煞車｜for q in [Q11, Q14, Q13] ───
+# for A, B in zip([P₁ Q11], [P₁ Q14])：同機制、換一個變數
+
+題Quiz｜In animal cell division, selectively inhibiting
+contractile‑ring actin assembly directly impairs ….
+
+@題("直接妨礙什麼", ["contractile‑ring actin assembly"], "Ch12‑B",
+"P₁ Q11")
+def 直接妨礙什麼(): yield {"值": "□"}
+A) constriction of the cleavage furrow
+B) increasing spindle‑pole separation C) chromosome condensation
+D) replication of chromosomal DNA
+
+題Quiz｜In animal cell division, selectively inhibiting
+sliding of overlapping nonkinetochore microtubules
+directly impairs ….
+
+@題("直接妨礙什麼", ["sliding of overlapping nonkinetochore
+microtubules"], "Ch12‑B", "P₁ Q14")
+def 直接妨礙什麼(): yield {"值": "□"}
+A) constriction of the cleavage furrow B) chromosome condensation
+C) increasing spindle‑pole separation D) duplication of centromeres
+普生 P₁｜元語言考卷｜1 / 4
+
+
+普生 P₁ 全卷｜P₂ 元語言考卷｜題Quiz｜5
+
+母版 P₁ Q01–Q50；正解字母照實考作答串（Trace Aligned）；作答只寫
+# ─── 區 Ch12‑B｜分裂的機械與煞車（續）｜for q in [Q13] ───
+
+題Quiz｜Sparse suspended fibroblasts already receive
+mitogens. The intervention that releases their
+anchorage‑dependent cell division block is ….
+
+@題("怎麼解除阻斷", ["anchorage‑dependent cell division block"],
+"Ch12‑B", "P₁ Q13")
+def 怎麼解除阻斷(): yield {"值": "□"}
+A) increasing population density B) supplying extra mitogen alone
+C) allowing attachment to a suitable surface
+D) maintaining suspension indefinitely
+
+# ─── 區 Ch13‑A｜分的是誰｜for q in [Q15, Q20, Q16] ───
+number per cell
+
+chromatids (dashed) chromosomes (solid)
+
+12
+
+X
+
+6
+3
+G1
+
+after S
+
+after meiosis I
+
+Y
+after meiosis II
+
+# for A, B in zip([P₁ Q15], [P₁ Q20])：同機制、換一個變數
+
+題Quiz｜In the figure of number per cell during meiosis,
+point X marks the immediate product of a division. That
+cell contains ….
+@題("每細胞含", ["point X"], "Ch13‑A", "P₁ Q15")
+def 每細胞含(): yield {"值": "□"}
+A) 3 chromosomes with 3 chromatids
+B) 6 chromosomes with 12 chromatids
+C) 6 chromosomes with 6 chromatids
+D) 3 chromosomes with 6 chromatids
+
+題Quiz｜In the figure of number per cell during meiosis,
+point Y marks the immediate product of a division. That
+cell contains ….
+@題("每細胞含", ["point Y"], "Ch13‑A", "P₁ Q20")
+def 每細胞含(): yield {"值": "□"}
+A) 3 chromosomes with 6 chromatids
+B) 6 chromosomes with 12 chromatids
+C) 6 chromosomes with 6 chromatids
+D) 3 chromosomes with 3 chromatids
+
+題Quiz｜After meiosis of an AB/ab tetrad with one A–B
+exchange between nonsisters, the fraction of the four
+products recombinant for A and B is ….
+
+@題("重組占多少", ["fraction of the four products"], "Ch13‑A", "P₁ Q16")
+def 重組占多少(): yield {"值": "□"}
+A) 1/4 B) 1/2 C) 3/4 D) 0
+
+# ─── 區 Ch13‑B｜組合與生活史｜for q in [Q17, Q18, Q19] ───
+
+題Quiz｜In a life cycle with four independently oriented
+homologous pairs, all four maternal homologs face a
+preselected pole with probability ….
+@題("同向機率多少", ["a preselected pole"], "Ch13‑B", "P₁ Q17")
+def 同向機率多少(): yield {"值": "□"}
+A) 1/8 B) 1/16 C) 1/4 D) 1/2
+# for A, B in zip([P₁ Q18], [P₁ Q19])：同機制、換一個變數
+
+題Quiz｜In a haploid‑dominant life cycle, a new cell forms
+by fusion of two haploid gamete nuclei. Ignoring
+mutation, its ploidy and chromosome‑set origin are ….
+@題("套數與來源是什麼", ["fusion of two haploid gamete nuclei"],
+"Ch13‑B", "P₁ Q18")
+def 套數與來源是什麼(): yield {"值": "□"}
+A) n with one unchanged set from the parent
+B) 2n from only one gamete C) 4n after chromosome duplication
+D) n because fertilization halves ploidy
+E) 2n with one set from each gamete
+
+題Quiz｜In a haploid‑dominant life cycle, a new cell forms
+by mitotic budding of a haploid parent. Ignoring
+mutation, its ploidy and chromosome‑set origin are ….
+@題("套數與來源是什麼", ["mitotic budding of a haploid parent"],
+"Ch13‑B", "P₁ Q19")
+def 套數與來源是什麼(): yield {"值": "□"}
+A) 2n with one set from each gamete B) 2n from a doubling of ploidy
+C) n with one unchanged set from the parent
+D) n with segments from two parents
+
+
+｜50 題
+
+寫在計算紙：讀法 ≙ 值
+# ─── 區 Ch14‑A｜乘法與反面｜for q in [Q22, Q27, Q21, Q23] ───
+probability all offspring match
+1/2
+
+Specified match: all dominant
+
+V 1/4
+
+1/4
+
+U 1/16
+1
+
+2
+
+3
+
+4
+
+8
+
+# for A, B in zip([P₁ Q22], [P₁ Q27])：同機制、換一個變數
+
+題Quiz｜In the figure of probability all offspring match for
+an Aa × aa cross, point U gives the all‑dominant event. Its
+complement has probability ….
+@題("補集機率多少", ["point U"], "Ch14‑A", "P₁ Q22")
+def 補集機率多少(): yield {"值": "□"}
+A) 1/16
+B) 7/8
+C) 15/16
+D) 1/4
+
+題Quiz｜In the figure of probability all offspring match for
+an Aa × aa cross, point V gives the all‑dominant event. Its
+complement has probability ….
+@題("補集機率多少", ["point V"], "Ch14‑A", "P₁ Q27")
+def 補集機率多少(): yield {"值": "□"}
+A) 3/4
+B) 1/4
+C) 1/2
+D) 15/16
+
+題Quiz｜Normal segregation in an Aa × aa cross gives
+heterozygous offspring in the fraction ….
+@題("雜合占多少", ["Aa × aa"], "Ch14‑A", "P₁ Q21")
+def 雜合占多少(): yield {"值": "□"}
+A) 0
+B) 1
+C) 1/4
+D) 1/2
+
+題Quiz｜In AaBb × AaBb with independent assortment and
+complete dominance, the fraction of offspring with exactly
+one recessive phenotype is ….
+@題("恰一種隱性占多少", ["exactly one recessive phenotype"], "Ch14‑A",
+"P₁ Q23")
+def 恰一種隱性占多少(): yield {"值": "□"}
+A) 7/16
+B) 3/8
+C) 3/16
+D) 1/16
+
+# ─── 區 Ch14‑B｜顯性類型｜for q in [Q24, Q25, Q26, Q28] ───
+# for A, B in zip([P₁ Q24], [P₁ Q25])：同機制、換一個變數
+
+題Quiz｜In an inheritance study, the specified mechanism
+is two separately expressed alleles at one locus. The
+predicted result is ….
+@題("會看到什麼", ["two separately expressed alleles at one locus"],
+"Ch14‑B", "P₁ Q24")
+def 會看到什麼(): yield {"值": "□"}
+A) only one allele‑specific assay positive
+B) one blended product replacing both
+C) phenotype scores necessarily from three loci
+D) both allele‑specific assays positive in a heterozygote
+
+題Quiz｜In an inheritance study, the specified mechanism
+is equal pigment contributions summed across three loci.
+The predicted result is ….
+@題("會看到什麼", ["equal pigment contributions summed across three
+loci"], "Ch14‑B", "P₁ Q25")
+def 會看到什麼(): yield {"值": "□"}
+A) one locus alone fixing every shade
+B) equal totals always producing different shades
+C) distinct genotypes with equal pigment‑allele counts sharing a
+shade
+D) a single gene with unrelated phenotypic effects
+
+普生 P₁｜元語言考卷｜2 / 4
+
+
+普生 P₁ 全卷｜P₂ 元語言考卷｜題Quiz｜5
+
+母版 P₁ Q01–Q50；正解字母照實考作答串（Trace Aligned）；作答只寫
+# ─── 區 Ch14‑B｜顯性類型（續）｜for q in [Q26, Q28] ───
+
+題Quiz｜In AaBb × AaBb inheritance, loci assort
+independently and pigment requires aa. Among B_
+offspring, the fraction with pigment is ….
+@題("有色占多少", ["Among B_ offspring"], "Ch14‑B", "P₁ Q26")
+def 有色占多少(): yield {"值": "□"}
+A) 1/4
+B) 3/4
+C) 3/16
+D) 1/16
+
+題Quiz｜In inheritance of a rare fully penetrant dominant D
+allele, a Dd × dd cross gives the D phenotype only in
+offspring of genotype ….
+@題("哪個基因型表現", ["Dd × dd"], "Ch14‑B", "P₁ Q28")
+def 哪個基因型表現(): yield {"值": "□"}
+A) DD
+B) Dd
+C) dd
+D) Dd and DD
+
+# ─── 區 Ch15‑A｜性聯遺傳 X 與 Y｜for q in [Q29, Q32] ───
+# for A, B in zip([P₁ Q29], [P₁ Q32])：同機制、換一個變數
+
+題Quiz｜In sex‑linked inheritance, a father carries a
+marker on the non‑pseudoautosomal part of his X
+chromosome. With equally likely sexes, the fraction of all
+offspring that are daughters carrying it is ….
+@題("有標記的女兒占多少", ["X chromosome"], "Ch15‑A", "P₁ Q29")
+def 有標記的女兒占多少(): yield {"值": "□"}
+A) 1
+B) 1/2
+C) 1/4
+D) 0
+
+題Quiz｜In sex‑linked inheritance, a father carries a
+marker on the non‑pseudoautosomal part of his Y
+chromosome. With equally likely sexes, the fraction of all
+offspring that are daughters carrying it is ….
+@題("有標記的女兒占多少", ["Y chromosome"], "Ch15‑A", "P₁ Q32")
+def 有標記的女兒占多少(): yield {"值": "□"}
+A) 1/2
+B) 1
+C) 1/4
+D) 0
+
+# ─── 區 Ch15‑B｜連鎖與地圖｜for q in [Q30, Q31] ───
+map position (map units)
+20
+15
+10
+5
+0
+
+C
+B
+
+one linear chromosome
+
+A
+
+# for A, B in zip([P₁ Q30], [P₁ Q31])：同機制、換一個變數
+
+題Quiz｜In the figure of map position (map units), use the
+distance for A–B as its recombination percentage. With
+equal reciprocal classes, the fraction of testcross offspring
+in one specified recombinant class is ….
+@題("指定重組型占多少", ["A–B"], "Ch15‑B", "P₁ Q30")
+def 指定重組型占多少(): yield {"值": "□"}
+A) 10%
+B) 7.5%
+C) 5%
+D) 45%
+
+題Quiz｜In the figure of map position (map units), use the
+distance for A–C as its recombination percentage. With
+equal reciprocal classes, the fraction of testcross offspring
+in one specified recombinant class is ….
+@題("指定重組型占多少", ["A–C"], "Ch15‑B", "P₁ Q31")
+def 指定重組型占多少(): yield {"值": "□"}
+A) 15%
+B) 7.5%
+C) 2.5%
+D) 42.5%
+
+
+｜50 題
+
+寫在計算紙：讀法 ≙ 值
+# ─── 區 Ch15‑C｜數目與結構改變｜for q in [Q33, Q34] ───
+# for A, B in zip([P₁ Q33], [P₁ Q34])：同機制、換一個變數
+
+題Quiz｜In a 2n = 6 species, the only chromosome change
+is loss of one whole chromosome. A karyotype should
+show ….
+@題("核型顯示什麼", ["loss of one whole chromosome"], "Ch15‑C",
+"P₁ Q33")
+def 核型顯示什麼(): yield {"值": "□"}
+A) five chromosomes B) six with a fragment on a new chromosome
+C) seven chromosomes D) three chromosomes
+
+題Quiz｜In a 2n = 6 species, the only chromosome change
+is moving an acentric fragment onto a nonhomologous
+chromosome. A karyotype should show ….
+@題("核型顯示什麼", ["moving an acentric fragment onto a
+nonhomologous chromosome"], "Ch15‑C", "P₁ Q34")
+def 核型顯示什麼(): yield {"值": "□"}
+A) five chromosomes after loss of one centromere
+B) seven chromosomes after gaining a centromere
+C) six chromosomes with the fragment on a new host
+D) six chromosomes with the fragment inverted in place
+
+# ─── 區 Ch29‑A｜陸生衍徵｜for q in [Q36, Q42, Q35] ───
+# for A, B in zip([P₁ Q36], [P₁ Q42])：同機制、換一個變數
+
+題Quiz｜In a land plant under steady illumination, a
+treatment suppresses only cell division at a root tip. The
+first effect is ….
+@題("先少了什麼", ["cell division at a root tip"], "Ch29‑A", "P₁ Q36")
+def 先少了什麼(): yield {"值": "□"}
+A) less CO₂ entering through leaf stomata
+B) less water conduction in every mature xylem vessel
+C) fewer zygotes from failed fertilization
+D) fewer new cells entering the root elongation zone
+
+題Quiz｜In a land plant under steady illumination, a
+treatment suppresses only opening of leaf stomata. The
+first effect is ….
+@題("先少了什麼", ["opening of leaf stomata"], "Ch29‑A", "P₁ Q42")
+def 先少了什麼(): yield {"值": "□"}
+A) fewer new cells entering the root elongation zone
+B) less CO₂ entry from surrounding air
+C) greater CO₂ entry through the closed pores
+D) loss of every mature phloem strand
+
+題Quiz｜Compared with intact land plant spores, those
+lacking sporopollenin show a germinating fraction after
+identical dry‑air exposure that is ….
+
+@題("萌發比例怎麼變", ["identical dry‑air exposure"], "Ch29‑A", "P₁ Q35")
+def 萌發比例怎麼變(): yield {"值": "□"}
+A) higher B) lower
+C) unchanged because the wall has no role in drying
+D) increased through faster phloem flow
+
+# ─── 區 Ch29‑B｜世代交替與優勢世代｜for q in [Q37, Q41, Q40] ───
+relative size of generation
+U
+
+moss
+
+n gametophyte (dashed) 2n sporophyte (solid)
+
+V
+
+W
+
+fern
+
+seed plant
+
+# for A, B in zip([P₁ Q37], [P₁ Q41])：同機制、換一個變數
+
+題Quiz｜In the figure of relative size of generation, the
+larger generation of specimen U directly produces ….
+@題("直接產生什麼", ["specimen U"], "Ch29‑B", "P₁ Q37")
+def 直接產生什麼(): yield {"值": "□"}
+A) gametes by mitosis B) spores by meiosis
+C) spores by mitosis as its usual gametophyte output
+D) diploid gametes by meiosis
+
+題Quiz｜In the figure of relative size of generation, the
+larger generation of specimen V directly produces ….
+@題("直接產生什麼", ["specimen V"], "Ch29‑B", "P₁ Q41")
+def 直接產生什麼(): yield {"值": "□"}
+A) gametes by mitosis B) spores by meiosis
+C) diploid spores by meiosis D) pollen by mitosis
+
+普生 P₁｜元語言考卷｜3 / 4
+
+
+普生 P₁ 全卷｜P₂ 元語言考卷｜題Quiz｜5
+
+母版 P₁ Q01–Q50；正解字母照實考作答串（Trace Aligned）；作答只寫
+# ─── 區 Ch29‑B｜世代交替與優勢世代（續）｜for q in [Q40] ───
+
+題Quiz｜In a heterosporous seedless plant with two spore
+types, a microspore develops into a member of the next
+generation called ….
+@題("小孢子發育成什麼", ["a microspore"], "Ch29‑B", "P₁ Q40")
+
+def 小孢子發育成什麼(): yield {"值": "□"}
+
+A) a female gametophyte
+B) a spore‑bearing sporophyte
+C) a male gametophyte
+D) a diploid male gametophyte
+
+# ─── 區 Ch29‑C｜固著與維管｜for q in [Q38, Q39] ───
+# for A, B in zip([P₁ Q38], [P₁ Q39])：同機制、換一個變數
+
+題Quiz｜In a seedless land plant, damage removes only
+nonvascular moss rhizoids. It directly decreases ….
+@題("直接少了什麼", ["nonvascular moss rhizoids"], "Ch29‑C", "P₁ Q38")
+
+def 直接少了什麼(): yield {"值": "□"}
+
+A) anchorage to the substrate
+B) xylem water supply inside a leaf vein
+C) meiotic spore production inside a sporangium
+D) pollen tube growth
+
+題Quiz｜In a seedless land plant, damage removes only
+xylem in a lycophyte microphyll vein. It directly decreases
+….
+@題("直接少了什麼", ["xylem in a lycophyte microphyll vein"], "Ch29‑C",
+"P₁ Q39")
+
+def 直接少了什麼(): yield {"值": "□"}
+
+A) anchorage by moss rhizoids
+B) seed enclosure by an ovary
+C) vascular water delivery within the leaf
+D) pollen production
+# ─── 區 Ch30‑A｜胚珠、花粉與雙受精｜for q in [Q43, Q46, Q44] ───
+ploidy (n)
+3
+2
+1
+
+Typical sexual seed development
+
+S
+
+E
+
+seed coat
+
+embryo
+
+N
+
+endosperm
+
+# for A, B in zip([P₁ Q43], [P₁ Q46])：同機制、換一個變數
+
+題Quiz｜In the figure of ploidy (n) in a flowering plant, an
+aa seed parent and AA pollen parent complete typical
+double fertilization. The genotype of tissue S is ….
+@題("組織是哪個基因型", ["tissue S"], "Ch30‑A", "P₁ Q43")
+
+def 組織是哪個基因型(): yield {"值": "□"}
+
+A) Aa
+B) aa
+C) Aaa
+D) AA
+
+題Quiz｜In the figure of ploidy (n) in a flowering plant, an
+aa seed parent and AA pollen parent complete typical
+double fertilization. The genotype of tissue N is ….
+@題("組織是哪個基因型", ["tissue N"], "Ch30‑A", "P₁ Q46")
+
+def 組織是哪個基因型(): yield {"值": "□"}
+
+A) Aaa
+B) Aa
+C) aa
+D) AAa
+
+
+｜50 題
+
+寫在計算紙：讀法 ≙ 值
+# ─── 區 Ch30‑A｜胚珠、花粉與雙受精（續）｜for q in [Q44] ───
+
+題Quiz｜In a flowering plant, pollen has germinated, but
+the micropyle is blocked and is the only entry route into the
+ovule. The immediate failure is ….
+@題("哪一步先失敗", ["the micropyle is blocked"], "Ch30‑A", "P₁ Q44")
+def 哪一步先失敗(): yield {"值": "□"}
+
+A) delivery of sperm into the ovule
+B) initial deposition of pollen on the stigma
+C) prior germination of pollen
+D) water transport in mature xylem
+# ─── 區 Ch30‑B｜花、果實與種子的好處｜for q in [Q47, Q49, Q48, Q50, Q45] ───
+
+# for A, B in zip([P₁ Q47], [P₁ Q49])：同機制、換一個變數
+
+題Quiz｜In a flowering seed plant, a stable lineage label
+starts in the ovary wall. After normal development, that
+label marks ….
+@題("標記最後在哪裡", ["the ovary wall"], "Ch30‑B", "P₁ Q47")
+def 標記最後在哪裡(): yield {"值": "□"}
+
+A) the pericarp
+B) the seed coat
+C) the zygote‑derived embryo
+D) the triploid endosperm
+
+題Quiz｜In a flowering seed plant, a stable lineage label
+starts in the integuments of one ovule. After normal
+development, that label marks ….
+@題("標記最後在哪裡", ["the integuments of one ovule"], "Ch30‑B",
+"P₁ Q49")
+def 標記最後在哪裡(): yield {"值": "□"}
+
+A) the pericarp
+B) the seed coat
+C) the embryo
+D) the endosperm
+# for A, B in zip([P₁ Q48], [P₁ Q50])：同機制、換一個變數
+
+題Quiz｜In a seed plant, preventing only attachment of
+hooked fruits to animals most directly reduces ….
+@題("直接減少什麼", ["attachment of hooked fruits to animals"],
+"Ch30‑B", "P₁ Q48")
+def 直接減少什麼(): yield {"值": "□"}
+
+A) viability of dormant seeds during drought
+B) transport of seeds away from the parent
+C) delivery of pollen to a stigma
+D) meiotic formation of spores in the anther
+
+題Quiz｜In a seed plant, preventing only maintenance of
+viable seed dormancy through drought most directly
+reduces ….
+@題("直接減少什麼", ["maintenance of viable seed dormancy through
+drought"], "Ch30‑B", "P₁ Q50")
+def 直接減少什麼(): yield {"值": "□"}
+
+A) transport of seeds away from the parent
+B) deposition of pollen on the stigma
+C) formation of zygotes in the ovule
+D) survival until later favorable germination conditions
+
+題Quiz｜In an animal‑pollinated seed plant with showy
+petals and negligible wind transfer, excluding animal visits
+directly decreases ….
+@題("直接減少什麼", ["excluding animal visits"], "Ch30‑B", "P₁ Q45")
+def 直接減少什麼(): yield {"值": "□"}
+
+A) dispersal of mature fruits
+B) water movement through xylem
+C) delivery of pollen to stigmas
+D) the initial formation of carpel walls
+普生 P₁｜元語言考卷｜4 / 4
+
+
