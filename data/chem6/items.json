@@ -1,0 +1,90 @@
+[
+ {
+  "母版": "P1",
+  "n": 1,
+  "讀": "哪一個量只看始末？",
+  "題": "Which of the following is a {state function}?",
+  "選": [
+   "work, w",
+   "heat, q",
+   "enthalpy, H",
+   "the distance a piston moves"
+  ],
+  "鎖": [
+   "state function"
+  ],
+  "誘": "B",
+  "旗": "對象",
+  "由": "把熱當成狀態函數",
+  "站": 1,
+  "規": "H = E + PV 只看始末；q、w 隨路徑",
+  "P2": "同一始末走兩條路，哪個量一定相同？ΔE"
+ },
+ {
+  "母版": "P1",
+  "n": 2,
+  "讀": "吸熱、對外做功，q 和 w 各帶什麼號？",
+  "題": "A system {absorbs heat} from the surroundings and {does work} on the surroundings. Which signs are correct?",
+  "選": [
+   "q > 0, w > 0",
+   "q < 0, w > 0",
+   "q < 0, w < 0",
+   "q = 0, w < 0",
+   "q > 0, w < 0"
+  ],
+  "鎖": [
+   "absorbs heat",
+   "does work"
+  ],
+  "誘": "A",
+  "旗": "方向",
+  "由": "對外做功記成正",
+  "站": 2,
+  "規": "吸熱 q > 0；對外做功 w < 0",
+  "P2": "放熱、外界對系統做功：q < 0, w > 0"
+ },
+ {
+  "母版": "P1",
+  "n": 3,
+  "讀": "放熱時 ΔH 帶什麼號？熱往哪裡流？",
+  "題": "For an {exothermic} reaction at constant pressure, which statement is correct?",
+  "選": [
+   "ΔH > 0 and heat flows into the system",
+   "ΔH < 0 and heat flows from the system to the surroundings",
+   "ΔH = 0 because pressure is constant",
+   "ΔE always equals ΔH"
+  ],
+  "鎖": [
+   "exothermic"
+  ],
+  "誘": "A",
+  "旗": "方向",
+  "由": "放熱卻給 ΔH 正號",
+  "站": 3,
+  "規": "定壓 q_p = ΔH；放熱 q < 0 ∴ ΔH < 0",
+  "P2": "吸熱反應：ΔH > 0，熱流入系統"
+ },
+ {
+  "母版": "P1",
+  "n": 4,
+  "讀": "哪一式的氣體莫耳數不變？",
+  "題": "For which reaction is ΔH {most nearly equal to ΔE}?",
+  "選": [
+   "2H₂(g) + O₂(g) → 2H₂O(l)",
+   "CaCO₃(s) → CaO(s) + CO₂(g)",
+   "N₂(g) + 3H₂(g) → 2NH₃(g)",
+   "H₂(g) + Cl₂(g) → 2HCl(g)"
+  ],
+  "鎖": [
+   "most nearly equal to ΔE"
+  ],
+  "誘": "C",
+  "旗": "對象",
+  "由": "只看有沒有氣體，沒數 Δn(g)",
+  "站": 4,
+  "式": "2 - (1 + 1)",
+  "單位": "mol",
+  "規": "Δn(g) = 0 ∴ ΔH − ΔE = 0",
+  "P2": "Δn(g) = −1：ΔH − ΔE = −RT ≈ −2.48 kJ"
+ }
+]
