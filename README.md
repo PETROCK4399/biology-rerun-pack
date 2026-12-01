@@ -1,6 +1,18 @@
 # biology-rerun-pack
 普生期末四卷合一回跑包 · 母版出題與 Ch13 交卷範例
 
+## 新對話掃碼後必讀的三個模組
+
+每次開啟新的 AI 對話，掃描 QR 碼或收到 [GitHub Pages 入口](https://petrock4399.github.io/biology-rerun-pack/) 後，**必須先逐份讀完以下三個模組的全部六份 PDF（五份文件＋Claude 回跑包）**，再開始刷題、出題或製作交卷。
+
+| 模組 | 必讀文件 |
+| --- | --- |
+| **一、母版出題**（3 份） | [P₁ 母版](https://petrock4399.github.io/biology-rerun-pack/template_P1.pdf)、[TTa 母版](https://petrock4399.github.io/biology-rerun-pack/template_TTa.pdf)、[TSₙ 母版](https://petrock4399.github.io/biology-rerun-pack/template_TSn.pdf) |
+| **二、Ch13 交卷範例**（2 份） | [P₂ 元語言考卷（題Quiz）](https://petrock4399.github.io/biology-rerun-pack/P2_Ch13_quiz.pdf)、[P₂ 對象語言答案本](https://petrock4399.github.io/biology-rerun-pack/P2_Ch13_answers_4p.pdf) |
+| **三、Claude 回跑包**（1 份） | [四卷合一回跑包封面與出題規則](https://petrock4399.github.io/biology-rerun-pack/cover.pdf) |
+
+用母版對照區、題號與錨點，用 Ch13 考卷和答案本對照交卷格式，並依 Claude 回跑包核對出題與交卷規則。若有任何一份無法讀取，請先指出檔名，待文件補齊並讀完後再開始。
+
 
 ## P₁ 全卷題Quiz 列印規格
 
