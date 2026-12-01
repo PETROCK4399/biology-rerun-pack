@@ -1,0 +1,1421 @@
+普化 Ch6｜母版 × 出題碼（區記錄版）｜作答即出題（P₁ 28＋TTa 48＋TSn 34）
+給 AI 的交接提示｜EE（拍照即用）
+左欄是已知人類試題（母版＝種子題），右欄是出題碼。母版按「區」分組：同一區的題共用一條公式鏈。你是考生，也是出題者：作答即出題。
+右欄每一區有五個欄位，照順序填
+　① 區頭（problem storing）：if 區 == 寫出本區公式鏈；elif zip 成對題；andOnlyIf 圖 照規格畫在 P₂ 考卷；謎團 = 算不出的新題存在這裡
+　② 序列：@題 寫 鎖（題幹哪個字鎖住鏈上哪一站）與 答（字母）
+　③ 增長：新鎖 ≙ 站 k／K，鎖沿鏈只移一站，寫成題幹看得到的條件；出新題寫成引用句「…」
+　④ 樞紐（區尾）：每個新題一條可計算的式子 ∴ 正解；程式會逐條算
+　⑤ 對立（區尾）：每個誘答標 ⚑ 錯誤類型（對象、方向、層級、條件、必要、手誤）
+修飾器　母版沒答到、式算不出正解、新鎖看不到、兩個選項同時成立、讀法是主題名詞、zip 差不只一個運算子、有圖規格卻沒有題從圖出，都駁回重來，最多三次。鎖移出公式鏈外就不出題，寫進 謎團（√2：同構但算不到，留給下一輪）。
+交卷　一輪刷題交兩份，版面照普生範本（P2_50_quiz_2p.pdf、P2_50_answers.pdf）：
+　① 元語言考卷（題Quiz）：選擇 26＋非選 2，第 n 格取 P₁／TTa／TSn 其中一份母版的指定題（9／9／8）；正解字母照實考作答串 CEBDACCDDD AABDDBACBC CBACAC。每題四行：
+　　題Quiz｜引用句（題幹錨點挖成 …；答案位置 _____）
+　　@題("讀法", ["錨點一", "錨點二"], "知識面", "母版題號")
+　　def 讀法(): yield {"值": "□"}
+　　A) … B) … C) … D) …
+　② 錯誤預測答案本：A4 直式單欄、無色塊、無灰線；每題 @題、def return、⚑ 選 X = 錯誤類型、+ 式 ∴ 作答 ≙ 字母。
+本模板供題（P₂ 格 ≙ 母版題號）　見各模板段首
+
+1. if-elif-andOnlyIf｜出題修飾器（五個欄位）
+def ifAndOnlyIf(區, 契約, 上限=3):            # 出題修飾器：一區 ≙ 一條公式鏈
+    鏈, 運算子 = 契約.鏈, 契約.突變
+    def 裝飾(區函式):
+        def wrapper():
+            # ① problem storing（區頭｜Open-A）：區、zip、圖，都是存題的地方
+            if 區.鏈 is None: 鏈 = yield 區.寫出公式鏈()       # if 區
+            elif 區.zip: 對 = yield 區.zip                    # elif zip
+            andOnlyIf 區.圖: 圖 = yield 區.畫圖()               # andOnlyIf 圖
+            for 母版 in 區函式():                             # for q in [...]：左欄人類母版
+                for 次 in range(上限):
+                    答 = yield 母版.作答(鏈)                  # ② 序列：答母版，字母照串[n]
+                    新鎖 = 答.鎖.移一站(鏈)                   # ③ 增長：鎖沿鏈只移一站
+                    式 = 鏈.往下游推(新鎖)                    # ④ 樞紐：新題的可計算式
+                    誘答 = [op(式, 鏈) for op in 運算子]       # ⑤ 對立：每個誘答一個 ⚑
+                    if 答.字母 not in 母版.選項:
+                        yield 駁回(母版, "母版沒答到")
+                    elif 計算(式) != 新題.正解:
+                        yield 駁回(母版, "式算不出正解")
+                    elif not 新鎖.題幹看得到:
+                        yield 駁回(母版, "新鎖要寫成題幹看得到的條件")
+                    elif not 唯一(式, 誘答):
+                        yield 駁回(母版, "兩個選項同時成立")
+                    elif 新題.讀法.是主題名詞:
+                        yield 駁回(母版, "讀法要寫成問法，不是主題名詞")
+                    elif 新鎖 not in 鏈:
+                        區.謎團.append(新題); break         # √2：算不出的題存回區頭，不硬湊
+                    andOnlyIf 答到 and 算得出 and 看得到 and 唯一:
+                        yield 印題(新題); break
+            for A, B in 區.zip:
+                if swap(A.引用句) != B.引用句 or len(swap.運算子) != 1:
+                    yield 駁回((A, B), "zip 兩題差異不只一個運算子")
+            if 區.圖 and not any(題.從圖 for 題 in 區):
+                yield 駁回(區, "有圖規格卻沒有題從圖出")
+            andOnlyIf 全部通過: yield 交卷(區)
+        return wrapper
+    return 裝飾
+
+2. if-elif-andOnlyIf｜契約一圈一圈加上去
+契約6A = 契約(鏈 = "ΔE = q + w ≙ 狀態函數只看始末",
+              突變 = [方向, 對象])                       # 號給反；系統、外界、宇宙認錯
+契約6B = 契約6A.加一圈(鏈 = "w = −P_ext·ΔV ≙ ΔH − ΔE = Δn(g)·RT",
+              突變 = [層級])                             # L·atm、kJ、m/s 沒換
+契約6C = 契約6B.加一圈(鏈 = "q = m·c·ΔT ≙ Σq = 0 ≙ C = q ÷ ΔT",
+              突變 = [必要])                             # 漏了殼、漏除質量、漏加 V初
+契約6D = 契約6C.加一圈(鏈 = "q = ξ·ΔH ≙ ξ = min(nᵢ ÷ 係數ᵢ)",
+              突變 = [條件])                             # 沒比限量、沒先比相變
+契約6E = 契約6D.加一圈(鏈 = "反轉變號 ≙ 乘倍同乘 ≙ 相加")
+契約6F = 契約6E.加一圈(鏈 = "ΔH° = ΣνΔH°f(產) − ΣνΔH°f(反) ≙ 標準態元素 = 0")
+契約6G = 契約6F.加一圈(鏈 = "E = η·n·ΔH ≙ t = E ÷ P", 突變 = [手誤])
+andOnlyIf ⚑ in {對象, 方向, 層級, 條件, 必要, 手誤}                 # 取自 β 錯因帳本
+
+def 交卷(全卷):                         # 一輪刷題 ≙ 元語言考卷＋錯誤預測答案本
+    抽 = 輪替(P₁, TTa, TSn, 每格一題, 9／9／8) ＋ 非選(P₁ II-1, II-2)   # P₂：選擇 26＋非選 2
+    andOnlyIf 正解字母 == 串[n]          # 串 = CEBDACCDDD AABDDBACBC CBACAC（11-19 實考作答串）
+    考卷 = [題Quiz(題.引用句, 題.讀法, 題.新鎖, 題.知識面, 題.母版, 題.選項) for 題 in 抽]
+    答案本 = [錯誤預測(題.錨點[:2], 題.值, 題.答, ⚑ = 題.預測錯選, 刪去 = 題.理由, 加 = 題.式) for 題 in 抽]
+    andOnlyIf 版面(考卷, 答案本) == 範本: yield 考卷, 答案本
+
+# ═══════ 母版：P₁（28 題，6 區）═══════
+# P₂ 抽題表：11 題：格1≙Q01 格4≙Q04 格7≙Q07 格10≙Q10 格13≙Q13 格16≙Q16 格19≙Q19 格22≙Q22 格25≙Q25 非選≙II-1 非選≙II-2
+
+# ══ 區 I｜狀態函數與符號 ══
+@ifAndOnlyIf("區 I", 契約6A)
+def 區I():   # 狀態函數與符號
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q01, Q02)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q01, Q02, Q03, Q04, Q05]:
+
+    # 母版｜P₁ Q01
+    """Which of the following is a state function?
+    A) work, w
+    B) heat, q
+    C) enthalpy, H
+    D) the distance a piston moves"""
+    @題("which of the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q02
+    """A system absorbs heat from the surroundings and does work on the surroundings. Which signs are correct?
+    A) q > 0, w > 0
+    B) q < 0, w > 0
+    C) q < 0, w < 0
+    D) q = 0, w < 0
+    E) q > 0, w < 0"""
+    @題("which signs are", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「Q01 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q03
+    """For an exothermic reaction at constant pressure, which statement is correct?
+    A) ΔH > 0 and heat flows into the system
+    B) ΔH < 0 and heat flows from the system to the surroundings
+    C) ΔH = 0 because pressure is constant
+    D) ΔE always equals ΔH"""
+    @題("for an exothermic", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q04
+    """For which reaction is ΔH most nearly equal to ΔE?
+    A) 2H₂(g) + O₂(g) → 2H₂O(l)
+    B) CaCO₃(s) → CaO(s) + CO₂(g)
+    C) N₂(g) + 3H₂(g) → 2NH₃(g)
+    D) H₂(g) + Cl₂(g) → 2HCl(g)"""
+    @題("for which reaction", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q05
+    """Equal masses of Al (c = 0.90 J/g·°C) and Fe (c = 0.45 J/g·°C) absorb the same amount of heat. Which is true?
+    A) Fe's temperature rises twice as much as Al's
+    B) Al's temperature rises more
+    C) Both rise by the same amount
+    D) Fe's temperature rises half as much as Al's"""
+    @題("which is true", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q01′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q02′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q03′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q04′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q05′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 II｜定容、赫斯與生成式 ══
+@ifAndOnlyIf("區 II", 契約6F)
+def 區II():   # 定容、赫斯與生成式
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q09, Q10)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q06, Q07, Q08, Q09, Q10]:
+
+    # 母版｜P₁ Q06
+    """A bomb calorimeter (constant volume) directly measures
+    A) ΔH
+    B) w only
+    C) ΔE
+    D) the specific heat of the products"""
+    @題("a bomb calorimeter", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q07
+    """Hess's law is valid because
+    A) heat is a state function
+    B) all reactions are exothermic
+    C) enthalpy is a state function
+    D) pressure is always 1 atm"""
+    @題("hesss law is", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q08
+    """If a thermochemical equation is reversed and multiplied by 2, its ΔH becomes
+    A) ΔH ÷ 2
+    B) +2ΔH
+    C) −ΔH ÷ 2
+    D) −2ΔH"""
+    @題("if a thermochemical", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q09
+    """The standard enthalpy of formation is zero for
+    A) O₃(g)
+    B) H₂O(l)
+    C) C(diamond)
+    D) O₂(g)"""
+    @題("the standard enthalpy", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q10
+    """Which equation represents the standard enthalpy of formation of H₂O(l)?
+    A) 2H₂(g) + O₂(g) → 2H₂O(l)
+    B) H₂O(l) → H₂(g) + ½O₂(g)
+    C) 2H(g) + O(g) → H₂O(l)
+    D) H₂(g) + ½O₂(g) → H₂O(l)"""
+    @題("which equation represents", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「Q09 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q06′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q07′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q08′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q09′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q10′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 III｜功、內能與比熱 ══
+@ifAndOnlyIf("區 III", 契約6B)
+def 區III():   # 功、內能與比熱
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q11, Q13)]                            # ① zip
+    andOnlyIf 圖(y="P_ext (atm)", x=["V₁", "V₂"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q11, Q12, Q13, Q14, Q15]:
+
+    # 母版｜P₁ Q11
+    """A gas expands into a vacuum (P_ext = 0). The work done is
+    A) zero
+    B) −PΔV with P = 1 atm
+    C) positive
+    D) equal to q"""
+    @題("the work done", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q12
+    """A system absorbs 45 kJ of heat and does 12 kJ of work on the surroundings. ΔE is
+    A) +33 kJ
+    B) +57 kJ
+    C) −33 kJ
+    D) −57 kJ"""
+    @題("e is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q13
+    """A gas expands from 2.0 L to 6.0 L against a constant external pressure of 1.5 atm. The work is (1 L·atm = 101.3 J)
+    A) +608 J
+    B) −608 J
+    C) −6.0 J
+    D) −405 J"""
+    @題("the work is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「Q11 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜P₁ Q14
+    """How much heat is needed to warm 250. g of water from 20.0 °C to 80.0 °C? (c = 4.18 J/g·°C)
+    A) 20.9 kJ
+    B) 83.6 kJ
+    C) 15.0 kJ
+    D) 62.7 kJ"""
+    @題("g of water", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q15
+    """Adding 30.0 J of heat to 10.0 g of a substance raises its temperature by 5.00 °C. Its specific heat is
+    A) 1.67 J/g·°C
+    B) 15.0 J/g·°C
+    C) 6.00 J/g·°C
+    D) 0.600 J/g·°C"""
+    @題("its specific heat", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q11′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q12′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q13′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q14′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q15′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 IV｜反應熱計量 ══
+@ifAndOnlyIf("區 IV", 契約6D)
+def 區IV():   # 反應熱計量
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q16, II-2)]                            # ① zip
+    andOnlyIf 圖(y="ΔH°f (kJ/mol)", x=["elements", "reactants", "products"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q16, Q17, Q18, Q19, II-2]:
+
+    # 母版｜P₁ Q16
+    """50.0 mL of 1.00 M HCl and 50.0 mL of 1.00 M NaOH are mixed in a coffee-cup calorimeter; the temperature rises 6.80 °C. Assume 100. g of solution with c = 4.18 J/g·°C. ΔH per mole of water formed is about
+    A) +56.8 kJ/mol
+    B) −56.8 kJ/mol
+    C) −2.84 kJ/mol
+    D) −28.4 kJ/mol"""
+    @題("h per mole", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q17
+    """CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), ΔH = −890 kJ. How much heat is released when 8.0 g of CH₄ burns?
+    A) 444 kJ
+    B) 890 kJ
+    C) 7.1 × 10³ kJ
+    D) 55.5 kJ"""
+    @題("how much heat", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q18
+    """Given A → B, ΔH = +30 kJ and B → C, ΔH = −50 kJ, ΔH for 2A → 2C is
+    A) −20 kJ
+    B) +40 kJ
+    C) −40 kJ
+    D) −160 kJ"""
+    @題("given a b", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q19
+    """Using ΔH°f (kJ/mol): C₂H₅OH(l) −277.7, CO₂(g) −393.5, H₂O(l) −285.8, calculate ΔH° for C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l).
+    A) −401.6 kJ
+    B) −1366.7 kJ
+    C) −795.1 kJ
+    D) −1922.1 kJ"""
+    @題("using hf kjmol", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ II-2
+    """A 0.150-g piece of magnesium is added to excess HCl in a coffee-cup calorimeter; 100.0 g of solution warms from 22.0 °C to 28.9 °C (c = 4.18 J/g·°C). ΔH per mole of Mg is"""
+    @題("h per mole", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「Q16 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q16′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q17′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q18′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q19′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    II-2′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 V｜赫斯、量熱與 Δn ══
+@ifAndOnlyIf("區 V", 契約6E)
+def 區V():   # 赫斯、量熱與 Δn
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q20, II-1)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q20, Q21, Q22, Q23, Q24, II-1]:
+
+    # 母版｜P₁ Q20
+    """C(s) + O₂(g) → CO₂(g), ΔH = −393.5 kJ; CO(g) + ½O₂(g) → CO₂(g), ΔH = −283.0 kJ. ΔH for C(s) + ½O₂(g) → CO(g) is
+    A) −676.5 kJ
+    B) +110.5 kJ
+    C) −110.5 kJ
+    D) +676.5 kJ"""
+    @題("h for cs", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q21
+    """50.0 g of a metal at 100.0 °C is dropped into 100.0 g of water at 20.0 °C. The final temperature is 25.0 °C. The specific heat of the metal is
+    A) 1.79 J/g·°C
+    B) 0.279 J/g·°C
+    C) 0.557 J/g·°C
+    D) 4.18 J/g·°C"""
+    @題("the specific heat", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q22
+    """Burning 0.500 g of a sample in a bomb calorimeter (C = 8.20 kJ/°C) raises the temperature by 1.65 °C. ΔE per gram of sample is
+    A) +27.1 kJ/g
+    B) −27.1 kJ/g
+    C) −13.5 kJ/g
+    D) −6.77 kJ/g"""
+    @題("e per gram", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q23
+    """For 2H₂(g) + O₂(g) → 2H₂O(l) at 298 K, ΔH − ΔE equals (R = 8.314 J/mol·K)
+    A) −7.43 kJ
+    B) +7.43 kJ
+    C) −4.96 kJ
+    D) 0"""
+    @題("for 2hg og", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q24
+    """How much heat is required to melt 36.0 g of ice at 0 °C? (ΔH_fus = 6.01 kJ/mol)
+    A) 6.01 kJ
+    B) 216 kJ
+    C) 12.0 kJ
+    D) 3.00 kJ"""
+    @題("how much heat", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ II-1
+    """Use the data to calculate ΔH for 2C(s) + H₂(g) → C₂H₂(g): (1) C₂H₂ + 5/2 O₂ → 2CO₂ + H₂O(l), −1299.6 kJ; (2) C + O₂ → CO₂, −393.5 kJ; (3) H₂ + ½O₂ → H₂O(l), −285.8 kJ."""
+    @題("use the data", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「Q20 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q20′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q21′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q22′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q23′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q24′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    II-1′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 VI｜質量換算與混合 ══
+@ifAndOnlyIf("區 VI", 契約6C)
+def 區VI():   # 質量換算與混合
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q25, Q26)]                            # ① zip
+    andOnlyIf 圖(y="temperature (°C)", x=["cold", "final", "hot"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q25, Q26]:
+
+    # 母版｜P₁ Q25
+    """Burning H₂ releases 286 kJ/mol. What mass of H₂ must burn to supply 1.00 × 10³ kJ?
+    A) 7.05 g
+    B) 3.50 g
+    C) 14.1 g
+    D) 0.286 g"""
+    @題("what mass of", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／2 __________ ∴ □　「__________ … __________」
+
+    # 母版｜P₁ Q26
+    """100. g of water at 80.0 °C is mixed with 50.0 g of water at 20.0 °C (no heat loss). The final temperature is
+    A) 50.0 °C
+    B) 40.0 °C
+    C) 60.0 °C
+    D) 70.0 °C"""
+    @題("the final temperature", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／2 __________ ∴ □　「Q25 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q25′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q26′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ═══════ 母版：TTa（48 題，7 區）═══════
+# P₂ 抽題表：9 題：格2≙Q02 格5≙Q09 格8≙Q30 格11≙Q34 格14≙Q44 格17≙Q47 格20≙Q53 格23≙Q95 格26≙Q63
+
+# ══ 區 6A｜內能與狀態函數 ══
+@ifAndOnlyIf("區 6A", 契約6A)
+def 區6A():   # 內能與狀態函數
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q01, Q06), (Q22, Q25)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q01, Q02, Q03, Q06, Q13, Q22, Q25]:
+
+    # 母版｜TTa Q01
+    """A gas absorbs 0.0 J of heat and then performs 30.7 J of work. The change in internal energy of the gas is
+    A) 61.4 J
+    B) 30.7 J
+    C) −61.4 J
+    D) −30.7 J
+    E) none of these"""
+    @題("the change in", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q02
+    """What is the kinetic energy of a 1.56-kg object moving at 94.0 km/hr?
+    A) 5.32 × 10² kJ
+    B) 6.89 × 10³ kJ
+    C) 5.32 × 10⁻⁴ kJ
+    D) 1.06 × 10³ kJ
+    E) 2.04 × 10¹ kJ"""
+    @題("what is the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q03
+    """Which statement correctly describes the signs of q and w for the following exothermic process at P = 1 atm and T = 370 K? H₂O(g) → H₂O(l)
+    A) q and w are negative.
+    B) q is positive, w is negative.
+    C) q is negative, w is positive.
+    D) q and w are both positive.
+    E) q and w are both zero."""
+    @題("which statement correctly", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q06
+    """For a particular process q = −17 kJ and w = 21 kJ. Which of the following statements is false?
+    A) Heat flows from the system to the surroundings.
+    B) The system does work on the surroundings.
+    C) ΔE = +4 kJ
+    D) The process is exothermic.
+    E) None of the above is false."""
+    @題("which of the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／6 __________ ∴ □　「Q01 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q13
+    """According to the first law, the energy of the universe is constant. Does this mean that ΔE is always equal to zero?
+    A) Yes, ΔE = 0 at all times, which is why q = −w.
+    B) No, ΔE does not always equal zero, but this is only due to factors like friction and heat.
+    C) No, ΔE does not always equal zero because it refers to the system's internal energy, which is affected by heat and work.
+    D) No, ΔE never equals zero because work is always being done on the system or by the system.
+    E) No, ΔE never equals zero because energy is always flowing between the system and surroundings."""
+    @題("does this mean", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q22
+    """Of energy, work, enthalpy, and heat, how many are state functions?
+    A) 0
+    B) 1
+    C) 2
+    D) 3
+    E) 4"""
+    @題("of energy work", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q25
+    """Which one of the following statements is false?
+    A) ΔE for a process equals the heat absorbed at constant volume, q_v.
+    B) ΔH for a process equals the heat absorbed at constant pressure, q_p.
+    C) A bomb calorimeter measures ΔH directly.
+    D) If q_p for a process is negative, the process is exothermic.
+    E) The freezing of water is an example of an exothermic reaction."""
+    @題("which one of", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／6 __________ ∴ □　「Q22 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q01′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q02′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q03′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q06′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q13′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q22′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q25′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 6B｜壓力體積功與焓 ══
+@ifAndOnlyIf("區 6B", 契約6B)
+def 區6B():   # 壓力體積功與焓
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q07, Q12), (Q12, Q89)]                            # ① zip
+    andOnlyIf 圖(y="P_ext (atm)", x=["V₁", "V₂"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q07, Q09, Q10, Q12, Q16, Q24, Q89]:
+
+    # 母版｜TTa Q07
+    """One mole of an ideal gas is expanded from 1.00 liter to 8.93 liters against a constant external pressure of 1.00 atm. How much work (in joules) is performed on the surroundings? (1 L·atm = 101.3 J)
+    A) 402 J
+    B) 803 J
+    C) 2.41 × 10³ J
+    D) 905 J
+    E) none of these"""
+    @題("how much work", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q09
+    """A fuel-air mixture in a cylinder has original volume 0.310 L. 935 J of energy is released and all of it is converted to work against a constant pressure of 635 mmHg. To what volume will the gases expand?
+    A) 10.7 L
+    B) 8.02 L
+    C) 11.4 L
+    D) 11.0 L
+    E) 1.78 L"""
+    @題("to what volume", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q10
+    """Which statement is true of a process in which one mole of a gas is expanded from state A to state B?
+    A) When the gas expands, the surroundings are doing work on the system.
+    B) The amount of work done must be the same, regardless of the path.
+    C) It is not possible to have more than one path for a change of state.
+    D) The final volume of the gas will depend on the path taken.
+    E) The amount of heat released in the process will depend on the path taken."""
+    @題("which statement is", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q12
+    """Calculate the work associated with the compression of a gas from 121.0 L to 80.0 L at a constant pressure of 13.1 atm.
+    A) −537 L·atm
+    B) 537 L·atm
+    C) 3.13 L·atm
+    D) −3.13 L·atm
+    E) 101 L·atm"""
+    @題("calculate the work", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「Q07 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q16
+    """[Figure: an ideal gas in an insulated container expands into an evacuated flask.] What is true about the value of ΔE?
+    A) It is greater than zero.
+    B) It is equal to zero.
+    C) It is less than zero.
+    D) More information is needed.
+    E) None of these."""
+    @題("figure an ideal", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q24
+    """For H₂O(l) → H₂O(g) at 298 K and 1.0 atm, ΔH is more positive than ΔE by 2.5 kJ/mol. This quantity of energy can be considered to be
+    A) the heat flow required to maintain a constant temperature
+    B) the work done in pushing back the atmosphere
+    C) the difference in the H–O bond energy in H₂O(l) compared to H₂O(g)
+    D) the value of ΔH itself
+    E) none of these"""
+    @題("this quantity of", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q89
+    """N₂(g) + 3H₂(g) → 2NH₃(g) occurs in an elastic balloon at 1.0 atm with a stoichiometric mixture. Draw the molecules before and after, and explain whether w is positive, negative, or zero."""
+    @題("draw the molecules", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「Q12 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q07′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q09′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q10′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q12′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q16′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q24′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q89′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 6C｜熱容量與量熱 ══
+@ifAndOnlyIf("區 6C", 契約6C)
+def 區6C():   # 熱容量與量熱
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q30, Q31), (Q44, Q104)]                            # ① zip
+    andOnlyIf 圖(y="temperature (°C)", x=["cold", "final", "hot"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q30, Q31, Q33, Q34, Q36, Q39, Q42, Q44, Q45, Q46, Q56, Q104]:
+
+    # 母版｜TTa Q30
+    """A 32.5 g piece of aluminum (which has a molar heat capacity of 24.03 J/°C·mol) is heated to 82.4 °C and dropped into a calorimeter containing water (c = 4.18 J/g°C) initially at 22.3 °C. The final temperature is 24.2 °C. Calculate the mass of water.
+    A) 212 g
+    B) 5.72 kg
+    C) 6.42 g
+    D) 1.68 kg
+    E) none of these"""
+    @題("calculate the mass", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q31
+    """A 45.9 g sample of a metal is heated to 95.2 °C and placed in a calorimeter containing 120.0 g of water (c = 4.18 J/g°C) at 21.6 °C. The final temperature is 24.5 °C. Which metal was used?
+    A) Aluminum (c = 0.89 J/g°C)
+    B) Iron (c = 0.45 J/g°C)
+    C) Copper (c = 0.20 J/g°C)
+    D) Lead (c = 0.14 J/g°C)
+    E) none of these"""
+    @題("which metal was", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「Q30 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q33
+    """The enthalpy of fusion of ice is 6.020 kJ/mol. The heat capacity of liquid water is 75.4 J/mol·°C. What is the smallest number of ice cubes at 0 °C, each containing one mole of water, necessary to cool 500 g of liquid water initially at 20 °C to 0 °C?
+    A) 1
+    B) 7
+    C) 14
+    D) 15
+    E) 126"""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q34
+    """30.0 mL of pure water at 282 K is mixed with 50.0 mL of pure water at 306 K. What is the final temperature of the mixture?
+    A) 294 K
+    B) 297 K
+    C) 342 K
+    D) 588 K
+    E) 24 K"""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q36
+    """You mix two solutions at the same temperature and the temperature of the resulting solution decreases. Which is true?
+    A) The chemical reaction is releasing energy.
+    B) The energy released is equal to s × m × ΔT.
+    C) The chemical reaction is absorbing energy.
+    D) The chemical reaction is exothermic.
+    E) More than one of these."""
+    @題("which is true", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q39
+    """If 5.0 kJ of energy is added to a 15.5-g sample of water at 10. °C, the water is
+    A) boiling
+    B) completely vaporized
+    C) frozen solid
+    D) decomposed
+    E) still a liquid"""
+    @題("c the water", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q42
+    """On a cold winter day, a steel metal fence post feels colder than a wooden fence post of identical size because:
+    A) The specific heat capacity of steel is higher than that of wood.
+    B) The specific heat capacity of steel is lower than that of wood.
+    C) Steel has the ability to resist a temperature change better than wood.
+    D) The mass of steel is less than wood so it loses heat faster.
+    E) Two of the above statements are true."""
+    @題("on a cold", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q44
+    """A 4.4-g sample of Colorado oil shale is burned in a bomb calorimeter; the temperature rises 5.0 °C. The calorimeter contains 1.00 kg of water (c = 4.184 J/g°C) and the heat capacity of the empty calorimeter is 0.10 kJ/°C. How much heat is released per gram?
+    A) 21 kJ/g
+    B) 42 kJ/g
+    C) 0 kJ/g
+    D) 4.9 kJ/g
+    E) 0.21 kJ/g"""
+    @題("how much heat", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q45
+    """If a student performs an endothermic reaction in a calorimeter, how does the calculated ΔH differ from the actual value if the heat exchanged with the calorimeter is not taken into account?
+    A) ΔH_calc would be more negative because the calorimeter always absorbs heat from the reaction.
+    B) ΔH_calc would be less negative because the calorimeter would absorb heat from the reaction.
+    C) ΔH_calc would be more positive because the reaction absorbs heat from the calorimeter.
+    D) ΔH_calc would be less positive because the reaction absorbs heat from the calorimeter.
+    E) ΔH_calc would equal the actual value because the calorimeter does not absorb heat."""
+    @題("if a student", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q46
+    """A bomb calorimeter has a heat capacity of 2.47 kJ/K. When a 0.109-g sample of ethylene (C₂H₄) was burned, the temperature increased by 2.22 K. Calculate the energy of combustion for one mole of ethylene.
+    A) −5.29 kJ/mol
+    B) −50.3 kJ/mol
+    C) −636 kJ/mol
+    D) −0.269 kJ/mol
+    E) −1.41 × 10³ kJ/mol"""
+    @題("calculate the energy", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q56
+    """The heat of combustion of benzene is −41.74 kJ/g. Combustion of 2.82 g of benzene causes a temperature rise of 3.29 °C. What is the heat capacity of this bomb calorimeter?
+    A) 387 kJ/°C
+    B) 35.8 kJ/°C
+    C) 0.222 kJ/°C
+    D) 5.96 kJ/°C
+    E) 118 kJ/°C"""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q104
+    """A 36.2 g piece of metal is heated to 81 °C and dropped into a calorimeter containing 50.0 g of water (c = 4.18 J/g°C) initially at 21.7 °C. The empty calorimeter has a heat capacity of 125 J/K. The final temperature is 29.7 °C. Calculate the specific heat of the metal.
+    A) 1.439 J/gK
+    B) 0.900 J/gK
+    C) 0.360 J/gK
+    D) 0.968 J/gK
+    E) none of these"""
+    @題("calculate the specific", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／6 __________ ∴ □　「Q44 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q30′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q31′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q33′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q34′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q36′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q39′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q42′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q44′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q45′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q46′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q56′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q104′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 6D｜反應熱與化學計量 ══
+@ifAndOnlyIf("區 6D", 契約6D)
+def 區6D():   # 反應熱與化學計量
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q47, Q49), (Q53, Q54)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q27, Q47, Q49, Q50, Q53, Q54, Q90, Q95]:
+
+    # 母版｜TTa Q27
+    """Consider: C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l); ΔH = −1.37 × 10³ kJ. I. endothermic  II. exothermic  III. The enthalpy term would be different if the water formed was gaseous. Which are true?
+    A) I
+    B) II
+    C) III
+    D) I, II
+    E) II, III"""
+    @題("which are true", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q47
+    """C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l), ΔH = −1.37 × 10³ kJ. When a 21.1-g sample of ethyl alcohol (46.07 g/mol) is burned, how much energy is released as heat?
+    A) 0.458 kJ
+    B) 0.627 kJ
+    C) 6.27 × 10² kJ
+    D) 2.89 × 10⁴ kJ
+    E) 2.18 kJ"""
+    @題("when a 211g", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q49
+    """The total volume of hydrogen to fill the Hindenburg was 2.11 × 10⁸ L at 1.00 atm and 24.7 °C. How much energy was evolved when it burned? H₂(g) + ½O₂(g) → H₂O(l), ΔH = −286 kJ
+    A) 8.64 × 10⁶ kJ
+    B) 2.98 × 10¹⁰ kJ
+    C) 3.02 × 10⁴ kJ
+    D) 2.47 × 10⁹ kJ
+    E) 4.94 × 10⁹ kJ"""
+    @題("how much energy", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「Q47 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q50
+    """CH₄(g) + 4Cl₂(g) → CCl₄(g) + 4HCl(g), ΔH = +434 kJ. Based on the above reaction, what energy change occurs when 1.2 moles of methane reacts?
+    A) 5.2 × 10⁵ J are released.
+    B) 5.2 × 10⁵ J are absorbed.
+    C) 3.6 × 10⁵ J are released.
+    D) 3.6 × 10⁵ J are absorbed.
+    E) 4.4 × 10⁵ J are released."""
+    @題("based on the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q53
+    """What is the enthalpy change when 49.4 mL of 0.430 M sulfuric acid reacts with 23.3 mL of 0.309 M potassium hydroxide? H₂SO₄(aq) + 2KOH(aq) → K₂SO₄(aq) + 2H₂O(l), ΔH° = −111.6 kJ/mol
+    A) −0.402 kJ
+    B) −3.17 kJ
+    C) −2.37 kJ
+    D) −0.803 kJ
+    E) −112 kJ"""
+    @題("what is the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q54
+    """How much heat is liberated when 2.35 g of potassium reacts with 5.68 mL of liquid iodine monochloride (d = 3.24 g/mL)? 2K(s) + ICl(l) → KCl(s) + KI(s), ΔH° = −740.71 kJ/mol
+    A) 2.22 × 10³ kJ
+    B) 8.40 × 10¹ kJ
+    C) 1.28 × 10² kJ
+    D) 2.23 × 10¹ kJ
+    E) 7.41 × 10² kJ"""
+    @題("how much heat", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「Q53 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q90
+    """2Al(s) + 3Cl₂(g) → 2AlCl₃(s), ΔH = −1390.81 kJ. (a) exo or endo? (b) Heat when 10.0 g AlCl₃ forms? (c) Grams of Al to evolve 1.00 kJ?"""
+    @題("c grams of", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q95
+    """Determine the ratio of energy available from the combustion of a given volume of acetylene to butane at the same T and P: ΔH(C₂H₂) = −49.9 kJ/g; ΔH(C₄H₁₀) = −49.5 kJ/g."""
+    @題("determine the ratio", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q27′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q47′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q49′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q50′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q53′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q54′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q90′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q95′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 6E｜赫斯定律 ══
+@ifAndOnlyIf("區 6E", 契約6E)
+def 區6E():   # 赫斯定律
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q60, Q61), (Q67, Q93)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q60, Q61, Q63, Q65, Q67, Q93]:
+
+    # 母版｜TTa Q60
+    """Given 2A → ½B + C, ΔH₁ = 5; (3/2)B + 4C → 2A + C + 3D, ΔH₂ = −15; E + 4A → C, ΔH₃ = 10 kJ/mol. Calculate ΔH for C → E + 3D.
+    A) 0 kJ/mol
+    B) 10 kJ/mol
+    C) −10 kJ/mol
+    D) −20 kJ/mol
+    E) 20 kJ/mol"""
+    @題("calculate h for", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／3 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q61
+    """3B → 2C + D, −125; ½A → B, +150; E + A → D, +350 kJ/mol. Calculate ΔH for B → E + 2C.
+    A) 325 kJ/mol
+    B) 525 kJ/mol
+    C) −175 kJ/mol
+    D) −325 kJ/mol
+    E) none of these"""
+    @題("calculate h for", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／3 __________ ∴ □　「Q60 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q63
+    """2ClF + O₂ → Cl₂O + F₂O, 167.4; 2ClF₃ + 2O₂ → Cl₂O + 3F₂O, 341.4; 2F₂ + O₂ → 2F₂O, −43.4. Calculate ΔH for ClF + F₂ → ClF₃.
+    A) −217.5 kJ/mol
+    B) −130.2 kJ/mol
+    C) +217.5 kJ/mol
+    D) −108.7 kJ/mol
+    E) none of these"""
+    @題("calculate h for", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／3 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q65
+    """I. P₄ + 6Cl₂ → 4PCl₃, −1225.6; II. P₄ + 5O₂ → P₄O₁₀, −2967.3; III. PCl₃ + Cl₂ → PCl₅, −84.2; IV. PCl₃ + ½O₂ → Cl₃PO, −285.7 kJ. Calculate ΔH° for P₄O₁₀(s) + 6PCl₅(g) → 10Cl₃PO(g).
+    A) −110.5 kJ
+    B) −610.1 kJ
+    C) −2682.2 kJ
+    D) −7555.0 kJ
+    E) None of these is within 5%"""
+    @題("calculate h for", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／3 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q67
+    """2TmCl₃ + 3H₂O(l) → Tm₂O₃ + 6HCl, 388.1; 2Tm + 3Cl₂ → 2TmCl₃, −1973.2; 4HCl + O₂ → 2Cl₂ + 2H₂O(l), −202.4 kJ/mol. Calculate ΔH°f of Tm₂O₃(s).
+    A) −1888.7 kJ/mol
+    B) −1787.5 kJ/mol
+    C) 2563.7 kJ/mol
+    D) −2158.9 kJ/mol
+    E) 1382.7 kJ/mol"""
+    @題("calculate hf of", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／3 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q93
+    """Ca + 2C → CaC₂, −62.8; Ca + ½O₂ → CaO, −635.5; CaO + H₂O(l) → Ca(OH)₂(aq), −653.1; C₂H₂ + 5/2 O₂ → 2CO₂ + H₂O(l), −1300; C + O₂ → CO₂, −393.51 kJ. Use Hess's law for CaC₂(s) + 2H₂O(l) → Ca(OH)₂(aq) + C₂H₂(g)."""
+    @題("use hesss law", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／3 __________ ∴ □　「Q67 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q60′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q61′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q63′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q65′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q67′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q93′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 6F｜標準生成焓 ══
+@ifAndOnlyIf("區 6F", 契約6F)
+def 區6F():   # 標準生成焓
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q74, Q78), (Q73, Q105)]                            # ① zip
+    andOnlyIf 圖(y="ΔH°f (kJ/mol)", x=["elements", "reactants", "products"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q72, Q73, Q74, Q75, Q78, Q105]:
+
+    # 母版｜TTa Q72
+    """Using: Cl₂ → 2Cl, 242.3; I₂(g) → 2I, 151.0; ICl → I + Cl, 211.3; I₂(s) → I₂(g), 62.8 kJ/mol, calculate the standard heat of formation of ICl(g).
+    A) −211 kJ/mol
+    B) −14.6 kJ/mol
+    C) 16.8 kJ/mol
+    D) 245 kJ/mol
+    E) 439 kJ/mol"""
+    @題("using cl 2cl", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q73
+    """The heat of combustion of acetylene is −1299 kJ/mol. ΔH°f of CO₂ and H₂O(l) are −393 and −286 kJ/mol. Calculate ΔH°f for acetylene.
+    A) 2376 kJ/mol
+    B) 625 kJ/mol
+    C) 227 kJ/mol
+    D) −625 kJ/mol
+    E) −227 kJ/mol"""
+    @題("calculate hf for", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q74
+    """Choose the correct equation for the standard enthalpy of formation of CO(g), where ΔH°f for CO = −110.5 kJ/mol (gr indicates graphite).
+    A) 2C(gr) + O₂(g) → 2CO(g)
+    B) C(gr) + O(g) → CO(g)
+    C) C(gr) + ½O₂(g) → CO(g)
+    D) C(gr) + CO₂(g) → 2CO(g)
+    E) CO(g) → C(gr) + O(g)"""
+    @題("choose the correct", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q75
+    """AgI(s) + ½Br₂(g) → AgBr(s) + ½I₂(s), ΔH° = −54.0 kJ. ΔH°f AgBr = −100.4; ΔH°f Br₂(g) = +30.9 kJ/mol. ΔH°f for AgI(s) is
+    A) −123.5 kJ/mol
+    B) +77.3 kJ/mol
+    C) +61.8 kJ/mol
+    D) −77.3 kJ/mol
+    E) −61.8 kJ/mol"""
+    @題("hf for agis", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q78
+    """2ClF₃(g) + 2NH₃(g) → N₂(g) + 6HF(g) + Cl₂(g). When calculating ΔH°rxn, why is the ΔH°f for N₂ not important?
+    A) Because nitrogen is in its standard elemental state and no energy is needed for this product to exist.
+    B) Because any element or compound in the gaseous state requires a negligible amount of energy to exist.
+    C) Because the products are not included when calculating ΔH°rxn.
+    D) Because nitrogen is in its elemental state and does not contribute to the reaction itself.
+    E) Two of the above statements explain why N₂ is not important."""
+    @題("when calculating hrxn", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「Q74 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TTa Q105
+    """Calculate ΔH°rxn for NaNO₃(s) + H₂SO₄(l) → NaHSO₄(s) + HNO₃(g). ΔH°f: NaNO₃ −467.8; NaHSO₄ −1125.5; H₂SO₄ −814.0; HNO₃ −135.1 kJ/mol.
+    A) −644.2 kJ
+    B) −21.2 kJ
+    C) 21.2 kJ
+    D) 644.2 kJ
+    E) −1606.8 kJ"""
+    @題("hf nano 4678", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／4 __________ ∴ □　「Q73 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q72′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q73′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q74′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q75′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q78′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q105′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 6G｜燃料與能源 ══
+@ifAndOnlyIf("區 6G", 契約6G)
+def 區6G():   # 燃料與能源
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(Q82, Q86)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [Q82, Q86]:
+
+    # 母版｜TTa Q82
+    """All of the following statements about the greenhouse effect are true except:
+    A) It occurs only on earth.
+    B) The molecules H₂O and CO₂ play an important role in retaining the atmosphere's heat.
+    C) Low humidity allows efficient radiation of heat back into space.
+    D) The carbon dioxide content of the atmosphere is quite stable.
+    E) A and D"""
+    @題("all of the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／2 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TTa Q86
+    """The combustion of hydrogen releases 286 kJ per mol. If 13.0 L of hydrogen at STP was burned to power a 100-W light bulb, how long would it run?
+    A) 27.7 min
+    B) 1.92 days
+    C) 1.66 hr
+    D) 10.3 hr
+    E) 4.61 hr"""
+    @題("if 130 l", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／2 __________ ∴ □　「Q82 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    Q82′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    Q86′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ═══════ 母版：TSn（34 題，7 區）═══════
+# P₂ 抽題表：8 題：格3≙α03 格6≙α06 格9≙α09 格12≙α12 格15≙α15 格18≙α18 格21≙α21 格24≙α24
+
+# ══ 區 I｜第一定律與功 ══
+@ifAndOnlyIf("區 I", 契約6B)
+def 區I():   # 第一定律與功
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(α04, α05)]                            # ① zip
+    andOnlyIf 圖(y="P_ext (atm)", x=["V₁", "V₂"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [α01, α02, α03, α04, α05]:
+
+    # 母版｜TSn α01
+    """A gas absorbs 45.0 J of heat. Its container may be rigid or flexible. Which quantity can be determined?
+    A) ΔE = −45.0 J
+    B) w = 0
+    C) q = +45.0 J
+    D) ΔE = +45.0 J
+    E) q = −45.0 J"""
+    @題("which quantity can", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α02
+    """A 1.80 kg cart moves at 108 km/h. What is its kinetic energy?
+    A) 10.5 kJ
+    B) 2.92 kJ
+    C) 1.62 kJ
+    D) 810 kJ
+    E) 0.810 kJ"""
+    @題("what is its", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α03
+    """A system absorbs heat q and does work of magnitude W on its surroundings. When does its internal energy increase?
+    A) q < W
+    B) q > W
+    C) q = W
+    D) q = 0
+    E) Any q > 0"""
+    @題("when does its", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α04
+    """A gas expands from 3.00 L to 7.50 L against a fixed 2.00 atm. How much energy reaches the surroundings as work?
+    A) −912 J
+    B) 9.00 J
+    C) 1.52 × 10³ J
+    D) 912 J
+    E) 4.50 J"""
+    @題("how much energy", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α05
+    """A gas does 1.20 kJ of expansion work against 745 torr. The final volume is unknown. Which value can be found?
+    A) ΔV = +12.1 L
+    B) Vᵢ = 12.1 L
+    C) V_f = 12.1 L
+    D) ΔV = −12.1 L
+    E) ΔV = +0.0159 L"""
+    @題("which value can", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「α04 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    α01′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α02′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α03′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α04′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α05′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 II｜真空、Δn 與熱交換 ══
+@ifAndOnlyIf("區 II", 契約6C)
+def 區II():   # 真空、Δn 與熱交換
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(α08, α09)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [α06, α07, α08, α09, α10]:
+
+    # 母版｜TSn α06
+    """A gas expands by 27.5 L in each of two trials. Trial I pushes against a constant 3.20 atm. Trial II expands into a vacuum. What are (w_I, w_II), in L·atm, for the gas?
+    A) (+88.0, 0)
+    B) (−88.0, −88.0)
+    C) (−88.0, 0)
+    D) (0, −88.0)
+    E) (−8.91 × 10³, 0)"""
+    @題("what are wi", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α07
+    """Estimate ΔH − ΔE at 298 K (neglect liquid volume). CO(g) + 3H₂(g) → CH₄(g) + H₂O(l)
+    A) +7.43 kJ
+    B) −4.96 kJ
+    C) −7.43 kJ
+    D) 0 kJ
+    E) −2.48 kJ"""
+    @題("cog 3hg chg", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α08
+    """25.0 g of Cu at 80.0 °C is added to 50.0 g of water at 20.0 °C. For Cu, M = 63.55 g/mol and the molar heat capacity is 24.44 J/(mol·K). What is the final temperature?
+    A) 64.7 °C
+    B) 20.0 °C
+    C) 26.3 °C
+    D) 22.6 °C
+    E) 40.0 °C"""
+    @題("what is the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α09
+    """All the heat a metal loses warms 80.0 g of water by 5.00 °C. The metal's ΔT is unknown. Which result follows?
+    A) q(metal) = +1.67 kJ
+    B) c(metal) = 0.382 J/(g·K)
+    C) PV = nRT gives q(metal)
+    D) q(metal) = −1.67 kJ
+    E) q(metal) is undetermined"""
+    @題("which result follows", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「α08 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn α10
+    """Each ice cube at 0 °C absorbs 6.02 kJ if it melts completely. What is the minimum number of whole cubes needed to cool 750.0 g of water from 25.0 °C to 0 °C?
+    A) 13
+    B) 1
+    C) 75
+    D) 14
+    E) 130"""
+    @題("what is the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    α06′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α07′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α08′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α09′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α10′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 III｜量熱計 ══
+@ifAndOnlyIf("區 III", 契約6C)
+def 區III():   # 量熱計
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(α13, α15)]                            # ① zip
+    andOnlyIf 圖(y="temperature (K)", x=["cold", "final", "hot"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [α11, α12, α13, α14, α15]:
+
+    # 母版｜TSn α11
+    """Mix 40.0 g of liquid at 288 K (c = 3.00 J/(g·K)) with 60.0 g of another at 338 K (c = 1.00 J/(g·K)). What is the final temperature?
+    A) 305 K
+    B) 318 K
+    C) 313 K
+    D) 301 K
+    E) 321 K"""
+    @題("what is the", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α12
+    """A 50.0 g sample of water at 30.0 °C absorbs 10.0 kJ at 1 atm. What are its final temperature and phase?
+    A) 77.8 °C, liquid
+    B) 47.8 °C, liquid
+    C) 100 °C, all vapor
+    D) 100 °C, partly vaporized
+    E) 100 °C, liquid"""
+    @題("what are its", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α13
+    """A 0.500 kg calorimeter shell has c = 0.500 kJ/(kg·K) and contains 1.50 kg of water. Burning 6.00 g of sample warms both by 4.00 K. How much heat is released per gram?
+    A) 26.1 kJ/g
+    B) 4.35 kJ/g
+    C) 4.18 kJ/g
+    D) 4.51 kJ/g
+    E) 0.167 kJ/g"""
+    @題("how much heat", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α14
+    """In a piston calorimeter, burning 0.150 g of C₂H₆ releases 7.88 kJ as heat and does 0.50 kJ of work on the surroundings. What is ΔE per mole of C₂H₆ (M = 30.07 g/mol)?
+    A) +1.68 × 10³ kJ/mol
+    B) −1.58 × 10³ kJ/mol
+    C) −1.48 × 10³ kJ/mol
+    D) −1.68 × 10³ kJ/mol
+    E) −8.38 kJ/mol"""
+    @題("what is e", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α15
+    """Burning 1.85 g of benzoic acid (26.42 kJ/g released) raises a calorimeter's temperature by 4.71 K. Burning another sample in the same calorimeter raises it by 3.20 K. How much heat does the second sample release?
+    A) 48.9 kJ
+    B) 10.4 kJ
+    C) 84.5 kJ
+    D) 33.2 kJ
+    E) 3.24 kJ"""
+    @題("how much heat", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／5 __________ ∴ □　「α13 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    α11′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α12′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α13′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α14′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α15′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 IV｜金屬、ξ 與外界 ══
+@ifAndOnlyIf("區 IV", 契約6D)
+def 區IV():   # 金屬、ξ 與外界
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(α17, α18)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [α16, α17, α18, α19]:
+
+    # 母版｜TSn α16
+    """A metal (42.0 g, 88.00 °C) is added to water (60.0 g, 20.00 °C) in a cup (95.0 J/K, initially 22.00 °C). All three reach 26.50 °C with no heat loss. What is the metal's specific heat, in J/(g·K)?
+    A) 0.631
+    B) 0.797
+    C) 0.870
+    D) 0.602
+    E) 0.166"""
+    @題("what is the", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α17
+    """At constant pressure, 12.0 g of CH₃OH (M = 32.04 g/mol) burns completely. What is q for the reaction? 2CH₃OH(l) + 3O₂(g) → 2CO₂(g) + 4H₂O(l) ΔH = −1452 kJ
+    A) −272 kJ
+    B) −544 kJ
+    C) −726 kJ
+    D) −136 kJ
+    E) +272 kJ"""
+    @題("what is q", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α18
+    """Two CH₄ tanks each hold 5.00 × 10⁴ L at 1.00 atm. Tank I is at 25.0 °C and tank II at 0.0 °C. Burning CH₄ releases 891 kJ/mol. Find the heat released by each sample (I, II), in 10⁶ kJ.
+    A) (1.99, 1.99)
+    B) (1.99, 1.82)
+    C) (1.82, 1.99)
+    D) (1.82, 1.82)
+    E) (0.00204, 0.00223)"""
+    @題("find the heat", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／4 __________ ∴ □　「α17 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn α19
+    """At constant pressure, 2.50 mol of CaCO₃ decomposes with ΔH = +178 kJ per mole of CaCO₃. What is q for the surroundings?
+    A) +4.45 × 10⁵ J
+    B) −4.45 × 10⁵ J
+    C) −445 J
+    D) −1.78 × 10⁵ J
+    E) +445 J"""
+    @題("what is q", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／4 __________ ∴ □　「__________ … __________」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    α16′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α17′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α18′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α19′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 V｜限量與比值 ══
+@ifAndOnlyIf("區 V", 契約6D)
+def 區V():   # 限量與比值
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(α21, α22)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [α20, α21, α22, α23, α24]:
+
+    # 母版｜TSn α20
+    """At constant pressure, mix 30.0 mL of 0.250 M NaOH and 20.0 mL of 0.150 M H₂SO₄. Find q for the completed reaction. H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O ΔH = −114 kJ
+    A) −0.428 kJ
+    B) −0.855 kJ
+    C) −0.342 kJ
+    D) −0.171 kJ
+    E) +0.342 kJ"""
+    @題("hso 2naoh naso", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α21
+    """Na reacts with excess Cl₂, releasing 41.1 kJ at constant pressure. Find the mass of Na consumed (M = 22.99 g/mol). 2Na(s) + Cl₂(g) → 2NaCl(s) ΔH = −822 kJ
+    A) 1.15 g
+    B) 4.60 g
+    C) 2.30 g
+    D) 0.100 g
+    E) 0.0500 g"""
+    @題("2nas clg 2nacls", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α22
+    """Oxidizing iron releases 206 kJ at constant pressure. What mass of Fe₂O₃ forms (M = 159.69 g/mol)? 4Fe(s) + 3O₂(g) → 2Fe₂O₃(s) ΔH = −1648 kJ
+    A) 20.0 g
+    B) 39.9 g
+    C) 79.8 g
+    D) 0.250 g
+    E) 1.57 × 10⁻³ g"""
+    @題("what mass of", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「α21 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn α23
+    """Two tanks at equal volume and temperature contain ideal gases. Propane: 2.00 atm, 50.3 kJ/g, 44.10 g/mol. Methane: 1.00 atm, 55.5 kJ/g, 16.04 g/mol. Find the ratio of heat released, propane to methane.
+    A) 4.98
+    B) 2.49
+    C) 2.00
+    D) 1.81
+    E) 0.201"""
+    @題("find the ratio", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α24
+    """Find ΔH for 2E + 4F → 4A + 2B using: 2A + B → C, −40 kJ; C → D + E, +25 kJ; D → 2F, −15 kJ.
+    A) −60 kJ
+    B) +30 kJ
+    C) +60 kJ
+    D) −30 kJ
+    E) +80 kJ"""
+    @題("find h for", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／5 __________ ∴ □　「__________ … __________」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    α20′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α21′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α22′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α23′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α24′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 VI｜赫斯 ══
+@ifAndOnlyIf("區 VI", 契約6E)
+def 區VI():   # 赫斯
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(α25, α26)]                            # ① zip
+    andOnlyIf 圖 == None
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [α25, α26]:
+
+    # 母版｜TSn α25
+    """Find ΔH for V → X + 2Z using: X → 2Y, +80 kJ; W → Y + Z, +45 kJ; 2W → V, −30 kJ.
+    A) +40 kJ
+    B) −40 kJ
+    C) −140 kJ
+    D) −5 kJ
+    E) +200 kJ"""
+    @題("find h for", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／2 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α26
+    """Find ΔH for 2NO(g) + O₂(g) → 2NO₂(g). N₂(g) + O₂(g) → 2NO(g), +181 kJ; ½N₂(g) + O₂(g) → NO₂(g), +32.5 kJ.
+    A) +65.0 kJ
+    B) −148.5 kJ
+    C) −116 kJ
+    D) +116 kJ
+    E) +246 kJ"""
+    @題("ng og 2nog", 鎖=[__________], 答="□")
+    新鎖 ≙ 站 □／2 __________ ∴ □　「α25 套 swap「______」≙「______」〔運算子 □〕」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    α25′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α26′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+
+# ══ 區 VII｜簡答：赫斯、生成焓與能源 ══
+@ifAndOnlyIf("區 VII", 契約6G)
+def 區VII():   # 簡答：赫斯、生成焓與能源
+    if 區 == "______ ≙ ______ ≙ ______"            # ① 區：公式鏈
+    elif zip == [(α29, α31), (α30, α32)]                            # ① zip
+    andOnlyIf 圖(y="ΔH°f (kJ/mol)", x=["elements", "reactants", "products"])   # ① 圖：畫在 P₂ 考卷
+    謎團 = [__________]                              # ① 算不出的新題存這裡
+    for q in [α27, α28, α29, α30, α31, α32, α33, α34]:
+
+    # 母版｜TSn α27
+    """Find ΔH for A + B + 2E → 2G: A + B → C, −120 kJ; C → 2D, +45 kJ; 2D + 2E → 2F, −60 kJ; F → G, +10 kJ."""
+    @題("find h for", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α28
+    """What is q at constant pressure when 0.500 mol of M₂O₃(s) forms from M(s) and O₂(g)? 2M + 6HCl → 2MCl₃ + 3H₂, −1052 kJ; M₂O₃ + 6HCl → 2MCl₃ + 3H₂O(l), −218 kJ; H₂ + ½O₂ → H₂O(l), −286 kJ."""
+    @題("what is q", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α29
+    """Complete combustion of 1 mol of C₂H₄(g), H₂(g), or C₂H₆(g) releases 1411, 286, or 1560 kJ. What is ΔH for C₂H₄(g) + H₂(g) → C₂H₆(g)?"""
+    @題("what is h", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α30
+    """Estimate ΔH for ½H₂(g) + ½Br₂(g) → HBr(g). Bond enthalpies H–H, Br–Br, H–Br: 436, 193, 366 kJ/mol. Vaporizing liquid Br₂ requires 30.9 kJ/mol."""
+    @題("vaporizing liquid br", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α31
+    """Combustion of 1.00 mol of C₂H₅OH(l) to CO₂(g) and H₂O(g) has ΔH° = −1235 kJ. ΔH°f: CO₂(g) −393.5, H₂O(g) −241.8, H₂O(l) −285.8 kJ/mol. Find ΔH°f for C₂H₅OH(l)."""
+    @題("find hf for", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「α29 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn α32
+    """ΔH°f for NaBr(s) is −361.1 kJ/mol and for Br₂(g) is +30.9 kJ/mol. Find ΔH°f for NaCl(s): Cl₂(g) + 2NaBr(s) → 2NaCl(s) + Br₂(l), ΔH = −100.2 kJ."""
+    @題("find hf for", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「α30 套 swap「______」≙「______」〔運算子 □〕」
+
+    # 母版｜TSn α33
+    """ΔH°f of Fe₂O₃(s) and CO₂(g) are −824.2 and −393.5 kJ/mol. Find ΔH°f for CO(g): Fe₂O₃(s) + 3CO(g) → 2Fe(s) + 3CO₂(g), ΔH = −24.8 kJ."""
+    @題("find hf for", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「__________ … __________」
+
+    # 母版｜TSn α34
+    """A generator burns 20.0 L of CH₄ at STP (22.4 L/mol), releasing 891 kJ/mol. It delivers 40.0% of this energy as electricity to a 40.0 W lamp. How many minutes can the lamp run?"""
+    @題("how many minutes", 鎖=[__________], 答="□", 從圖=□)
+    新鎖 ≙ 站 □／8 __________ ∴ □　「__________ … __________」
+
+    # ④ 樞紐 △▽　⑤ 對立 ⚑
+    α27′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α28′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α29′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α30′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α31′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α32′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α33′ 式 = ________________ ∴ □　⚑ 錯□ = ______
+    α34′ 式 = ________________ ∴ □　⚑ 錯□ = ______
