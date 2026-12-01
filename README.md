@@ -11,7 +11,7 @@
 | **二、P₁ 全卷交卷**（2 份） | [P₂ 元語言考卷（4 頁）](https://petrock4399.github.io/biology-rerun-pack/P2_P1_quiz.pdf)、[P₂ 對象語言答案本（17 頁）](https://petrock4399.github.io/biology-rerun-pack/P2_P1_answers_17p.pdf) |
 | **三、Claude 回跑包**（1 份） | [區記錄版封面與出題規則](https://petrock4399.github.io/biology-rerun-pack/cover.pdf)，依序收錄 P₁、TTa、TSₙ 母版的第 1 頁 |
 
-用母版對照區、題號與錨點，依區記錄版封面的共同式、`zip` 與圖框規則出題。P₁ 全卷交卷依上表的考卷與答案本。若有任何一份無法讀取，請先指出檔名，待文件補齊並讀完後再開始。
+用母版對照區、題號與錨點，依區記錄版封面的共同式、`zip` 與 `圖(y, x)` 規格出題。P₁ 全卷交卷依上表的考卷與答案本。若有任何一份無法讀取，請先指出檔名，待文件補齊並讀完後再開始。
 
 
 ## P₁ 全卷題Quiz 列印規格
