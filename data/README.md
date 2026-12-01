@@ -3,13 +3,15 @@
 這裡放題目資料，給演算法倉庫 PETROCK4399/claude-rerun-pack 讀取。演算法倉庫每小時讀一次，只讀不寫；驗收結果在它的 `reports/data_<科目>.md`。
 
 ## 檔案
+只有 6 套母版：2 科（`chem6` 普化 Ch6、`bio` 普生）× 3 種（`P1`、`TT`、`TSn`）。科目資料夾只能叫 `chem6` 或 `bio`。
+
 - `data/<科目>/meta.json`：`subject`、`title`、`trace`（實考作答串）、`n_choice`、`n_nonchoice`、`ring`（契約環 ⚑ 類型）、`require_formula`、`zones`（區：`id`、`qs` 題號範圍、`鏈` 公式鏈／機制鏈）
 - `data/<科目>/items.json`：陣列，一題一筆
 
 ## 一題的欄位
 | 欄位 | 必填 | 說明 |
 |---|---|---|
-| 母版 | ✓ | `P1`／`TTa`／`TSn` |
+| 母版 | ✓ | 只能是 `P1`／`TT`／`TSn` |
 | n | ✓ | 母版題號 |
 | 讀 | ✓ | 讀法，寫成問句（幾、多少、什麼、哪、？） |
 | 題 | ✓ | 題幹，1–2 個錨點用 `{ }` 標出 |
