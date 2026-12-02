@@ -59,7 +59,7 @@
 挖空的母版由你（AI）全部填好：正解、⚑、推到 ∴ 的步驟——這就是作答，填好的同時就生成題目。交上來的 JSON 就是這份填好的母版，會隨卷一起存進 Claude 倉庫的 packs/（多重回跑包）。印給人的卷照學校真實考卷規格：普生、普化是選擇（普化另有原本的非選），微積分是計算非選；不另出申論，也不額外堆難度。
 
 ## 先檢閱 Claude 的回跑包（微積分、普化 Ch6）
-Claude 倉庫的回跑包：`packs/calc/pack.json`、`packs/chem6/pack.json`，以及掛在普生四卷圖文上的補丁 `packs/bio/pack.json`（母版三份已掛，回跑虛擬碼、機會產量待填）。**請先檢閱，再出任何新卷。**
+Claude 倉庫的回跑包：`packs/calc/pack.json`、`packs/chem6/pack.json`，以及掛在普生四卷圖文上的補丁 `packs/bio/pack.json`（母版、機會產量、回跑虛擬碼都已填好，各包 README.md 是文字建設）。**請先檢閱，再出任何新卷。**
 1. 讀 Claude 倉庫總則 2.0.2，再逐一打開兩個 pack.json 與裡面列的三份母版。
 2. 在本倉庫寫 `data/review/calc_pack.md`、`data/review/chem6_pack.md`、`data/review/bio_pack.md`：第一行只寫「核可」或「退回：理由」，下面可列意見。
 3. 核可後狀態會自動改成「已檢閱」，之後才填回跑虛擬碼與機會產量。
