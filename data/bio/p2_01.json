@@ -1190,7 +1190,7 @@
           "由": "斑塊由體細胞克隆形成"
         },
         "C": {
-          "⚑": "方向倒",
+          "⚑": "多加條件",
           "由": "同一 X 處處失活無法產生兩型斑塊"
         }
       }
@@ -1561,7 +1561,7 @@
           "由": "二倍體胚由受精卵發育"
         },
         "C": {
-          "⚑": "胚珠／子房互換",
+          "⚑": "對象錯",
           "由": "種皮源於母體珠被，並非大孢子直系產物"
         },
         "D": {
@@ -1628,7 +1628,7 @@
           "由": "大孢子來自減數分裂而非受精"
         },
         "D": {
-          "⚑": "胚珠／子房互換",
+          "⚑": "對象錯",
           "由": "種皮由母體珠被形成，不是融合產物"
         }
       }
@@ -1734,7 +1734,7 @@
       "錨": [
         "before the seedling can photosynthesize"
       ],
-      "題": "A germinating seedling grows for several days before the seedling can photosynthesize. The seed supports that early growth directly by ___.",
+      "題": "After germination, a seedling grows for several days before the seedling can photosynthesize. The seed supports that early growth directly by ___.",
       "選": [
         "bypassing the sporophyte generation entirely",
         "converting the embryo into a haploid spore",
@@ -1753,7 +1753,7 @@
           "由": "正在發育的是二倍體胚，沒有減數形成孢子"
         },
         "C": {
-          "⚑": "胚珠／子房互換",
+          "⚑": "層級錯",
           "由": "種皮為母源保護組織，幼葉來自胚"
         }
       }
