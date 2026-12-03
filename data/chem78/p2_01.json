@@ -1,0 +1,1341 @@
+{
+  "title": "普化 Ch7–8 P₂ 整合版 01",
+  "sub": "常數 c = 3.00 × 10⁸ m/s｜h = 6.626 × 10⁻³⁴ J·s｜mₑ = 9.109 × 10⁻³¹ kg｜hc = 1240 eV·nm。",
+  "zones": [
+    {
+      "id": "I",
+      "名": "電磁輻射與光子能量",
+      "qs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "zip": [
+        [
+          1,
+          2
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "II",
+      "名": "氫譜、類氫能階與游離",
+      "qs": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "zip": [
+        [
+          6,
+          7
+        ]
+      ],
+      "圖": {
+        "y": "Hydrogen E_n (eV)",
+        "x": [
+          "n = 1",
+          "n = 2",
+          "n = 4"
+        ],
+        "series": [
+          {
+            "name": "H levels",
+            "v": [
+              -13.6,
+              -3.4,
+              -0.85
+            ]
+          }
+        ],
+        "note": "Only marked points are energy levels."
+      }
+    },
+    {
+      "id": "III",
+      "名": "物質波、軌域與週期性",
+      "qs": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "zip": [
+        [
+          12,
+          13
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "IV",
+      "名": "鍵極性、離子與晶格能",
+      "qs": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "zip": [
+        [
+          17,
+          18
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "V",
+      "名": "鍵能、路易斯結構與八隅體",
+      "qs": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "zip": [
+        [
+          22,
+          23
+        ]
+      ],
+      "圖": null
+    },
+    {
+      "id": "VI",
+      "名": "共振、VSEPR 與分子極性",
+      "qs": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "zip": [
+        [
+          28,
+          29
+        ]
+      ],
+      "圖": null
+    }
+  ],
+  "items": [
+    {
+      "n": 1,
+      "母": "P₁ α02",
+      "面": "7A",
+      "讀": "此條譜線在真空中的頻率是多少？",
+      "錨": [
+        "420.0 nm"
+      ],
+      "題": "Treat the line as monochromatic light propagating in vacuum. The emission line is labeled 420.0 nm. Its frequency is ___.",
+      "核": "The emission line is labeled 420.0 nm.",
+      "場景": "同一條單色譜線在真空中傳播，真空光速採卷首常數。",
+      "選": [
+        "7.14 × 10¹² Hz",
+        "126. Hz",
+        "7.14 × 10¹⁴ Hz",
+        "7.14 × 10¹³ Hz"
+      ],
+      "答": "C",
+      "正解式": "3.00e8/(420.0*1e-9)",
+      "推": "以 10⁻⁹ m/nm 換算，再用 ν = c/λ；波長越長頻率越低。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "nm 誤以 10⁻⁷ m 換算",
+          "式": "3.00e8/(420.0*1e-7)"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "用光速乘波長，漏用倒數",
+          "式": "3.00e8*(420.0*1e-9)"
+        },
+        "D": {
+          "⚑": "手誤",
+          "由": "公尺換算指數偏一位",
+          "式": "3.00e8/(420.0*1e-8)"
+        }
+      }
+    },
+    {
+      "n": 2,
+      "母": "P₁ α02′",
+      "面": "7A",
+      "讀": "此條譜線在真空中的頻率是多少？",
+      "錨": [
+        "600.0 nm"
+      ],
+      "題": "Treat the line as monochromatic light propagating in vacuum. The emission line is labeled 600.0 nm. Its frequency is ___.",
+      "核": "The emission line is labeled 600.0 nm.",
+      "場景": "同一條單色譜線在真空中傳播，真空光速採卷首常數。",
+      "選": [
+        "5.00 × 10¹² Hz",
+        "180. Hz",
+        "5.00 × 10¹³ Hz",
+        "5.00 × 10¹⁵ Hz",
+        "5.00 × 10¹⁴ Hz"
+      ],
+      "答": "E",
+      "正解式": "3.00e8/(600.0*1e-9)",
+      "推": "以 10⁻⁹ m/nm 換算，再用 ν = c/λ；波長越長頻率越低。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "nm 誤以 10⁻⁷ m 換算",
+          "式": "3.00e8/(600.0*1e-7)"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "用光速乘波長，漏用倒數",
+          "式": "3.00e8*(600.0*1e-9)"
+        },
+        "C": {
+          "⚑": "手誤",
+          "由": "公尺換算指數偏一位",
+          "式": "3.00e8/(600.0*1e-8)"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "把 nm 當成 Å 的倍率",
+          "式": "3.00e8/(600.0*1e-10)"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "母": "TSn Q23",
+      "面": "7A",
+      "讀": "這次脈衝有幾個光子到達接收面？",
+      "錨": [
+        "520 nm light"
+      ],
+      "題": "The optical power arriving at the detector is a constant 1.80 W throughout the pulse. All photons have the same wavelength. A pulse of 520 nm light lasts 2.00 ms. The number of photons reaching the detector is ___.",
+      "核": "A pulse of 520 nm light lasts 2.00 ms.",
+      "場景": "光都照在同一接收面，脈衝期間的光功率固定 1.80 W。",
+      "選": [
+        "9.42 × 10¹⁸",
+        "9.42 × 10¹⁵",
+        "4.71 × 10¹⁸",
+        "9.42 × 10¹⁶"
+      ],
+      "答": "B",
+      "正解式": "1.80*2.00e-3*520e-9/(6.626e-34*3.00e8)",
+      "推": "接收能量為 PΔt，單顆光子為 hν = hc/λ。用接收總能量除以單顆能量。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "毫秒直接當秒",
+          "式": "1.80*2.00*520e-9/(6.626e-34*3.00e8)"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "未乘脈衝時間，只算每秒光子數",
+          "式": "1.80*520e-9/(6.626e-34*3.00e8)"
+        },
+        "D": {
+          "⚑": "手誤",
+          "由": "nm 換 m 時指數偏一位",
+          "式": "1.80*2.00e-3*520e-8/(6.626e-34*3.00e8)"
+        }
+      }
+    },
+    {
+      "n": 4,
+      "母": "TTa Q34",
+      "面": "7A",
+      "讀": "最具能量的逸出電子動能是多少？",
+      "錨": [
+        "350 nm light"
+      ],
+      "題": "The clean surface has a 2.30 eV work function and follows the one-photon photoelectric model. A metal surface is illuminated with 350 nm light. The maximum photoelectron kinetic energy is ___.",
+      "核": "A metal surface is illuminated with 350 nm light.",
+      "場景": "模型用乾淨金屬表面，功函數 2.30 eV，每次作用只吸收一個光子。",
+      "選": [
+        "3.54 eV",
+        "5.84 eV",
+        "2.30 eV",
+        "1.24 eV"
+      ],
+      "答": "D",
+      "正解式": "1240/350-2.30",
+      "推": "hν = hc/λ ≈ 3.54 eV；扣除功函數才得到最大動能。",
+      "錯選項": {
+        "A": {
+          "⚑": "必要",
+          "由": "光子能量還需扣除逸出功",
+          "式": "1240/350"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "將逸出消耗的能量加回",
+          "式": "1240/350+2.30"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "用金屬功函數取代逸出電子動能",
+          "式": "2.30"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "母": "P₁ α09",
+      "面": "7B",
+      "讀": "共振吸收後，該電子的主量子數是多少？",
+      "錨": [
+        "absorbs a 2.856 eV photon"
+      ],
+      "題": "Its electron initially occupies n = 2. Use Eₙ = −13.60/n² eV for H. The H atom absorbs a 2.856 eV photon in a bound-state transition. The final principal quantum number is ___.",
+      "核": "The H atom absorbs a 2.856 eV photon in a bound-state transition.",
+      "場景": "孤立氫起於 n = 2；模型能階以 13.60 eV 為基準常數。",
+      "選": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "答": "A",
+      "正解式": "(13.60/(13.60/4-2.856))**0.5",
+      "推": "Eᵢ = −3.400 eV，吸收後 E_f = −0.544 eV，與 −13.60/25 相符。",
+      "錯選項": {
+        "B": {
+          "⚑": "必要",
+          "由": "吸收能量後不可沿用初始能階"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "n=2 到 n=3 需要 1.89 eV，與給定值不同"
+        },
+        "D": {
+          "⚑": "對象",
+          "由": "n=2 到 n=4 的能階差為 2.55 eV"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "母": "P₁ α11",
+      "面": "7B",
+      "讀": "這次躍遷放出的光，其波長是多少？",
+      "錨": [
+        "to n = 2"
+      ],
+      "題": "Read the initial and final levels from the figure and neglect nuclear recoil. In the figure of Hydrogen E_n (eV), an H atom drops from n = 4 to n = 2. The emitted wavelength is ___.",
+      "核": "In the figure of Hydrogen E_n (eV), an H atom drops from n = 4 to n = 2.",
+      "場景": "孤立的氫原子只做一次向下躍遷，忽略反衝，起點與終點的能量讀圖。",
+      "選": [
+        "365. nm",
+        "292. nm",
+        "486. nm",
+        "122. nm"
+      ],
+      "答": "C",
+      "正解式": "1240/(3.4-0.850)",
+      "推": "以圖上初態、終態相減取光子能量 Eᵢ−E_f，再以 hc/Eγ 求波長。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象",
+          "由": "記成終態到連續帶的能量差",
+          "式": "1240/3.4"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "把兩負能階的束縛能大小相加",
+          "式": "1240/(3.4+0.850)"
+        },
+        "D": {
+          "⚑": "條件",
+          "由": "把圖上的躍遷讀成 n=2 到 n=1",
+          "式": "1240/(13.60-3.40)"
+        }
+      }
+    },
+    {
+      "n": 7,
+      "母": "P₁ α11′",
+      "面": "7B",
+      "讀": "這次躍遷放出的光，其波長是多少？",
+      "錨": [
+        "to n = 1"
+      ],
+      "題": "Read the initial and final levels from the figure and neglect nuclear recoil. In the figure of Hydrogen E_n (eV), an H atom drops from n = 4 to n = 1. The emitted wavelength is ___.",
+      "核": "In the figure of Hydrogen E_n (eV), an H atom drops from n = 4 to n = 1.",
+      "場景": "孤立的氫原子只做一次向下躍遷，忽略反衝，起點與終點的能量讀圖。",
+      "選": [
+        "91.2 nm",
+        "85.8 nm",
+        "97.3 nm",
+        "122. nm"
+      ],
+      "答": "C",
+      "正解式": "1240/(13.6-0.850)",
+      "推": "以圖上初態、終態相減取光子能量 Eᵢ−E_f，再以 hc/Eγ 求波長。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象",
+          "由": "記成終態到連續帶的能量差",
+          "式": "1240/13.6"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "把兩負能階的束縛能大小相加",
+          "式": "1240/(13.6+0.850)"
+        },
+        "D": {
+          "⚑": "條件",
+          "由": "把圖上的躍遷讀成 n=2 到 n=1",
+          "式": "1240/(13.60-3.40)"
+        }
+      }
+    },
+    {
+      "n": 8,
+      "母": "P₁ α12",
+      "面": "7B",
+      "讀": "從這個激發態游離，單顆光子的最低能量是多少？",
+      "錨": [
+        "Li²⁺ in the n = 2 state"
+      ],
+      "題": "Use the one-electron model Eₙ = −13.60Z²/n² eV, Z = 3. Let the continuum edge be zero energy. A photon is used to ionize Li²⁺ in the n = 2 state. The minimum photon energy is ___.",
+      "核": "A photon is used to ionize Li²⁺ in the n = 2 state.",
+      "場景": "類氫離子核電荷 Z = 3，用 13.60 eV 為基準常數，連續帶起點定為零能。",
+      "選": [
+        "10.2 eV",
+        "122. eV",
+        "61.2 eV",
+        "30.6 eV"
+      ],
+      "答": "D",
+      "正解式": "13.60*3**2/2**2",
+      "推": "由類氫能階 Eₙ = −13.60Z²/n² 出發，游離至少升到 E=0。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "用了一次方核電荷",
+          "式": "13.60*3/2**2"
+        },
+        "B": {
+          "⚑": "條件",
+          "由": "錯用 n=1 的游離門檻",
+          "式": "13.60*3**2"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "漏將主量子數平方",
+          "式": "13.60*3**2/2"
+        }
+      }
+    },
+    {
+      "n": 9,
+      "母": "TSn Q26",
+      "面": "7C",
+      "讀": "這顆電子的德布羅意波長是多少？",
+      "錨": [
+        "2.00 × 10⁶ m/s"
+      ],
+      "題": "Use the nonrelativistic momentum and the electron mass listed above. An electron moves at 2.00 × 10⁶ m/s along a straight path. Its de Broglie wavelength is ___.",
+      "核": "An electron moves at 2.00 × 10⁶ m/s along a straight path.",
+      "場景": "電子沿一直線移動，用非相對論近似及卷首的電子質量。",
+      "選": [
+        "3.64 × 10⁻¹⁰ nm",
+        "0.00242 nm",
+        "0.182 nm",
+        "0.364 nm"
+      ],
+      "答": "D",
+      "正解式": "6.626e-34/(9.109e-31*2.00e6)*1e9",
+      "推": "非相對論下 p=mv，波長 λ=h/p，最後進行 m 到 nm 的換算。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "以 m 得到數值後未換為 nm",
+          "式": "6.626e-34/(9.109e-31*2.00e6)"
+        },
+        "B": {
+          "⚑": "對象",
+          "由": "用光速替換有質量電子的運動速率",
+          "式": "6.626e-34/(9.109e-31*3.00e8)*1e9"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "把動量誤取為 2mv",
+          "式": "6.626e-34/(2*9.109e-31*2.00e6)*1e9"
+        }
+      }
+    },
+    {
+      "n": 10,
+      "母": "TTb Q06",
+      "面": "7C",
+      "讀": "同一軸的速度分量，最小不確定度是多少？",
+      "錨": [
+        "Δx = 0.0500 nm"
+      ],
+      "題": "Interpret the spreads as standard deviations and use nonrelativistic pₓ = mvₓ. Find the minimum allowed by Heisenberg's relation. The electron's position spread along x is Δx = 0.0500 nm. The minimum Δvₓ is ___.",
+      "核": "The electron's position spread along x is Δx = 0.0500 nm.",
+      "場景": "只取同一軸的標準差，電子質量用卷首常數，動量採非相對論模型。",
+      "選": [
+        "2.32 × 10⁶ m/s",
+        "1.45 × 10⁷ m/s",
+        "0.00116 m/s",
+        "1.16 × 10⁶ m/s"
+      ],
+      "答": "D",
+      "正解式": "6.626e-34/(4*3.14159265*9.109e-31*0.0500e-9)",
+      "推": "ΔxΔpₓ ≥ ℏ/2，且 Δpₓ = mΔvₓ；求最小值時取下限，將 nm 換成 m。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "將下限 ℏ/2 誤取成 ℏ",
+          "式": "6.626e-34/(2*3.14159265*9.109e-31*0.0500e-9)"
+        },
+        "B": {
+          "⚑": "必要",
+          "由": "漏除 4π",
+          "式": "6.626e-34/(9.109e-31*0.0500e-9)"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "位置的 nm 值直接當成 m",
+          "式": "6.626e-34/(4*3.14159265*9.109e-31*0.0500)"
+        }
+      }
+    },
+    {
+      "n": 11,
+      "母": "TSn Q14",
+      "面": "7D",
+      "讀": "該副殼層有幾個軌域、各有幾個徑向節點，在節點的機率密度是多少？",
+      "錨": [
+        "the 4d subshell"
+      ],
+      "題": "Use the usual spatial-orbital count and a normalized wave function. In hydrogen, consider the 4d subshell and a point on a radial node. The tuple (number of orbitals; radial nodes per orbital; probability density at the node) is ___.",
+      "核": "In hydrogen, consider the 4d subshell and a point on a radial node.",
+      "場景": "孤立氫原子的空間軌域，波函數已正規化，取在徑向節面上的點。",
+      "選": [
+        "5; 1; 0",
+        "5; 2; 0",
+        "10; 1; 0",
+        "5; 1; positive"
+      ],
+      "答": "A",
+      "推": "4d 的 n=4、l=2，2l+1=5 個空間軌域，n−l−1=1 個徑向節點，其上 |ψ|²=0。",
+      "錯選項": {
+        "B": {
+          "⚑": "對象",
+          "由": "l=2 是角節點數，徑向節點以 n−l−1 計"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "用副殼層的電子容量當作空間軌域數"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "徑向節面上波函數為零，因此密度為零"
+        }
+      }
+    },
+    {
+      "n": 12,
+      "母": "TSn Q16",
+      "面": "7E",
+      "讀": "從中性原子變成該氣相離子後，有幾個未成對電子？",
+      "錨": [
+        "Fe²⁺"
+      ],
+      "題": "The neutral Fe configuration is [Ar] 3d⁶4s². Assume no ligand field. The isolated ground-state ion is Fe²⁺. The number of unpaired electrons is ___.",
+      "核": "The isolated ground-state ion is Fe²⁺.",
+      "場景": "中性 Fe 的組態為 [Ar] 3d⁶4s²；考慮自由氣相離子，無配體場。",
+      "選": [
+        "4",
+        "2",
+        "5",
+        "0"
+      ],
+      "答": "A",
+      "推": "先移除 4s，視電荷再從 3d 移除。Fe²⁺ 為 3d^6，自由離子依 Hund 與 Pauli 規則填入五個 d 軌域。",
+      "錯選項": {
+        "B": {
+          "⚑": "條件",
+          "由": "把 3d 電子強制成對，未按自由離子的 Hund 規則"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "用了另一種電荷態的 d 電子數"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "未依實際 d 電子數填入五個軌域"
+        }
+      }
+    },
+    {
+      "n": 13,
+      "母": "TSn Q16′",
+      "面": "7E",
+      "讀": "從中性原子變成該氣相離子後，有幾個未成對電子？",
+      "錨": [
+        "Fe³⁺"
+      ],
+      "題": "The neutral Fe configuration is [Ar] 3d⁶4s². Assume no ligand field. The isolated ground-state ion is Fe³⁺. The number of unpaired electrons is ___.",
+      "核": "The isolated ground-state ion is Fe³⁺.",
+      "場景": "中性 Fe 的組態為 [Ar] 3d⁶4s²；考慮自由氣相離子，無配體場。",
+      "選": [
+        "2",
+        "5",
+        "4",
+        "0"
+      ],
+      "答": "B",
+      "推": "先移除 4s，視電荷再從 3d 移除。Fe³⁺ 為 3d^5，自由離子依 Hund 與 Pauli 規則填入五個 d 軌域。",
+      "錯選項": {
+        "A": {
+          "⚑": "條件",
+          "由": "把 3d 電子強制成對，未按自由離子的 Hund 規則"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "用了另一種電荷態的 d 電子數"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "未依實際 d 電子數填入五個軌域"
+        }
+      }
+    },
+    {
+      "n": 14,
+      "母": "TSn Q19",
+      "面": "7F",
+      "讀": "由階梯判斷，最外層組態與相對 Mg 的半徑如何配對？",
+      "錨": [
+        "IE₁ = 496 and IE₂ = 4562 kJ/mol"
+      ],
+      "題": "Infer its position from periodic patterns, then compare its neutral atomic radius with that of Mg. A missing Period 3 element has IE₁ = 496 and IE₂ = 4562 kJ/mol and IE₃ = 6910 kJ/mol. Its outer configuration and radius relative to Mg are ___.",
+      "核": "A missing Period 3 element has IE₁ = 496 and IE₂ = 4562 kJ/mol and IE₃ = 6910 kJ/mol.",
+      "場景": "第三週期的元素表留一空格，比較對象是同週期的中性 Mg 原子。",
+      "選": [
+        "3s²; larger",
+        "3s¹; smaller",
+        "3p¹; smaller",
+        "3s¹; larger"
+      ],
+      "答": "D",
+      "推": "IE₂ 遠高於 IE₁，表示移走第一顆後已進入內殼層。第三週期中符合的是 Na，3s¹ 且半徑比 Mg 大。",
+      "錯選項": {
+        "A": {
+          "⚑": "條件",
+          "由": "若有兩個 3s 價電子，大跳躍應在第二次之後"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "同週期 Na 位於 Mg 左旁，原子半徑較大"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "3s²3p¹ 的第一個電子來自 3p，之後仍有兩個價電子"
+        }
+      }
+    },
+    {
+      "n": 15,
+      "母": "TTa Q115",
+      "面": "7F",
+      "讀": "氣相加電子時誰放熱較多，誰的第一游離能較低？",
+      "錨": [
+        "F and Cl"
+      ],
+      "題": "Compare experimental gas-phase electron attachment and first ionization trends. Compare F and Cl as isolated gaseous atoms. The element releasing more energy upon electron attachment and the one with lower first ionization energy are ___.",
+      "核": "Compare F and Cl as isolated gaseous atoms.",
+      "場景": "在氣相先比各原子得到一個電子的放熱量，再比失去第一個電子的能量。",
+      "選": [
+        "F; Cl",
+        "Cl; F",
+        "F; F",
+        "Cl; Cl"
+      ],
+      "答": "D",
+      "推": "實測 Cl 加電子約放 349 kJ/mol，F 約 328。Cl 的第一游離能約 1251 kJ/mol，低於 F 的約 1681。",
+      "錯選項": {
+        "A": {
+          "⚑": "條件",
+          "由": "F 的 2p 緻密，實測加電子的放熱量低於 Cl"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "游離 Cl 的 3p 電子比游離 F 的 2p 電子容易"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "把電負度大小同時當成電子親和力與游離能指標"
+        }
+      }
+    },
+    {
+      "n": 16,
+      "母": "P₁ α34",
+      "面": "7F",
+      "讀": "同族往下，第一游離能與常見陽離子半徑各如何變？",
+      "錨": [
+        "Na and K"
+      ],
+      "題": "Use ground-state gas-phase atoms for first ionization, and compare their usual monatomic cations in similar coordination. Compare Na and K in the alkali-metal family. Relative to sodium, the pair (first ionization energy of potassium; size of K⁺ relative to Na⁺) is ___.",
+      "核": "Compare Na and K in the alkali-metal family.",
+      "場景": "第一游離用基態氣相原子，常見單原子陽離子的半徑在相近配位下比較。",
+      "選": [
+        "higher; larger",
+        "lower; larger",
+        "lower; smaller",
+        "higher; smaller"
+      ],
+      "答": "B",
+      "推": "Na、K 都易形成 +1 離子。K 的 4s 較易拔除，K⁺ 的最外層仍比 Na⁺ 多一層。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "K 的最外 4s 電子較遠並受更多遮蔽"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "K⁺ 的閉殼外層為 n=3，Na⁺ 為 n=2"
+        },
+        "D": {
+          "⚑": "對象",
+          "由": "把同一週期左到右的變化套到同族往下"
+        }
+      }
+    },
+    {
+      "n": 17,
+      "母": "自編 8A-01",
+      "面": "8A",
+      "讀": "量到的偶極矩占完全離子化上限的百分比是多少？",
+      "錨": [
+        "1.12 D"
+      ],
+      "題": "Take the fully ionic reference to be +e and −e separated by the bond length. Use e = 1.602 × 10⁻¹⁹ C and 1 D = 3.336 × 10⁻³⁰ C·m. A gas-phase XY molecule with a 140 pm bond has a dipole moment of 1.12 D. The percent ionic character on this scale is ___.",
+      "核": "A gas-phase XY molecule with a 140 pm bond has a dipole moment of 1.12 D.",
+      "場景": "氣態雙原子，±e 隔一鍵長，e=1.602×10⁻¹⁹ C，1 D=3.336×10⁻³⁰ C·m。",
+      "選": [
+        "16.7 %",
+        "0.167 %",
+        "8.33 %",
+        "0.0167 %"
+      ],
+      "答": "A",
+      "正解式": "100*1.12*3.336e-30/(1.602e-19*140e-12)",
+      "推": "先將 D 換為 C·m，除以完整電荷分離的 e r，再乘百分比。",
+      "錯選項": {
+        "B": {
+          "⚑": "層級",
+          "由": "把分率當百分率",
+          "式": "1.12*3.336e-30/(1.602e-19*140e-12)"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "把兩端的電荷量相加後當偶極電荷",
+          "式": "100*1.12*3.336e-30/(2*1.602e-19*140e-12)"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "把 pm 的倍率誤作 10⁻⁹ m",
+          "式": "100*1.12*3.336e-30/(1.602e-19*140e-9)"
+        }
+      }
+    },
+    {
+      "n": 18,
+      "母": "自編 8A-01′",
+      "面": "8A",
+      "讀": "量到的偶極矩占完全離子化上限的百分比是多少？",
+      "錨": [
+        "2.24 D"
+      ],
+      "題": "Take the fully ionic reference to be +e and −e separated by the bond length. Use e = 1.602 × 10⁻¹⁹ C and 1 D = 3.336 × 10⁻³⁰ C·m. A gas-phase XY molecule with a 140 pm bond has a dipole moment of 2.24 D. The percent ionic character on this scale is ___.",
+      "核": "A gas-phase XY molecule with a 140 pm bond has a dipole moment of 2.24 D.",
+      "場景": "氣態雙原子，±e 隔一鍵長，e=1.602×10⁻¹⁹ C，1 D=3.336×10⁻³⁰ C·m。",
+      "選": [
+        "0.333 %",
+        "16.7 %",
+        "33.3 %",
+        "0.0333 %"
+      ],
+      "答": "C",
+      "正解式": "100*2.24*3.336e-30/(1.602e-19*140e-12)",
+      "推": "先將 D 換為 C·m，除以完整電荷分離的 e r，再乘百分比。",
+      "錯選項": {
+        "A": {
+          "⚑": "層級",
+          "由": "把分率當百分率",
+          "式": "2.24*3.336e-30/(1.602e-19*140e-12)"
+        },
+        "B": {
+          "⚑": "對象",
+          "由": "把兩端的電荷量相加後當偶極電荷",
+          "式": "100*2.24*3.336e-30/(2*1.602e-19*140e-12)"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "把 pm 的倍率誤作 10⁻⁹ m",
+          "式": "100*2.24*3.336e-30/(1.602e-19*140e-9)"
+        }
+      }
+    },
+    {
+      "n": 19,
+      "母": "自編 8A-02",
+      "面": "8A",
+      "讀": "鍵極性由大到小如何排，最極性鍵的 δ− 在哪端？",
+      "錨": [
+        "C–F, O–H and C–N"
+      ],
+      "題": "Use χ(H, C, N, O, F) = 2.20, 2.55, 3.04, 3.44, 3.98, respectively. Compare the bonds C–F, O–H and C–N using Pauling electronegativity. The decreasing order of |Δχ| and the negative end of the first bond are ___.",
+      "核": "Compare the bonds C–F, O–H and C–N using Pauling electronegativity.",
+      "場景": "Pauling 電負度 H、C、N、O、F 依序是 2.20、2.55、3.04、3.44、3.98。",
+      "選": [
+        "O–H > C–F > C–N; O",
+        "C–F > O–H > C–N; F",
+        "C–F > O–H > C–N; C",
+        "C–N > O–H > C–F; N"
+      ],
+      "答": "B",
+      "推": "|Δχ| 分別為 1.43、1.24、0.49；最極性鍵的電子密度偏向 F。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "氟碳差 1.43 大於氧氫差 1.24"
+        },
+        "C": {
+          "⚑": "方向",
+          "由": "把最極性鍵的負端放到電負度較小者"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "將電負度差由小到大排列"
+        }
+      }
+    },
+    {
+      "n": 20,
+      "母": "自編 8B-01",
+      "面": "8B",
+      "讀": "同電子數離子的半徑由大到小如何排？",
+      "錨": [
+        "O²⁻, F⁻, Na⁺ and Mg²⁺"
+      ],
+      "題": "Use comparable crystal environments and the isoelectronic approximation. Compare the ionic radii of O²⁻, F⁻, Na⁺ and Mg²⁺. The order from largest to smallest is ___.",
+      "核": "Compare the ionic radii of O²⁻, F⁻, Na⁺ and Mg²⁺.",
+      "場景": "四種離子的晶體配位環境可比，在相同電子數的近似下判斷。",
+      "選": [
+        "Mg²⁺ > Na⁺ > F⁻ > O²⁻",
+        "F⁻ > O²⁻ > Na⁺ > Mg²⁺",
+        "O²⁻ > F⁻ > Na⁺ > Mg²⁺",
+        "O²⁻ > F⁻ > Mg²⁺ > Na⁺"
+      ],
+      "答": "C",
+      "推": "各有 10 個電子。核電荷依 O、F、Na、Mg 增加，半徑依序縮小。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "同電子構型下，核電荷增大使半徑縮小"
+        },
+        "B": {
+          "⚑": "對象",
+          "由": "將中性原子比較套進十電子陰離子"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "把兩個等電子陽離子的先後倒轉"
+        }
+      }
+    },
+    {
+      "n": 21,
+      "母": "自編 8C-01",
+      "面": "8C",
+      "讀": "晶體 B 的晶格能絕對值約是 A 的幾倍？",
+      "錨": [
+        "B uses +2 and −2 ions"
+      ],
+      "題": "Use the same geometry and repulsion factor in a Coulombic model. The closest ion distances in A and B are 200 pm and 300 pm, respectively. A uses +1 and −1 ions, while B uses +2 and −2 ions. The ratio |U(B)|/|U(A)| is ___.",
+      "核": "A uses +1 and −1 ions, while B uses +2 and −2 ions.",
+      "場景": "假想晶體 A、B 結構及排斥因子相同，最近異號離子相距 200、300 pm。",
+      "選": [
+        "4.00",
+        "1.33",
+        "2.67",
+        "6.00"
+      ],
+      "答": "C",
+      "正解式": "(2*2/300)/(1*1/200)",
+      "推": "同結構下使用 |z₊z₋|/r 比較，故為 4×200/300。",
+      "錯選項": {
+        "A": {
+          "⚑": "必要",
+          "由": "漏了離子距離的差異",
+          "式": "2*2"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "只把其中一側的電荷倍率乘入",
+          "式": "(2/300)/(1/200)"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "把能量絕對值當成與距離成正比",
+          "式": "(2*2*300)/(1*1*200)"
+        }
+      }
+    },
+    {
+      "n": 22,
+      "母": "自編 8D-01",
+      "面": "8D",
+      "讀": "按平均鍵能估算，這一反應的 ΔH 是多少？",
+      "錨": [
+        "X = Cl"
+      ],
+      "題": "Estimate the gas-phase reaction by mean bond enthalpies. Cl–Cl/C–Cl: 243/338 kJ/mol; Br–Br/C–Br: 193/276 kJ/mol. Ethene adds X₂ with X = Cl to form XCH₂–CH₂X. The C=C and C–C bond energies are 614 and 347 kJ/mol. The signed ΔH per mole of ethene is ___.",
+      "核": "Ethene adds X₂ with X = Cl to form XCH₂–CH₂X. The C=C and C–C bond energies are 614 and 347 kJ/mol.",
+      "場景": "氣相估算，鍵能 kJ/mol，Cl–Cl/C–Cl 243/338，Br–Br/C–Br 193/276。",
+      "選": [
+        "+166. kJ/mol",
+        "−166. kJ/mol",
+        "+172. kJ/mol",
+        "−409. kJ/mol"
+      ],
+      "答": "B",
+      "正解式": "614+243-347-2*338",
+      "推": "斷一根 C=C 和一根 X–X，成一根 C–C、兩根 C–X；C–H 的淨變化為零。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "用成鍵減斷鍵，反應焓符號相反",
+          "式": "347+2*338-614-243"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "生成物有兩根 C–X 鍵，少算一根",
+          "式": "614+243-347-338"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "漏算解離 X₂",
+          "式": "614-347-2*338"
+        }
+      }
+    },
+    {
+      "n": 23,
+      "母": "自編 8D-01′",
+      "面": "8D",
+      "讀": "按平均鍵能估算，這一反應的 ΔH 是多少？",
+      "錨": [
+        "X = Br"
+      ],
+      "題": "Estimate the gas-phase reaction by mean bond enthalpies. Cl–Cl/C–Cl: 243/338 kJ/mol; Br–Br/C–Br: 193/276 kJ/mol. Ethene adds X₂ with X = Br to form XCH₂–CH₂X. The C=C and C–C bond energies are 614 and 347 kJ/mol. The signed ΔH per mole of ethene is ___.",
+      "核": "Ethene adds X₂ with X = Br to form XCH₂–CH₂X. The C=C and C–C bond energies are 614 and 347 kJ/mol.",
+      "場景": "氣相估算，鍵能 kJ/mol，Cl–Cl/C–Cl 243/338，Br–Br/C–Br 193/276。",
+      "選": [
+        "−92.0 kJ/mol",
+        "+92.0 kJ/mol",
+        "+184. kJ/mol",
+        "−285. kJ/mol"
+      ],
+      "答": "A",
+      "正解式": "614+193-347-2*276",
+      "推": "斷一根 C=C 和一根 X–X，成一根 C–C、兩根 C–X；C–H 的淨變化為零。",
+      "錯選項": {
+        "B": {
+          "⚑": "方向",
+          "由": "用成鍵減斷鍵，反應焓符號相反",
+          "式": "347+2*276-614-193"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "生成物有兩根 C–X 鍵，少算一根",
+          "式": "614+193-347-276"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "漏算解離 X₂",
+          "式": "614-347-2*276"
+        }
+      }
+    },
+    {
+      "n": 24,
+      "母": "自編 8D-02",
+      "面": "8D",
+      "讀": "分別壓縮到指定距離與完全分離，各需增加多少位能？",
+      "錨": [
+        "the compressed pair is at +55 kJ/mol"
+      ],
+      "題": "Consider only the pair potential. Widely separated atoms are the zero-energy reference, and both paths start at equilibrium. The energy minimum is −340 kJ/mol and the compressed pair is at +55 kJ/mol. The energy increases (compression; separation), in kJ/mol, are ___.",
+      "核": "The energy minimum is −340 kJ/mol and the compressed pair is at +55 kJ/mol.",
+      "場景": "分離到無限遠的位能定為零，兩條路徑都從同一個平衡鍵長開始。",
+      "選": [
+        "55; 340",
+        "285; 340",
+        "395; 340",
+        "395; −340"
+      ],
+      "答": "C",
+      "推": "壓縮從 −340 到 +55，增加 395；完全分離從 −340 到零，增加 340。",
+      "錯選項": {
+        "A": {
+          "⚑": "必要",
+          "由": "壓縮路線也要扣除 −340 的初態"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "壓縮能量錯把 55 從 340 扣除"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "把分離所需的位能增量當成成鍵位能下降"
+        }
+      }
+    },
+    {
+      "n": 25,
+      "母": "自編 8E-01",
+      "面": "8E",
+      "讀": "較佳貢獻式的形式電荷，依端 N、中心 N、O 各是多少？",
+      "錨": [
+        "nitrous oxide"
+      ],
+      "題": "The molecule is neutral. Oxygen has higher electronegativity than nitrogen. For nitrous oxide, compare the resonance contributors N≡N–O and N=N=O. In both structures N–N–O is the fixed skeleton and every atom obeys the octet rule. For the favored contributor, the formal charges from left to right are ___.",
+      "核": "For nitrous oxide, compare the resonance contributors N≡N–O and N=N=O. In both structures N–N–O is the fixed skeleton and every atom obeys the octet rule.",
+      "場景": "N₂O 整體中性，O 的電負度大於 N，依端氮、中心氮、氧的順序列電荷。",
+      "選": [
+        "0, +1, −1",
+        "−1, +1, 0",
+        "0, 0, 0",
+        "+1, 0, −1"
+      ],
+      "答": "A",
+      "推": "兩式皆有一正一負，較佳式將負電荷放在電負度較大的 O。N≡N–O 由左至右為 0、+1、−1。",
+      "錯選項": {
+        "B": {
+          "⚑": "對象",
+          "由": "這是把負電荷留在端氮的貢獻式"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "中心氮分到四個成鍵電子，形式電荷為正一"
+        },
+        "D": {
+          "⚑": "對象",
+          "由": "正電荷屬中心氮，端氮有一對孤電子"
+        }
+      }
+    },
+    {
+      "n": 26,
+      "母": "自編 8E-02",
+      "面": "8E",
+      "讀": "補上第四個鍵後，B 周圍電子數與形式電荷各是多少？",
+      "錨": [
+        "forms BF₄⁻"
+      ],
+      "題": "In the product Lewis structure, boron is central and all four fluorines are terminal, with four single bonds. Electron-deficient BF₃ binds F⁻ and forms BF₄⁻. For B, the pair (electrons around it; formal charge) is ___.",
+      "核": "Electron-deficient BF₃ binds F⁻ and forms BF₄⁻.",
+      "場景": "B 為中心，四個 F 都在端位，產物畫四根 B–F 單鍵。",
+      "選": [
+        "6; 0",
+        "8; 0",
+        "8; −1",
+        "4; −1"
+      ],
+      "答": "C",
+      "推": "B 周圍有四對成鍵電子。按形式電荷分給 B 四個成鍵電子，FC = 3 − 4 = −1。",
+      "錯選項": {
+        "A": {
+          "⚑": "條件",
+          "由": "沿用未接收電子對的 BF₃"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "用八隅體成立直接推為電中性"
+        },
+        "D": {
+          "⚑": "對象",
+          "由": "把形式電荷分配的四個電子當成八隅體計數"
+        }
+      }
+    },
+    {
+      "n": 27,
+      "母": "自編 8E-03",
+      "面": "8E",
+      "讀": "這兩個粒子的價電子總數與八隅體判定如何配對？",
+      "錨": [
+        "NO₂ and NO₂⁻"
+      ],
+      "題": "Use five valence electrons for N and six for each O. Test whether a Lewis contributor can give complete octets on all three atoms. Compare NO₂ and NO₂⁻ using the same O–N–O skeleton. The total counts (neutral; anion) and the species with complete octets are ___.",
+      "核": "Compare NO₂ and NO₂⁻ using the same O–N–O skeleton.",
+      "場景": "氮在中央，N 有 5 個價電子，O 各有 6 個；依中性粒子、陰離子次序計。",
+      "選": [
+        "17, 18; both",
+        "18, 17; NO₂",
+        "17, 18; NO₂⁻",
+        "17, 19; neither"
+      ],
+      "答": "C",
+      "推": "NO₂ 有 17 電子，無法全滿八隅體。NO₂⁻ 有 18 電子，可畫一單鍵、一雙鍵與 N 上一孤對。",
+      "錯選項": {
+        "A": {
+          "⚑": "必要",
+          "由": "忽略中性粒子的奇電子"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "形成陰離子是加一個電子"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "把一價負電荷當成多兩個電子"
+        }
+      }
+    },
+    {
+      "n": 28,
+      "母": "自編 8F-01",
+      "面": "8F",
+      "讀": "所有等效 N–O 鍵的平均鍵級是多少？",
+      "錨": [
+        "2 equivalent terminal oxygens"
+      ],
+      "題": "Use equivalent Lewis contributors with complete octets on N and O. There are no O–O linkages. A nitrogen oxyanion with charge −1 has 2 equivalent terminal oxygens. The average N–O bond order is ___.",
+      "核": "A nitrogen oxyanion with charge −1 has 2 equivalent terminal oxygens.",
+      "場景": "中心 N 與端 O 都滿八隅體，無 O–O 鍵，用等價貢獻式平均。",
+      "選": [
+        "2.00",
+        "1.00",
+        "0.500",
+        "0.667",
+        "1.50"
+      ],
+      "答": "E",
+      "正解式": "(2+1)/2",
+      "推": "以價電子及八隅體配平，單一貢獻式只有一根 N=O，其餘 N–O 是單鍵。平均為 (氧數+1)÷氧數。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象",
+          "由": "把單一貢獻式的雙鍵當成每根鍵",
+          "式": "2"
+        },
+        "B": {
+          "⚑": "必要",
+          "由": "漏算雙鍵貢獻多出的那一份",
+          "式": "1"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "只平均多出的鍵級，沒有加回每根單鍵",
+          "式": "1/2"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "把總鍵級和鍵數交換",
+          "式": "2/(2+1)"
+        }
+      }
+    },
+    {
+      "n": 29,
+      "母": "自編 8F-01′",
+      "面": "8F",
+      "讀": "所有等效 N–O 鍵的平均鍵級是多少？",
+      "錨": [
+        "3 equivalent terminal oxygens"
+      ],
+      "題": "Use equivalent Lewis contributors with complete octets on N and O. There are no O–O linkages. A nitrogen oxyanion with charge −1 has 3 equivalent terminal oxygens. The average N–O bond order is ___.",
+      "核": "A nitrogen oxyanion with charge −1 has 3 equivalent terminal oxygens.",
+      "場景": "中心 N 與端 O 都滿八隅體，無 O–O 鍵，用等價貢獻式平均。",
+      "選": [
+        "2.00",
+        "1.33",
+        "1.00",
+        "0.333"
+      ],
+      "答": "B",
+      "正解式": "(3+1)/3",
+      "推": "以價電子及八隅體配平，單一貢獻式只有一根 N=O，其餘 N–O 是單鍵。平均為 (氧數+1)÷氧數。",
+      "錯選項": {
+        "A": {
+          "⚑": "對象",
+          "由": "把單一貢獻式的雙鍵當成每根鍵",
+          "式": "2"
+        },
+        "C": {
+          "⚑": "必要",
+          "由": "漏算雙鍵貢獻多出的那一份",
+          "式": "1"
+        },
+        "D": {
+          "⚑": "層級",
+          "由": "只平均多出的鍵級，沒有加回每根單鍵",
+          "式": "1/3"
+        }
+      }
+    },
+    {
+      "n": 30,
+      "母": "自編 8G-01",
+      "面": "8G",
+      "讀": "兩個四配位分子的形狀與極性如何配對？",
+      "錨": [
+        "XeF₄ and SF₄"
+      ],
+      "題": "Use isolated ideal VSEPR structures. Each has four terminal F atoms, and each set of equivalent bond dipoles has the same magnitude. Compare molecular shape and polarity of XeF₄ and SF₄. The shape and polarity in that order are ___.",
+      "核": "Compare molecular shape and polarity of XeF₄ and SF₄.",
+      "場景": "兩分子皆有四個末端 F，按孤立分子的理想 VSEPR 結構判斷。",
+      "選": [
+        "tetrahedral, nonpolar; tetrahedral, nonpolar",
+        "square planar, polar; seesaw, nonpolar",
+        "seesaw, polar; square planar, nonpolar",
+        "square planar, nonpolar; seesaw, polar"
+      ],
+      "答": "D",
+      "推": "XeF₄ 為 AX₄E₂，兩孤對相對，四鍵共平面並抵銷。SF₄ 為 AX₄E，孤對赤道，蹺蹺板形有淨偶極。",
+      "錯選項": {
+        "A": {
+          "⚑": "必要",
+          "由": "漏計兩種中心的孤對電子"
+        },
+        "B": {
+          "⚑": "方向",
+          "由": "方平面的對向鍵偶極抵銷，蹺蹺板的偶極不能全抵銷"
+        },
+        "C": {
+          "⚑": "對象",
+          "由": "互換 Xe 有二孤對與 S 有一孤對的結果"
+        }
+      }
+    },
+    {
+      "n": 31,
+      "母": "自編 8G-02",
+      "面": "8G",
+      "讀": "孤立單體的分子形狀與極性如何判定？",
+      "錨": [
+        "an isolated ICl₃ monomer"
+      ],
+      "題": "Draw a Lewis structure with iodine central, chlorine terminal, and no Cl–Cl bond. Use VSEPR for an isolated ICl₃ monomer. The molecular shape and polarity are ___.",
+      "核": "Use VSEPR for an isolated ICl₃ monomer.",
+      "場景": "碘在中央，三個 Cl 都在端位，配體彼此無鍵；只考慮孤立單體。",
+      "選": [
+        "T-shaped; polar",
+        "trigonal planar; nonpolar",
+        "trigonal pyramidal; polar",
+        "T-shaped; nonpolar"
+      ],
+      "答": "A",
+      "推": "五電子域為三角雙錐，兩孤對占赤道，剩兩軸向與一赤道向鍵，故 T 形且具淨偶極。",
+      "錯選項": {
+        "B": {
+          "⚑": "必要",
+          "由": "只數三個鍵域，漏掉中心兩對孤電子"
+        },
+        "C": {
+          "⚑": "層級",
+          "由": "中心孤對數為二，電子域不是四個"
+        },
+        "D": {
+          "⚑": "方向",
+          "由": "軸向抵銷後仍有一個赤道向的鍵偶極"
+        }
+      }
+    },
+    {
+      "n": 32,
+      "母": "自編 8G-03",
+      "面": "8G",
+      "讀": "兩種異構物的淨偶極矩大小各是多少？",
+      "錨": [
+        "a square-planar AB₂C₂ model"
+      ],
+      "題": "All bond dipoles point outward. Their magnitudes are 2u for A–B and u for A–C; adjacent bonds are perpendicular. Consider cis and trans forms of a square-planar AB₂C₂ model. The magnitudes in units of u (cis; trans) are ___.",
+      "核": "Consider cis and trans forms of a square-planar AB₂C₂ model.",
+      "場景": "每根偶極朝外，A–B 為 2u，A–C 為 u，相鄰鍵互相垂直。",
+      "選": [
+        "3√2; 0",
+        "2; 0",
+        "√2; 0",
+        "√2; 2"
+      ],
+      "答": "C",
+      "推": "順式在兩個垂直方向各留 2u−u，向量合成得 √2u。反式每一對對向鍵均抵銷。",
+      "錯選項": {
+        "A": {
+          "⚑": "方向",
+          "由": "順式每對相反方向的 B 和 C 要相減"
+        },
+        "B": {
+          "⚑": "層級",
+          "由": "把兩個互相垂直的剩餘分量當成純量相加"
+        },
+        "D": {
+          "⚑": "必要",
+          "由": "反式的同類鍵各在相反方向成對抵銷"
+        }
+      }
+    }
+  ],
+  "nonchoice": [
+    {
+      "n": "II-1",
+      "區": "II",
+      "母": "TSn Q27",
+      "面": "7B",
+      "讀": "類氫離子的放射波長是多少，這顆光子能否游離第二顆原子？",
+      "錨": [
+        "He⁺ drops from n = 3 to n = 2"
+      ],
+      "題": "The photon meets one H atom initially at n = 2. Use Eₙ = −13.60Z²/n² eV and hc = 1240 eV·nm. Neglect recoil and all other processes. At the source, He⁺ drops from n = 3 to n = 2 and emits one photon. Show the emitter's signed ΔE, wavelength, and the H threshold. Give (λ; ionization verdict; emitted electron KE) = ___。",
+      "核": "At the source, He⁺ drops from n = 3 to n = 2 and emits one photon.",
+      "場景": "光子照到起於 n = 2 的氫；能階取 13.60 eV 為基準，忽略反衝。",
+      "式": [
+        "ΔE(He⁺) = −13.60×2²(1/2² − 1/3²) = −7.56 eV。",
+        "E光子 = 7.56 eV；λ = hc/E光子。H(n=2) 的游離門檻為 13.60/2² = 3.40 eV。",
+        "∴ λ ≈ 164 nm；可以游離，電子動能為 7.56−3.40 = 4.16 eV。"
+      ],
+      "答": "164 nm；可以游離；4.16 eV"
+    },
+    {
+      "n": "II-2",
+      "區": "IV",
+      "母": "自編 8C-02",
+      "面": "8C",
+      "讀": "按完整熱化學循環，自氣態離子形成晶格的焓變是多少？",
+      "錨": [
+        "Mg²⁺(g) + 2Cl⁻(g) → MgCl₂(s)"
+      ],
+      "題": "All energies are in kJ/mol. ΔH°f(MgCl₂) = −642. Mg atomization = +148, IE₁ = +738 and IE₂ = +1451. Cl₂ dissociation = +243 and Cl electron attachment = −349 per mol Cl. The lattice formation step is Mg²⁺(g) + 2Cl⁻(g) → MgCl₂(s). Write the Born–Haber cycle, including Cl count and signs. The signed lattice formation enthalpy is ___。",
+      "核": "The lattice formation step is Mg²⁺(g) + 2Cl⁻(g) → MgCl₂(s).",
+      "場景": "kJ/mol：生成焓−642，Mg 原子化148、游離738/1451，Cl₂ 解離243，Cl 得電子−349。",
+      "式": [
+        "將 Mg 原子化後做兩次游離。解離一個 Cl₂，兩個 Cl 各得一個電子。",
+        "−642 = 148 + 738 + 1451 + 243 + 2(−349) + U形成。",
+        "∴ U形成 = −642 − 1882 = −2524 kJ/mol。"
+      ],
+      "答": "−2524 kJ/mol"
+    }
+  ]
+}
