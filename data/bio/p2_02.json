@@ -378,10 +378,10 @@
       "母": "P₁ Q07",
       "讀": "靶酵素多半處於什麼狀態？",
       "錨": [
-        "its only kinase is inhibited"
+        "the target's only kinase is inhibited"
       ],
-      "題": "The target starts phosphorylated and is inactive in that state. The target phosphatase stays active; its only kinase is inhibited. Most target molecules eventually become ___.",
-      "核": "The target phosphatase stays active; its only kinase is inhibited.",
+      "題": "The target starts phosphorylated and is inactive in that state. The phosphatase stays active; the target's only kinase is inhibited. Most target molecules eventually become ___.",
+      "核": "The phosphatase stays active; the target's only kinase is inhibited.",
       "場景": "這種靶酵素起初多帶磷酸，帶磷酸時沒有活性。",
       "選": [
         "dephosphorylated and inactive",
@@ -984,7 +984,7 @@
       "錨": [
         "each pigment-increasing allele contributes one unit"
       ],
-      "題": "All allele combinations are possible and environment does not affect the score. At three loci, each pigment-increasing allele contributes one unit. The number of distinct pigment levels is ___.",
+      "題": "In this diploid plant, all allele combinations are possible and environment does not affect the score. At three loci, each pigment-increasing allele contributes one unit. The number of distinct pigment levels is ___.",
       "核": "At three loci, each pigment-increasing allele contributes one unit.",
       "場景": "三個二倍體座位的組合皆可出現，環境不改變色素量。",
       "選": [
