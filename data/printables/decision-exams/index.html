@@ -56,10 +56,18 @@
     tbody td a { display: inline-block; padding: .14em .1em; font: 600 .94rem/1.4 var(--mono); }
     tbody tr:last-child { background: #edf2eb; }
     .audit { margin-top: .85rem; color: var(--muted); }
+    .section-lede { margin-top: .65rem; color: var(--muted); }
+    #practice h3 { font-size: 1.3rem; margin-top: 1.5rem; }
+    .carrier-route { white-space: nowrap; }
     .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem; list-style: none; margin: 1.3rem 0 0; padding: 0; }
     .step { border-top: 3px solid var(--green); padding-top: .75rem; }
-    .step h3 { font-size: 1.12rem; margin-bottom: .32rem; }
+    .step h4 { font-size: 1.12rem; margin: 0 0 .32rem; }
     .stage { display: inline-block; min-width: 2.4rem; margin-right: .35rem; color: var(--green); font-family: var(--mono); }
+    .field-tests { margin: 1rem 0 0; padding-inline-start: 1.45rem; color: var(--muted); }
+    .field-tests li { padding-inline-start: .2rem; }
+    .field-tests li + li { margin-top: .65rem; }
+    .field-tests li::marker { color: var(--green); font-weight: 700; }
+    .field-tests strong { color: var(--ink); }
     .print-note { margin-top: .65rem; }
     @media (max-width: 46rem) {
       .hero, .structure { grid-template-columns: 1fr; }
@@ -128,24 +136,57 @@
     </section>
 
     <section id="practice">
-      <h2>四元閉環操作</h2>
+      <h2>四元操作流程</h2>
+      <p class="section-lede">Problem Solving · 漸進解題。沿用既有解題架構，逐輪修正卡住的步驟。</p>
+
+      <h3>宏觀載體分工（大四元）</h3>
+      <table aria-label="大四元的載體分工">
+        <thead>
+          <tr><th scope="col">流程</th><th scope="col">載體</th><th scope="col">用途</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="carrier-route">P₁ → P₂</th>
+            <td>橫式決策本（修飾紙，持久載體）</td>
+            <td>保存字跡、累積修飾模組，供版本迭代。對應筆壓與提取 I／II。</td>
+          </tr>
+          <tr>
+            <th scope="row" class="carrier-route">TT → EE</th>
+            <td>考卷（消耗性戰場）</td>
+            <td>在實戰中試探性作答並消除錯誤。對應刪去法 I／II。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>微觀觸覺閉環</h3>
+      <p class="section-lede">問題與解法同步湧現。解題中的卡頓或懸停會觸發即時中斷。</p>
       <ol class="steps" role="list">
         <li class="step">
-          <h3><span class="stage">P₁</span>觸覺拼字</h3>
-          <p>提示保持可見，用同一支筆在右欄寫入。先用 <strong>Z壓記</strong> 定住關鍵對象，寫到容易抄錯的係數、正負號或次方前，用 <strong>T時懸停 1 秒</strong> 核對下一筆。</p>
+          <h4><span class="stage">P₁</span>塔多瑪法</h4>
+          <p>動筆前，以喉部微震默念 <code>@場景</code> 與 <code>verisimilitude</code>，先確立下筆所指的對象。解題時卡頓或懸停，就在當下補震，並將剛釐清的對象或判準同步寫入。</p>
         </li>
         <li class="step">
-          <h3><span class="stage">TT</span>塔多瑪式語意檢查</h3>
-          <p>以接近默念的喉部微震，順過 <code>@</code> 場景與 <code>verisimilitude</code>，核對敘述是否扣住題幹的對象與條件。</p>
+          <h4><span class="stage">TT</span>筆壓拼字</h4>
+          <p>帶著體內微震落筆，用同一支筆完成紙面雙軸，以 <code>Z壓記</code> 標記關鍵對象，以 <code>T時懸停1s</code> 攔截容易出現的手誤。</p>
         </li>
         <li class="step">
-          <h3><span class="stage">EE</span>提筆檢查</h3>
-          <p>筆尖離紙，空中書空一次剛才的算式，逐筆核對運算、符號與次方。</p>
+          <h4><span class="stage">EE</span>提筆檢查法</h4>
+          <p>筆尖離紙，書空重寫剛才的算式。暫時離開紙面字跡，把注意力放回公式的項次、符號與運算結構。</p>
         </li>
         <li class="step">
-          <h3><span class="stage">P₂</span>遮罩提取</h3>
-          <p>用筆桿依序遮住行尾 <code># @...</code> 和 <code>[問]</code>，在右欄盲寫重現。寫完再掀開核對，把卡住的那一筆留給下一輪。</p>
+          <h4><span class="stage">P₂</span>提取練習</h4>
+          <p>用筆桿依序遮住行尾 <code># @...</code> 與 <code>[問]</code>，盲寫驗收。順過即結案，卡住處直接成為下一輪的 P₂。</p>
         </li>
+      </ol>
+    </section>
+
+    <section id="field-tests">
+      <h2>實測待證偽清單</h2>
+      <p class="section-lede">在實戰中驗證以下三項。</p>
+      <ol class="field-tests">
+        <li><strong>認知負荷過載</strong>　計時作答時，微震、筆壓、懸停、書空與遮罩全數疊加，是否會佔用過多工作記憶？</li>
+        <li><strong>書空法效度</strong>　在空中重寫長算式時，是否更容易辨認公式結構？缺少視覺回饋時，會不會漏項？</li>
+        <li><strong>載體遷移斷層</strong>　從橫式決策本（P₁／P₂）切換到陌生排版的考卷（TT／EE）時，練出的 Z壓記與 T時懸停1s 手感能否順利帶到考卷上？</li>
       </ol>
     </section>
 
