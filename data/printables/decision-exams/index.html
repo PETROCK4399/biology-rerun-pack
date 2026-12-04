@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="全八卷雙軸觸覺規整版。18 頁原卷、全八卷翻頁索引、四元操作與雙面列印規格。">
+  <title>決策考卷｜全八卷雙軸觸覺規整版</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172336;
+      --muted: #47566a;
+      --line: #cdd6db;
+      --paper: #f8f9f7;
+      --green: #136353;
+      --yellow: #f5da91;
+      --serif: "Noto Serif TC", "Songti TC", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.7 var(--sans); }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #007c69; outline-offset: 5px; }
+    code { font: .92em var(--mono); overflow-wrap: anywhere; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); line-height: 1.2; }
+    .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+    .hero-shell { background: #172336; color: #fcfcf7; }
+    .hero-shell a:focus-visible { outline-color: var(--yellow); }
+    .nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; padding-block: .8rem; border-bottom: 1px solid #556074; }
+    .nav a { color: #e3e9f0; padding: .25rem 0; }
+    .hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.3rem, 6vw, 4.5rem); }
+    h1 { font-size: clamp(2.6rem, 6.2vw, 4.5rem); font-weight: 800; }
+    .edition { display: block; color: var(--yellow); font: 650 clamp(1.15rem, 2.55vw, 1.7rem)/1.5 var(--sans); margin-top: .65rem; }
+    .meta { color: #e3e9f0; margin-top: 1.1rem; font-size: .94rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
+    .action { display: inline-block; padding: .55rem .95rem; border: 1px solid var(--yellow); border-radius: .25rem; font-weight: 700; text-decoration: none; }
+    .open { background: var(--yellow); color: var(--ink); }
+    .download { color: var(--yellow); }
+    .action:hover { text-decoration: underline; }
+    .preview a { display: block; color: #e3e9f0; }
+    .preview img { display: block; width: 100%; height: auto; border: 1px solid #9cabb7; border-radius: .2rem; background: white; }
+    .preview p { margin-top: .55rem; font-size: .92rem; text-align: right; }
+    main { padding-bottom: 2.5rem; }
+    section { padding-block: clamp(1.8rem, 5vw, 3.3rem); }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.65rem, 3.8vw, 2.45rem); font-weight: 800; }
+    .structure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; margin-top: 1rem; }
+    .structure p, .step p { color: var(--muted); }
+    .structure strong { display: block; margin-bottom: .2rem; color: var(--ink); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.45rem; }
+    th, td { padding: .58rem .75rem; border-bottom: 1px solid var(--line); text-align: left; }
+    thead th { background: #e8efea; }
+    tbody th { font-weight: 650; }
+    tbody td a { display: inline-block; padding: .14em .1em; font: 600 .94rem/1.4 var(--mono); }
+    tbody tr:last-child { background: #edf2eb; }
+    .audit { margin-top: .85rem; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem; list-style: none; margin: 1.3rem 0 0; padding: 0; }
+    .step { border-top: 3px solid var(--green); padding-top: .75rem; }
+    .step h3 { font-size: 1.12rem; margin-bottom: .32rem; }
+    .stage { display: inline-block; min-width: 2.4rem; margin-right: .35rem; color: var(--green); font-family: var(--mono); }
+    .print-note { margin-top: .65rem; }
+    @media (max-width: 46rem) {
+      .hero, .structure { grid-template-columns: 1fr; }
+      .preview { max-width: 34rem; }
+    }
+    @media (max-width: 33rem) {
+      .wrap { width: calc(100% - 1.75rem); }
+      .steps { grid-template-columns: 1fr; }
+      th, td { padding: .52rem .36rem; }
+      th { font-size: .91rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-shell">
+    <div class="wrap">
+      <nav class="nav" aria-label="頁面導覽">
+        <a href="#pages">全八卷頁碼</a>
+        <a href="#practice">四元操作</a>
+        <a href="#print">列印規格</a>
+      </nav>
+      <div class="hero">
+        <div>
+          <h1>決策考卷<span class="edition">全八卷雙軸觸覺規整版</span></h1>
+          <p class="meta">18 頁 · A4 橫式 · 雙面短邊翻轉</p>
+          <div class="actions">
+            <a class="action open" href="decision_exam_v2.pdf">開啟原卷 PDF</a>
+            <a class="action download" href="decision_exam_v2.pdf" download>下載 PDF</a>
+          </div>
+        </div>
+        <div class="preview">
+          <a href="decision_exam_v2.pdf#page=1">
+            <img src="decision_exam_p01.webp" width="1200" height="848" alt="" fetchpriority="high">
+            <p>P01　微積分總修飾器</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="pages">
+      <h2>全八卷頁碼</h2>
+      <div class="structure">
+        <p><strong>P01　總修飾器</strong>全卷唯一完整定義頁。含雙軸、外掛接口，左下是微積分的 <code>@</code> 最小場景字典。</p>
+        <p><strong>P03 至 P15 的奇數頁</strong>上半部引用 P01。左下的 <code>@</code> 最小場景字典含 <code>模組</code>、<code>verisimilitude</code>、<code>觸覺</code>。</p>
+        <p><strong>P02 至 P16 的偶數頁</strong>左欄 <code>elif</code> 行尾單行掛載 <code>@</code> 場景與 <code>Z壓記 / T時1s</code>，右欄對齊題號手寫。</p>
+      </div>
+      <table aria-label="各卷的簡報與填答頁">
+        <thead>
+          <tr><th scope="col">卷別</th><th scope="col">定義／簡報</th><th scope="col">填答模板</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">微積分 P₂</th><td><a href="decision_exam_v2.pdf#page=1">P01</a></td><td><a href="decision_exam_v2.pdf#page=2">P02</a></td></tr>
+          <tr><th scope="row">普生 P₂</th><td><a href="decision_exam_v2.pdf#page=3">P03</a></td><td><a href="decision_exam_v2.pdf#page=4">P04</a></td></tr>
+          <tr><th scope="row">普化 Ch6 P₂</th><td><a href="decision_exam_v2.pdf#page=5">P05</a></td><td><a href="decision_exam_v2.pdf#page=6">P06</a></td></tr>
+          <tr><th scope="row">普化 Ch6 P₁ 快刷</th><td><a href="decision_exam_v2.pdf#page=7">P07</a></td><td><a href="decision_exam_v2.pdf#page=8">P08</a></td></tr>
+          <tr><th scope="row">普化 Ch7 P₁ 快刷</th><td><a href="decision_exam_v2.pdf#page=9">P09</a></td><td><a href="decision_exam_v2.pdf#page=10">P10</a></td></tr>
+          <tr><th scope="row">普化 Ch8 P₁ 快刷</th><td><a href="decision_exam_v2.pdf#page=11">P11</a></td><td><a href="decision_exam_v2.pdf#page=12">P12</a></td></tr>
+          <tr><th scope="row">普化 Ch8 TT 精選</th><td><a href="decision_exam_v2.pdf#page=13">P13</a></td><td><a href="decision_exam_v2.pdf#page=14">P14</a></td></tr>
+          <tr><th scope="row">普化 Ch8 TS 模擬</th><td><a href="decision_exam_v2.pdf#page=15">P15</a></td><td><a href="decision_exam_v2.pdf#page=16">P16</a></td></tr>
+          <tr><th scope="row">全八卷總檢</th><td><a href="decision_exam_v2.pdf#page=17">P17</a></td><td><a href="decision_exam_v2.pdf#page=18">P18</a></td></tr>
+        </tbody>
+      </table>
+      <p class="audit">P17–P18 收錄 <code>@</code> 總檢、全八卷對齊表、錯題查核與自由手寫盲測。</p>
+    </section>
+
+    <section id="practice">
+      <h2>四元閉環操作</h2>
+      <ol class="steps" role="list">
+        <li class="step">
+          <h3><span class="stage">P₁</span>觸覺拼字</h3>
+          <p>提示保持可見，用同一支筆在右欄寫入。先用 <strong>Z壓記</strong> 定住關鍵對象，寫到容易抄錯的係數、正負號或次方前，用 <strong>T時懸停 1 秒</strong> 核對下一筆。</p>
+        </li>
+        <li class="step">
+          <h3><span class="stage">TT</span>塔多瑪式語意檢查</h3>
+          <p>以接近默念的喉部微震，順過 <code>@</code> 場景與 <code>verisimilitude</code>，核對敘述是否扣住題幹的對象與條件。</p>
+        </li>
+        <li class="step">
+          <h3><span class="stage">EE</span>提筆檢查</h3>
+          <p>筆尖離紙，空中書空一次剛才的算式，逐筆核對運算、符號與次方。</p>
+        </li>
+        <li class="step">
+          <h3><span class="stage">P₂</span>遮罩提取</h3>
+          <p>用筆桿依序遮住行尾 <code># @...</code> 和 <code>[問]</code>，在右欄盲寫重現。寫完再掀開核對，把卡住的那一筆留給下一輪。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="print">
+      <h2>列印規格</h2>
+      <p class="print-note">A4 橫式，雙面列印，短邊翻轉。全卷 18 頁，共 9 張紙。</p>
+    </section>
+  </main>
+</body>
+</html>
