@@ -1,6 +1,6 @@
 # 決策考卷｜全八卷雙軸觸覺規整版
 
-[開啟決策考卷首頁](https://petrock4399.github.io/biology-rerun-pack/data/printables/decision-exams/) · [原卷 decision_exam_v2.pdf](decision_exam_v2.pdf)
+[開啟決策考卷首頁](https://petrock4399.github.io/chatGPT-rerun-pack/data/printables/decision-exams/) · [原卷 decision_exam_v2.pdf](decision_exam_v2.pdf)
 
 列印用 A4 橫式，雙面短邊翻轉。全卷 18 頁，共 9 張紙。
 
