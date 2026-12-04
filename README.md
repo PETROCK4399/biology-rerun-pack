@@ -3,12 +3,14 @@
 本倉庫放多個科目的出題材料。本檔是**所有科目共用**的操作手冊；每一科在 `subjects/<科目>/manifest.md` 有自己的規格。
 **先讀本檔，再只讀被指定的那一科。** 不同科的母版、作答串、契約不能混用。
 
+**雙載體四元學習系統** · [基礎認識](docs/FOUNDATION.md) · [路由規格書](docs/WORKFLOW_ROUTING.md) · [AI 協作交接](HANDOFF_ROUTING.md)
+
 | 科目代碼 | 科目 | 規格 |
 |---|---|---|
 | `bio` | 普生期末（Ch9、12、13、14、15、29、30） | [普生規格](subjects/bio/manifest.md) |
 | `chem6` | 普化 Ch6 熱化學（Zumdahl 6A–6G） | [第六章規格](subjects/chem6/manifest.md) |
 
-[掃碼入口](https://petrock4399.github.io/biology-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md)
+[掃碼入口](https://petrock4399.github.io/chatGPT-rerun-pack/) · [Claude 分科版](https://claude.ai/artifact/VkHGuYbkHWDUKzj1oT7Xji) · [交接給 ChatGPT](HANDOFF_ChatGPT.md)
 
 ---
 
