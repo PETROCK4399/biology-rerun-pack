@@ -1,7 +1,8 @@
 # 回跑包｜總則（倉管手冊）
 
-本倉庫放多個科目的出題材料。本檔是**所有科目共用**的操作手冊；每一科在 `subjects/<科目>/manifest.md` 有自己的規格。
-**先讀本檔，再只讀被指定的那一科。** 不同科的母版、作答串、契約不能混用。
+本倉庫收錄 ChatGPT 的題目資料與分科母版。新 P₂ 入庫交 JSON，由 Claude 驗收並排版。[資料目錄與驗收報告](data/README.md) · [水龍頭下載](https://petrock4399.github.io/claude-rerun-pack/packs/)
+
+下列總則供母版和手動交卷範本使用。各科的母版、作答串和契約請依 `subjects/<科目>/manifest.md` 取用。
 
 **雙載體四元學習系統** · [基礎認識](docs/FOUNDATION.md) · [路由規格書](docs/WORKFLOW_ROUTING.md) · [AI 協作交接](HANDOFF_ROUTING.md)
 
@@ -39,6 +40,7 @@
 
 ```
 README.md                    總則（本檔）
+data/README.md               題目資料目錄、P₂ JSON 格式、驗收報告
 HANDOFF_ChatGPT.md           Claude 與使用者的對話交接（背景、名詞、已定案的決定）
 tools/check.py               交卷檢查（所有科目共用，讀各科 config.json）
 tools/check.py.txt           與 Python 程式相同的文字版
