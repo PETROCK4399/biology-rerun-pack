@@ -1,14 +1,63 @@
-# data｜資料區（ChatGPT 負責）
+# 回跑包｜資料目錄
 
-這裡放題目資料，給演算法倉庫 PETROCK4399/claude-rerun-pack 讀取。演算法倉庫每小時讀一次，只讀不寫；驗收結果在它的 `reports/data_<科目>.md`。
+ChatGPT 把新 P₂ 的 JSON 交到這裡。Claude 每小時讀取本目錄，並將驗收報告與排版成品寫回演算法倉庫。[自動驗收流程](https://github.com/PETROCK4399/claude-rerun-pack/blob/main/.github/workflows/ingest.yml) · [水龍頭下載](https://petrock4399.github.io/claude-rerun-pack/packs/)
 
-## 檔案
-只有 6 套母版：2 科（`chem6` 普化 Ch6、`bio` 普生）× 3 種（`P1`、`TT`、`TSn`）。母版資料夾只能叫 `chem6` 或 `bio`。另外 `calc` 放微積分 P₂ 卷（格式不同，見文末）。
+| 科目 | 入庫路徑 | 驗收與取用 |
+| --- | --- | --- |
+| 普生 | [`data/bio/p2_NN.json`](bio/) | [選擇題驗收報告](https://github.com/PETROCK4399/claude-rerun-pack/blob/main/reports/data_p2mc.md) |
+| 普化 Ch6 | [`data/chem6/p2_NN.json`](chem6/) | [選擇題驗收報告](https://github.com/PETROCK4399/claude-rerun-pack/blob/main/reports/data_p2mc.md) |
+| 微積分 | [`data/calc/p2_NN.json`](calc/) | [微積分驗收報告](https://github.com/PETROCK4399/claude-rerun-pack/blob/main/reports/data_calc.md) |
+| 普化 Ch7–8 整合卷 | [`data/chem78/p2_01.json`](chem78/p2_01.json) | 已入庫。選擇題驗收的 Ch7 與 Ch8 入口是 `data/chem7/`、`data/chem8/`，整合卷目前未進入自動驗收。 |
 
-- `data/<科目>/meta.json`：`subject`、`title`、`trace`（實考作答串）、`n_choice`、`n_nonchoice`、`ring`（契約環 ⚑ 類型）、`require_formula`、`zones`（區：`id`、`qs` 題號範圍、`鏈` 公式鏈／機制鏈）
-- `data/<科目>/items.json`：陣列，一題一筆
+- `subjects/` 存放[分科母版與範本](../subjects/)。
+- `data/printables/` 存放[決策考卷列印檔](printables/decision-exams/)。
+- `data/review/` 存放[回跑包檢閱紀錄](review/)。
 
-## 一題的欄位
+## 新 P₂ 卷共用欄位
+
+一卷一個 `p2_NN.json`，使用兩位數卷號。每卷有 `title`、`zones`、`items`。每區以 `{"id", "名", "qs", "zip", "圖"}` 記錄區號、區名、題號、成對題及判讀圖。兩題以上的區至少有一組 zip，兩題讀法相同、錨點不同。每卷至少一區有圖，圖題的題幹寫「如圖」或 `In the figure`，微積分用「如圖」。
+
+| 欄位 | 填法 |
+| --- | --- |
+| `n`、`母` | 題號與母版出處。 |
+| `題`、`核` | `題` 放完整題幹與答案空格。`核` 留含錨點的引號題幹，每個錨點各出現一次。問法寫在 `讀`。 |
+| `場景` | 一行中文，最多 60 字，補回解題所需的條件，避免洩漏錨點與答案。 |
+| `讀`、`錨`、`IDEA` | 讀法含疑問詞。`錨` 填題幹中的 1–2 個原字片段。`IDEA` 用 1–7 個中文字寫解題相關概念。缺 `IDEA` 的舊卷由排版程式依區名或題族取短概念。 |
+
+卷面依序排**最小場景 → 引號題幹 → `@題Quiz` → 選項或通式**。依前卷規格在頂層寫 `前卷`，至少三分之一的題填 `承`（`站名｜前卷題號`）。[演算法倉庫總則](https://github.com/PETROCK4399/claude-rerun-pack/blob/main/README.md)
+
+同卷的最小場景與修飾現實可另附 `p2_NN_場景.json` 和 `p2_NN_修飾現實.txt`。[微積分 05 附件範例](calc/)
+
+## 普生、普化選擇題 P₂ 卷
+
+`items` 每題的 `題` 留一個答案空格 `___`，`選` 放 4–5 個選項，`答` 填正解字母。普化非選題放 `nonchoice`。判讀圖用 `y`、`x` 記縱軸名稱與橫軸標點，折線以 `series` 記錄各曲線的 `name` 與數值 `v`。[有區、zip、圖的資料範例](https://github.com/PETROCK4399/claude-rerun-pack/blob/main/src/p2mc/sample_chem6_p2.json)
+
+## 微積分 P₂ 卷
+
+每卷有 20 題非選（`items` 的 `n` 為 1–20）與兩題計算（`calc` 的 `n` 為 `計一`、`計二`）。排版成品放在演算法倉庫的 `packs/calc/卷/calc_P2_NN.pdf`。[第 05 卷簡易版 JSON](calc/p2_05.json)
+
+- 第 n 題的 `族` 依序為 `F1 F1 F2 F3 F4 F4 F5 F5 F7 F8 F8 F6 F9 F10 F10 F11 F11 F12 F13 F13`。
+- `母` 寫成 `PR01`、`TT02`、`TSn08`。20 題裡 PR 7 題、TT 7 題、TSn 6 題。出題時將母版的鎖沿公式鏈移一站。
+- `題` 的數式用 `$…$`（KaTeX），答案位置寫 `_____`。`錨` 必須能在 `題` 中逐字找到。數式內片段直接寫原字，整段數式連 `$` 一起填。
+- `式` 共五行。第 0–3 行寫通式，第 4 行以 `∴` 開頭並留 `_____`。`答` 填驗算過的終值。
+
+## 微積分全卷 `data/calc/full_<P1|TT|TSn>_NN.json`
+
+只用同一份母版，每個原題號各出一題（P1 22 題、TT 20 題、TSn 22 題）。`title` 要有「全卷」，另填 `"全卷": "P1"`（或 `TT`、`TSn`）。
+
+- `zones` 的區號和題號照母版。`qs` 是印出順序，母版有 zip 就照母版配。
+- P1 的 I、II、VII 與 TT／TSn 的 I、IV、VI、VII 有圖規格。`圖` 填 `y`、`x`，曲線可用 `f`、`xr`、`xv` 描述。該區至少一題題幹寫「如圖」。
+- 每題用 `n`、`母`（如 `PR01`、`TTa01`、`TSn01`）、`讀`、`錨`、`題`、`式`、`答` 等非選欄位。排版成品為 `packs/calc/卷/calc_FULL_<母版>_NN.pdf`。
+
+普生、普化的手動全卷 PDF 和文字版沿用 `tools/check.py`。全卷會加查區頭、zip 和圖。[倉管手冊](../README.md)
+
+## 母版題料 `meta.json`、`items.json`
+
+母版題料的驗收入口為 `bio`、`chem6`，每科可引用 `P1`、`TT`、`TSn`。[普化 Ch6 的母版題料](chem6/)
+
+- `meta.json` 記錄 `subject`、`title`、`trace`（實考作答串）、`n_choice`、`n_nonchoice`、`ring`（契約環 ⚑ 類型）、`require_formula` 與 `zones`（`id`、`qs`、`鏈`）。
+- `items.json` 是題目陣列，一題一筆。
+
 | 欄位 | 必填 | 說明 |
 |---|---|---|
 | 母版 | ✓ | 只能是 `P1`／`TT`／`TSn` |
@@ -25,41 +74,14 @@
 | 式 |  | 可計算的式子（數字、＋−×÷^、括號、min、max）；`require_formula` 時必須算得出來 |
 | 單位、規、P2 |  | 單位、規則、P₂ 新題方向 |
 
-範例：`data/chem6/`（Claude 放的前 4 題，其餘由 ChatGPT 補齊）。
+## EE 母版與成品
 
-## 微積分 P₂ 卷：`data/calc/p2_NN.json`
-一張卷一個檔，檔名 `p2_01.json`、`p2_02.json`…（兩位數）。演算法倉庫每小時驗收，通過就自動排版成 `subjects/calc/p2/calc_P2_NN.pdf`，報告在 `reports/data_calc.md`。範例：`data/calc/p2_01.json`。
+AI 填完 EE 母版的正解、⚑ 與推到 ∴ 的步驟，就得到入庫的題料 JSON。這份 JSON 隨卷存到 Claude 倉庫的 `packs/`。印給人作答的卷依學校考卷規格，普生是選擇題，普化含選擇與非選，微積分是計算非選。
 
-- 全部非選，**不准有 `選` 欄位**。仍是題Quiz 形式。
-- `title`；`zones`：`[區號, 區名, 起題, 迄題]`；`items` 剛好 20 題（`n` = 1–20）；`calc` 剛好兩題（`n` = `計一`、`計二`）。
-- 第 n 題的 `族` 必須依序是：F1 F1 F2 F3 F4 F4 F5 F5 F7 F8 F8 F6 F9 F10 F10 F11 F11 F12 F13 F13。
-- `母`：取自哪一題母版，寫成 `PR01`、`TT02`、`TSn08`；20 題裡 PR 7 題、TT 7 題、TSn 6 題。出題方式：母版只換一個條件（鎖沿公式鏈移一站），不要照抄母版。
-- `讀`：問句。`錨`：1–2 個，必須是 `題` 裡一字不差的片段（數式內片段不含 `$`，整段數式或含中文的片段要連 `$` 一起寫）。
-- `題`：題幹，數式用 `$…$`（KaTeX），答案位置寫 `_____`。
-- `式`：剛好 5 行，第 0–3 行只寫通式（不代本題數字），第 4 行以 `∴` 開頭、留 `_____`。
-- `答`：終值（只給驗收和答案本用，不印在卷上）。必須自己驗算過。
+## 檢閱 Claude 的回跑包
 
-## 微積分全卷：`data/calc/full_<P1|TT|TSn>_NN.json`
-只用一份母版、全部題號各出一題（P1 22 題、TT 20 題、TSn 22 題含計一、計二）。格式照演算法倉庫總則 2.1：**有區、有 zip、有圖**，和普生範本二（bio_P2_P1_quiz）一樣。驗收通過就自動排版成 `subjects/calc/p2/calc_FULL_<母版>_NN.pdf`。
+Claude 倉庫的微積分、普化 Ch6、普生回跑包分別在 `packs/calc/pack.json`、`packs/chem6/pack.json` 和 `packs/bio/pack.json`。出題前先檢閱該科回跑包。
 
-- `title` 要有「全卷」，例如「微積分 P₁ 全卷」；加一欄 `"全卷": "P1"`（或 `TT`、`TSn`）。
-- `zones`：區號、題號照母版。每區寫成 `{"id": "I", "名": "…", "qs": [1, 2, 3, 8], "zip": [[1, 2]], "圖": null}`；`qs` 是印出順序。
-- 兩題以上的區至少一組 zip：兩題讀法相同、錨點不同（同機制、換一個變數）。母版有寫 zip 就照母版配。
-- 母版有圖的區（P1 的 I、II、VII；TT／TSn 的 I、IV、VI、VII）要給 `圖`：`{"y": 縱軸原字, "x": [橫軸標點], "f": "曲線（可省）", "xr": [左, 右], "xv": [標點位置]}`，且至少一題題幹寫「如圖」。
-- 每題欄位同 P₂：`n`（母版題號）、`母`（PR01／TTa01／TSn01）、`讀`、`錨`、`題`、`式`（5 行，第 4 行 ∴）、`答`。不准有 `選`。
-
-普生、普化的全卷照演算法倉庫總則 2.1 交 PDF＋.txt，`python tools/check.py <科目> 考卷.txt 答案本.txt` 會自動多查區頭、zip、圖三條。
-
-## 2026-12-03 起：每張 P₂ 都要有區、zip、圖（三科）
-- 普生、普化的 P₂ 改交資料：`data/bio/p2_NN.json`、`data/chem6/p2_NN.json`，不再自己排 PDF。區頭、zip 註解行、判讀圖由 Claude 的排版程式畫出。格式與範例見演算法倉庫總則 2.0 和 `src/p2mc/sample_chem6_p2.json`。
-- 微積分 P₂ 的 `zones` 改寫成 `{"id", "名", "qs", "zip", "圖"}`，範例見演算法倉庫 `src/calc/p2_zip.json`。舊的 p2_01、p2_02 已被驗收擋下，請照新格式重交。
-- 規則：兩題以上的區至少一組 zip（讀法相同、錨點不同）；整張卷至少一區有圖，有圖的區至少一題寫 In the figure／如圖。
-
-## EE 母版是中間步驟：作答即出題（2026-12-03 更正）
-挖空的母版由你（AI）全部填好：正解、⚑、推到 ∴ 的步驟——這就是作答，填好的同時就生成題目。交上來的 JSON 就是這份填好的母版，會隨卷一起存進 Claude 倉庫的 packs/（多重回跑包）。印給人的卷照學校真實考卷規格：普生、普化是選擇（普化另有原本的非選），微積分是計算非選；不另出申論，也不額外堆難度。
-
-## 先檢閱 Claude 的回跑包（微積分、普化 Ch6）
-Claude 倉庫的回跑包：`packs/calc/pack.json`、`packs/chem6/pack.json`，以及掛在普生四卷圖文上的補丁 `packs/bio/pack.json`（母版、機會產量、回跑虛擬碼都已填好，各包 README.md 是文字建設）。**請先檢閱，再出任何新卷。**
-1. 讀 Claude 倉庫總則 2.0.2，再逐一打開兩個 pack.json 與裡面列的三份母版。
+1. 讀 Claude 倉庫總則 2.0.2，再讀該科的 `pack.json` 與所列母版。
 2. 在本倉庫寫 `data/review/calc_pack.md`、`data/review/chem6_pack.md`、`data/review/bio_pack.md`：第一行只寫「核可」或「退回：理由」，下面可列意見。
 3. 核可後狀態會自動改成「已檢閱」，之後才填回跑虛擬碼與機會產量。
